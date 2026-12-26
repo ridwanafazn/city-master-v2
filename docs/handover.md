@@ -256,9 +256,20 @@ cd C:\Users\Ridwan\Git-v2\jymz-hardening
 Flag yang dipakai untuk M1–M5 ada di README dan `.env.example`. Jangan
 mengaktifkan flag M6/M7 tanpa permintaan eksplisit.
 
-> **Peringatan:** `.env.local` backend saat handover menunjuk ke Neon project
-> yang sama dengan produksi. Jangan seed, truncate, atau mutasi data lokal tanpa
-> izin dan backup.
+> Sejak 2026-12-27 `.env.local` memakai branch Neon `dev`, yang terpisah dari
+> produksi (`main`) dan punya akun login sendiri. Di checkout lain, jalankan
+> `neon env pull --branch dev --file .env.local` di repo backend dan samakan
+> `VITE_NEON_AUTH_URL` di frontend sebelum mengubah data.
+
+### Test E2E
+
+```powershell
+npx playwright install chromium
+npm run test:e2e
+```
+
+Test menjalankan backend asli dari `../jymz-hardening` (atau `E2E_BACKEND_DIR`)
+dengan SQLite sementara. Hanya Neon Auth yang ditiru.
 
 ---
 

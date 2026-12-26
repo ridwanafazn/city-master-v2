@@ -544,11 +544,12 @@ dan [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md).
 
 1. **`plan_invalid` backend:** kombinasi cedera yang mengecualikan kaki pada plan
    2–5 hari dapat memilih cardio day dengan 2 exercise, sementara validasi
-   mengharapkan 3. Frontend menampilkan pesan actionable; fix memerlukan
-   perubahan backend.
+   mengharapkan 3. Juga mengenai BMI ≥ 25. Sudah diperbaiki di PR backend `#9`,
+   berlaku di produksi setelah deploy.
 2. **Progress rebuild-on-read:** `daily_metrics` dihapus lalu diinsert ulang.
-   Frontend men-serialize progress/insights/history; client lain harus melakukan
-   hal yang sama sampai backend memakai upsert.
+   Frontend men-serialize progress/insights/history. M5.1 menambah kunci per
+   pengguna di backend; sebelum di-deploy, client lain harus melakukan hal yang
+   sama.
 3. **Lighthouse terautentikasi belum dijalankan:** belum ada akun uji aman dan
    Neon branch terpisah. Yang ada baru public flow.
 4. **Lighthouse desktop `NO_FCP`:** kegagalan environment headless, bukan error
@@ -572,8 +573,8 @@ dan [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md).
 14. **PWA:** belum ada manifest/service worker.
 15. **M6/M7:** deferred; jangan mengaktifkan flag atau membangun UI-nya tanpa
     permintaan eksplisit.
-16. **Database lokal:** `.env.local` backend menunjuk Neon project yang sama
-    dengan produksi; jangan seed/mutate tanpa izin.
+16. **Database lokal:** `.env.local` memakai branch Neon `dev`, terpisah dari
+    produksi (`main`). Checkout lama bisa masih menunjuk ke produksi; periksa dulu.
 
 ---
 
