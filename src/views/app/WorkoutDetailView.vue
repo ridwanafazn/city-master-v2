@@ -1100,8 +1100,8 @@ onUnmounted(() => {
 }
 
 .set-editor {
-  display: grid;
-  grid-template-columns: 160px 160px minmax(240px, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   align-items: end;
   margin-top: 16px;
@@ -1111,6 +1111,7 @@ onUnmounted(() => {
 
 .stepper-field {
   display: grid;
+  flex: 0 0 160px;
   gap: 5px;
 }
 
@@ -1158,11 +1159,13 @@ onUnmounted(() => {
 
 .set-editor__actions {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: 10px;
 }
 
 .notes-toggle {
+  white-space: nowrap;
   min-height: var(--touch-target);
   border: 0;
   background: transparent;
@@ -1351,12 +1354,17 @@ onUnmounted(() => {
   }
 
   .set-editor {
+    display: grid;
     grid-template-columns: 1fr 1fr;
   }
 
   .rpe-field,
   .set-editor__actions {
     grid-column: 1 / -1;
+  }
+
+  .set-editor__actions {
+    margin-left: 0;
   }
 
   .rpe-options {
