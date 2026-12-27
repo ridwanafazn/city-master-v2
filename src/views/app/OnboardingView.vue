@@ -129,7 +129,7 @@
           @click="next"
         >
           Lanjut
-          <PhArrowRight :size="18" aria-hidden="true" />
+          <PhArrowRight :size="20" aria-hidden="true" />
         </AppButton>
         <AppButton
           v-else

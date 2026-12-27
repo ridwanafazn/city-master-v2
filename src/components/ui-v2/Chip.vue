@@ -26,7 +26,7 @@ const emit = defineEmits<{
     :aria-pressed="selected"
     @click="emit('toggle')"
   >
-    <PhCheck v-if="selected" :size="16" aria-hidden="true" />
+    <PhCheck v-if="selected" :size="20" aria-hidden="true" />
     <slot />
   </button>
 </template>
@@ -50,7 +50,7 @@ const emit = defineEmits<{
   transition:
     background-color var(--motion-fast) var(--ease-exit),
     color var(--motion-fast) var(--ease-exit);
-  box-shadow: var(--shadow-low);
+  box-shadow: var(--shadow-edge);
 }
 
 .ui-chip:hover:not(:disabled) {

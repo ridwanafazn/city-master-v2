@@ -77,7 +77,7 @@ const classes = computed(() => [
 .ui-icon-btn--secondary {
   background: var(--color-raised);
   color: var(--color-ink);
-  box-shadow: var(--shadow-low);
+  box-shadow: var(--shadow-edge);
 }
 
 .ui-icon-btn--secondary:hover:not(:disabled) {

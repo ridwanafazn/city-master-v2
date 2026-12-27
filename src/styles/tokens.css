@@ -25,14 +25,16 @@
   --color-surface: #ffffff;
   --color-raised: #ffffff;
   --color-raised-hover: #ebebe6;
-  --color-line: #d3d3cd;
+  --color-line: #c4c5bf;
+  /* Outline of anything that can be pressed or filled in, at least 3 to 1. */
+  --color-edge: #74777a;
 
-  --color-ink: #17191c;
+  --color-ink: #0f1113;
   --color-ink-hover: #33373c;
   --color-on-ink: #ffffff;
-  --color-muted: #54575a;
+  --color-muted: #45484b;
 
-  --color-signal: #db5a2b;
+  --color-signal: #e2673a;
   --color-signal-strong: #b03f12;
   --color-data: #2b57bd;
   --color-success-ink: #3a5714;
@@ -66,7 +68,7 @@
   --text-body: 1rem;
   --text-body-lg: 1.125rem;
   --text-small: 0.9375rem;
-  --text-label: 0.875rem;
+  --text-label: 0.9375rem;
 
   --leading-tight: 0.98;
   --leading-snug: 1.1;
@@ -98,6 +100,7 @@
 
   /* Three heights: controls, panels, then dialogs. */
   --shadow-low: 0 1px 2px rgba(23, 25, 28, 0.24), 0 2px 5px rgba(23, 25, 28, 0.12);
+  --shadow-edge: inset 0 0 0 1px var(--color-edge), var(--shadow-low);
   --shadow-mid: 0 2px 4px rgba(23, 25, 28, 0.18), 0 12px 26px rgba(23, 25, 28, 0.16);
   --shadow-high: 0 4px 8px rgba(23, 25, 28, 0.2), 0 24px 56px rgba(23, 25, 28, 0.32);
 
@@ -124,11 +127,11 @@
 }
 
 /* One strong matte colour per training day. Days past the fifth start over. */
-.tone-1 { --tone: #db5a2b; --on-tone: #17191c; }
+.tone-1 { --tone: #e2673a; --on-tone: #0f1113; }
 .tone-2 { --tone: #2b57bd; --on-tone: #ffffff; }
-.tone-3 { --tone: #86ad45; --on-tone: #17191c; }
-.tone-4 { --tone: #e3ac30; --on-tone: #17191c; }
-.tone-5 { --tone: #74abc9; --on-tone: #17191c; }
+.tone-3 { --tone: #86ad45; --on-tone: #0f1113; }
+.tone-4 { --tone: #e3ac30; --on-tone: #0f1113; }
+.tone-5 { --tone: #74abc9; --on-tone: #0f1113; }
 
 .type-data,
 .tabular-nums {

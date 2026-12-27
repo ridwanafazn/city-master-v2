@@ -60,7 +60,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
         <header class="ui-dialog__header">
           <h2 :id="titleId" class="ui-dialog__title">{{ title }}</h2>
           <IconButton label="Tutup" variant="ghost" @click="close">
-            <PhX :size="18" />
+            <PhX :size="22" />
           </IconButton>
         </header>
 

@@ -5,7 +5,7 @@
       <div class="page-actions">
         <AppButton @click="router.push('/app/plans')">
           Pilih program
-          <PhArrowRight :size="18" aria-hidden="true" />
+          <PhArrowRight :size="20" aria-hidden="true" />
         </AppButton>
       </div>
     </header>

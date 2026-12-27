@@ -35,7 +35,7 @@
               class="stage__swap"
               @click="openSubstitute(activeExercise)"
             >
-              <PhArrowsClockwise :size="18" aria-hidden="true" />
+              <PhArrowsClockwise :size="20" aria-hidden="true" />
               <span>Ganti latihan</span>
             </AppButton>
           </div>
@@ -50,7 +50,7 @@
             :aria-current="activeExerciseId === exercise.id ? 'step' : undefined"
             @click="activeExerciseId = exercise.id"
           >
-            <PhCheck v-if="exercise.sets.length && activeExerciseId !== exercise.id" :size="20" aria-hidden="true" />
+            <PhCheck v-if="exercise.sets.length && activeExerciseId !== exercise.id" :size="22" aria-hidden="true" />
             <template v-else>{{ index + 1 }}</template>
           </button>
         </nav>
@@ -73,7 +73,7 @@
             <strong>{{ restLabel }}</strong>
             <span class="rest__copy">Istirahat</span>
             <AppButton variant="ghost" size="sm" aria-label="Tambah 30 detik" @click="addRest(30)">
-              <PhPlus :size="16" aria-hidden="true" />
+              <PhPlus :size="20" aria-hidden="true" />
               30 detik
             </AppButton>
             <AppButton variant="ghost" size="sm" @click="stopRest">Lewati</AppButton>
@@ -201,10 +201,10 @@
                     </template>
                     <template v-else>
                       <IconButton :label="`Ubah set ${set.set_number}`" @click="startEdit(set)">
-                        <PhPencilSimple :size="20" />
+                        <PhPencilSimple :size="22" />
                       </IconButton>
                       <IconButton :label="`Hapus set ${set.set_number}`" @click="confirmingSetId = set.id">
-                        <PhTrash :size="20" />
+                        <PhTrash :size="22" />
                       </IconButton>
                     </template>
                   </span>
@@ -723,7 +723,7 @@ onUnmounted(() => {
   height: 48px;
   flex: 1 1 0;
   place-items: center;
-  border: 1px solid currentColor;
+  border: 2px solid currentColor;
   border-radius: var(--radius-control);
   background: transparent;
   color: inherit;
@@ -763,6 +763,10 @@ onUnmounted(() => {
   background: var(--color-raised);
   color: var(--color-ink);
   box-shadow: var(--shadow-mid);
+}
+
+.rest > svg {
+  flex: 0 0 auto;
 }
 
 .rest strong {
@@ -1035,6 +1039,11 @@ onUnmounted(() => {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding: 4px 0 18px;
+  }
+
+  /* No room for it beside the buttons, and the time says enough. */
+  .rest > svg {
+    display: none;
   }
 
   .stage__figure {

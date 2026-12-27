@@ -68,7 +68,7 @@ const describedBy = computed(() =>
           {{ option.label }}
         </option>
       </select>
-      <PhCaretDown class="ui-select__icon" :size="18" aria-hidden="true" />
+      <PhCaretDown class="ui-select__icon" :size="20" aria-hidden="true" />
     </div>
     <p v-if="hint" :id="ids.hintId" class="ui-v2-hint">{{ hint }}</p>
     <p v-if="error" :id="ids.errorId" class="ui-v2-error" role="alert">{{ error }}</p>

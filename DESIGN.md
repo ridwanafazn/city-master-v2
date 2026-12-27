@@ -14,7 +14,7 @@ latihan berdiri langsung di atas warna.
 
 | Hari | Warna | Teks |
 |---|---|---|
-| 1 | Oranye `#DB5A2B` | Ink |
+| 1 | Oranye `#E2673A` | Ink |
 | 2 | Biru `#2B57BD` | Putih |
 | 3 | Hijau `#86AD45` | Ink |
 | 4 | Kuning `#E3AC30` | Ink |
@@ -71,6 +71,8 @@ wadahnya tetap dan panel harus tetap rapi saat gambar gagal dimuat.
 
 - Kontras teks minimal 4,5 banding 1. Warna hari tidak dipakai untuk teks. Pakai
   `--color-signal-strong` untuk menu yang aktif.
+- Tepi tombol, chip, dan kolom isian memakai `--color-edge`, minimal 3 banding 1.
+- Ikon minimal 20px, dan ikon menu 26px.
 - Sasaran sentuh minimal 44px, garis fokus 3px berwarna ink.
 - Gerak dimatikan saat perangkat meminta gerak minimal.
 

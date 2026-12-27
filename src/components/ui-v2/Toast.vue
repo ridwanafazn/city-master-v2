@@ -41,7 +41,7 @@ const role = computed(() => (props.variant === 'error' || props.variant === 'off
     :aria-live="role === 'alert' ? 'assertive' : 'polite'"
     aria-atomic="true"
   >
-    <component :is="icon" class="ui-toast__icon" :size="20" aria-hidden="true" />
+    <component :is="icon" class="ui-toast__icon" :size="22" aria-hidden="true" />
     <div class="ui-toast__copy">
       <p class="ui-toast__title">{{ title }}</p>
       <p v-if="message" class="ui-toast__message">{{ message }}</p>
@@ -50,7 +50,7 @@ const role = computed(() => (props.variant === 'error' || props.variant === 'off
       <slot name="action" />
     </div>
     <IconButton v-if="dismissible" label="Tutup notifikasi" variant="ghost" @click="emit('dismiss')">
-      <PhX :size="18" />
+      <PhX :size="22" />
     </IconButton>
   </div>
 </template>

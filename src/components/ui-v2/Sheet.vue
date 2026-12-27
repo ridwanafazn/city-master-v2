@@ -54,7 +54,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
             </p>
           </div>
           <IconButton label="Tutup" variant="ghost" @click="close">
-            <PhX :size="18" />
+            <PhX :size="22" />
           </IconButton>
         </header>
 

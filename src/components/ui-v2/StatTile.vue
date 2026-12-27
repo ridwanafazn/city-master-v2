@@ -54,7 +54,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
         <span v-if="unit" class="type-data ui-stat__unit">{{ unit }}</span>
       </div>
       <p v-if="trend" class="ui-stat__trend" :class="`ui-stat__trend--${trendTone}`">
-        <component :is="trendIcon" :size="14" aria-hidden="true" />
+        <component :is="trendIcon" :size="18" aria-hidden="true" />
         {{ trend.label }}
       </p>
     </template>

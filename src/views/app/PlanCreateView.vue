@@ -3,7 +3,7 @@
     <header class="page-head">
       <div>
         <RouterLink to="/app/plans" class="back-link">
-          <PhArrowLeft :size="18" aria-hidden="true" />
+          <PhArrowLeft :size="20" aria-hidden="true" />
           Program
         </RouterLink>
         <h1>Buat program</h1>

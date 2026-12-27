@@ -9,7 +9,7 @@
       <span>{{ date }}, {{ workout.total_sets }} set, {{ weight }}</span>
     </span>
     <span v-if="workout.status === 'in_progress'" class="session-row__live">Lanjutkan</span>
-    <PhCaretRight :size="20" aria-hidden="true" />
+    <PhCaretRight :size="22" aria-hidden="true" />
   </RouterLink>
 </template>
 

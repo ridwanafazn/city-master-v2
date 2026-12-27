@@ -16,7 +16,7 @@
         >
           <component
             :is="item.icon"
-            :size="24"
+            :size="26"
             :weight="isActive(item) ? 'fill' : 'bold'"
             aria-hidden="true"
           />

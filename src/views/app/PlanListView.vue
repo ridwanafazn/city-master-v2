@@ -4,7 +4,7 @@
       <h1>Program</h1>
       <div class="page-actions">
         <AppButton @click="router.push('/app/plans/new')">
-          <PhPlus :size="18" aria-hidden="true" />
+          <PhPlus :size="20" aria-hidden="true" />
           Buat program
         </AppButton>
         <AppButton variant="secondary" :loading="planStore.loadingList" @click="refresh">
@@ -35,7 +35,7 @@
       <template #icon><PhCalendarDots :size="40" /></template>
       <template #action>
         <AppButton @click="router.push('/app/plans/new')">
-          <PhPlus :size="18" aria-hidden="true" />
+          <PhPlus :size="20" aria-hidden="true" />
           Buat program
         </AppButton>
       </template>

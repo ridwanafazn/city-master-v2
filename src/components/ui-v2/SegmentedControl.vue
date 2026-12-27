@@ -60,6 +60,7 @@ const groupName = useId()
   padding: 4px;
   border-radius: var(--radius-control);
   background: var(--color-well);
+  box-shadow: inset 0 0 0 1px var(--color-edge);
 }
 
 .ui-segmented__item {

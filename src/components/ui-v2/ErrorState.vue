@@ -37,7 +37,7 @@ const emit = defineEmits<{
     </div>
     <div class="ui-error__action">
       <AppButton variant="secondary" @click="emit('retry')">
-        <PhArrowsClockwise :size="16" aria-hidden="true" />
+        <PhArrowsClockwise :size="20" aria-hidden="true" />
         {{ retryLabel }}
       </AppButton>
     </div>

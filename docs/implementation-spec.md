@@ -392,8 +392,8 @@ perlakukan browser profile sebagai data sensitif.
 
 Flat 2.0 dengan dasar terang. Tiap hari latihan punya satu warna doff yang sama di semua layar:
 
-- oranye `#DB5A2B`, biru `#2B57BD`, hijau `#86AD45`, kuning `#E3AC30`, biru muda `#74ABC9`;
-- dasar `#F6F6F3`, teks `#17191C`, teks kedua `#54575A`;
+- oranye `#E2673A`, biru `#2B57BD`, hijau `#86AD45`, kuning `#E3AC30`, biru muda `#74ABC9`;
+- dasar `#F6F6F3`, teks `#0F1113`, teks kedua `#45484B`;
 - hanya tema terang;
 - Phosphor satu-satunya ikon;
 - tanpa chart/animasi library besar.

@@ -113,7 +113,7 @@
           </dl>
           <AppButton type="submit" block size="lg" :loading="store.isProcessing">
             Buat program
-            <PhArrowRight :size="20" aria-hidden="true" />
+            <PhArrowRight :size="22" aria-hidden="true" />
           </AppButton>
         </aside>
       </form>

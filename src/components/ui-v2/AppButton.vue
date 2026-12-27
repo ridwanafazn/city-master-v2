@@ -42,7 +42,7 @@ const classes = computed(() => [
     :disabled="disabled || loading"
     :aria-busy="loading ? 'true' : undefined"
   >
-    <PhCircleNotch v-if="loading" class="ui-btn__spinner" :size="18" aria-hidden="true" />
+    <PhCircleNotch v-if="loading" class="ui-btn__spinner" :size="20" aria-hidden="true" />
     <slot />
   </button>
 </template>
@@ -78,7 +78,7 @@ const classes = computed(() => [
 
 .ui-btn:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.65;
 }
 
 .ui-btn--sm {
@@ -115,7 +115,7 @@ const classes = computed(() => [
 .ui-btn--secondary {
   background: var(--color-raised);
   color: var(--color-ink);
-  box-shadow: var(--shadow-low);
+  box-shadow: var(--shadow-edge);
 }
 
 .ui-btn--secondary:hover:not(:disabled) {

@@ -52,6 +52,7 @@ const name = useId()
   font-weight: 700;
   line-height: 1;
   transition: background-color var(--motion-base) var(--ease-exit);
+  box-shadow: inset 0 0 0 1px var(--color-edge);
 }
 
 .days-picker__day:hover {

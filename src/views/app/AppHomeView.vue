@@ -44,7 +44,7 @@
         >
           <template #actions>
             <AppButton size="lg" @click="continueWorkout">
-              <PhPlay :size="20" weight="fill" aria-hidden="true" />
+              <PhPlay :size="22" weight="fill" aria-hidden="true" />
               Lanjutkan sesi
             </AppButton>
           </template>
@@ -65,7 +65,7 @@
           </ul>
           <template #actions>
             <AppButton size="lg" :loading="starting" @click="startNextSession">
-              <PhPlay v-if="!starting" :size="20" weight="fill" aria-hidden="true" />
+              <PhPlay v-if="!starting" :size="22" weight="fill" aria-hidden="true" />
               Mulai sesi
             </AppButton>
           </template>
@@ -92,7 +92,7 @@
         <template #icon><PhCalendarDots :size="40" /></template>
         <template #action>
           <AppButton @click="router.push('/app/plans/new')">
-            <PhPlus :size="18" aria-hidden="true" />
+            <PhPlus :size="20" aria-hidden="true" />
             Buat program
           </AppButton>
         </template>
@@ -119,7 +119,7 @@
             <template v-if="workoutsLast28Days">{{ workoutsLast28Days }} sesi dalam 4 minggu terakhir.</template>
           </p>
           <AppButton variant="secondary" class="week__refresh" :loading="refreshing" @click="refresh">
-            <PhArrowsClockwise v-if="!refreshing" :size="18" aria-hidden="true" />
+            <PhArrowsClockwise v-if="!refreshing" :size="20" aria-hidden="true" />
             Muat ulang
           </AppButton>
         </section>

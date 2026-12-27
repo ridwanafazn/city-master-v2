@@ -76,7 +76,7 @@ const summary = computed(() => {
         :y1="PAD.top + plotHeight / 2"
         :y2="PAD.top + plotHeight / 2"
         stroke="currentColor"
-        stroke-opacity="0.45"
+        stroke-opacity="0.75"
         stroke-width="1"
         stroke-dasharray="3 4"
       />

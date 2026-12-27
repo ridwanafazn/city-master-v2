@@ -71,14 +71,14 @@ const elapsedLabel = computed(() =>
       :is="content.icon"
       class="ui-wake__icon"
       :class="{ 'ui-wake__icon--spin': state === 'connecting' }"
-      :size="20"
+      :size="22"
       aria-hidden="true"
     />
     <div class="ui-wake__copy">
       <p class="ui-wake__title">{{ content.title }}</p>
       <p class="ui-wake__description">{{ content.description }}</p>
       <p v-if="elapsedLabel" class="ui-wake__elapsed">
-        <PhClock :size="12" aria-hidden="true" />
+        <PhClock :size="16" aria-hidden="true" />
         {{ elapsedLabel }}
       </p>
     </div>
@@ -92,7 +92,7 @@ const elapsedLabel = computed(() =>
         variant="ghost"
         @click="emit('dismiss')"
       >
-        <PhX :size="18" />
+        <PhX :size="22" />
       </IconButton>
     </div>
   </div>

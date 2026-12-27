@@ -3,7 +3,7 @@
     <header class="page-head">
       <div>
         <RouterLink to="/app/plans" class="back-link">
-          <PhArrowLeft :size="18" aria-hidden="true" />
+          <PhArrowLeft :size="20" aria-hidden="true" />
           Program
         </RouterLink>
         <h1>{{ plan?.title || 'Program' }}</h1>
@@ -13,11 +13,11 @@
       </div>
       <div class="page-actions">
         <AppButton variant="secondary" :loading="planStore.exporting" @click="exportPdf">
-          <PhDownloadSimple :size="18" aria-hidden="true" />
+          <PhDownloadSimple :size="20" aria-hidden="true" />
           Unduh PDF
         </AppButton>
         <AppButton variant="secondary" :loading="planStore.exporting" @click="exportIcs">
-          <PhCalendarDots :size="18" aria-hidden="true" />
+          <PhCalendarDots :size="20" aria-hidden="true" />
           Kalender
         </AppButton>
       </div>
@@ -44,11 +44,11 @@
       <WeekPlan v-model="activeDayNumber" :days="plan.days">
         <template #actions>
           <AppButton :loading="startingWorkout" @click="startWorkout">
-            <PhPlay v-if="!startingWorkout" :size="18" weight="fill" aria-hidden="true" />
+            <PhPlay v-if="!startingWorkout" :size="20" weight="fill" aria-hidden="true" />
             Mulai sesi
           </AppButton>
           <AppButton variant="secondary" :disabled="planStore.saving" @click="regenerateDay">
-            <PhArrowsClockwise :size="18" aria-hidden="true" />
+            <PhArrowsClockwise :size="20" aria-hidden="true" />
             Acak ulang
           </AppButton>
         </template>
@@ -59,8 +59,8 @@
             :disabled="planStore.saving"
             @click="toggleLock(exercise)"
           >
-            <PhLock v-if="exercise.locked" :size="20" weight="fill" />
-            <PhLockOpen v-else :size="20" />
+            <PhLock v-if="exercise.locked" :size="22" weight="fill" />
+            <PhLockOpen v-else :size="22" />
           </IconButton>
           <IconButton
             :label="`Ganti ${exerciseName(exercise.exercise_name)}`"
@@ -68,7 +68,7 @@
             :disabled="planStore.saving || exercise.locked"
             @click="swapExercise(exercise)"
           >
-            <PhArrowsClockwise :size="20" />
+            <PhArrowsClockwise :size="22" />
           </IconButton>
         </template>
       </WeekPlan>
@@ -86,7 +86,7 @@
             <p class="hint">Berakhir {{ formatDate(planStore.share.expires_at) }}</p>
             <div class="page-actions">
               <AppButton variant="secondary" size="sm" @click="copyShare">
-                <PhCopy :size="18" aria-hidden="true" />
+                <PhCopy :size="20" aria-hidden="true" />
                 Salin
               </AppButton>
               <AppButton variant="danger" size="sm" @click="revokeShare">Cabut</AppButton>
@@ -131,7 +131,7 @@
           <p class="hint">Program tidak bisa dikembalikan. Tautan yang pernah dibagikan ikut mati, catatan sesi tetap ada.</p>
         </div>
         <AppButton variant="danger" @click="deleteDialogOpen = true">
-          <PhTrash :size="18" aria-hidden="true" />
+          <PhTrash :size="20" aria-hidden="true" />
           Hapus program
         </AppButton>
       </section>
