@@ -6,23 +6,23 @@ Aturan tampilan untuk semua layar. Nilai warna, ukuran, dan font ada di
 ## Gaya
 
 Flat 2.0, yaitu bidang warna datar dengan beberapa tingkat ketinggian. Dasarnya
-grafit gelap dan semua warnanya doff.
+terang, warnanya kuat dan doff. Tidak ada tema gelap.
 
 Tiap hari latihan punya satu warna. Warna itu dipakai di mana pun hari tersebut
 muncul: panel di Hari ini, tab program, layar sesi, dan daftar riwayat. Ilustrasi
 latihan berdiri langsung di atas warna.
 
-| Hari | Warna |
-|---|---|
-| 1 | Karat `#87442B` |
-| 2 | Baja `#37566B` |
-| 3 | Zaitun `#56623B` |
-| 4 | Kuningan `#7A5F2F` |
-| 5 | Besi `#565A60` |
+| Hari | Warna | Teks |
+|---|---|---|
+| 1 | Oranye `#DB5A2B` | Ink |
+| 2 | Biru `#2B57BD` | Putih |
+| 3 | Hijau `#86AD45` | Ink |
+| 4 | Kuning `#E3AC30` | Ink |
+| 5 | Biru muda `#74ABC9` | Ink |
 
 Pakai `dayTone(day)` dari `src/lib/dayTone.ts`. Warna selalu ditemani nomor atau
-nama hari. Teks di atasnya `--on-tone`. Hari yang tidak terbuka memakai
-`--tone-low`, yang lebih gelap dan lebih rendah.
+nama hari. Teks di atasnya `--on-tone`. Hari yang terbuka punya bayangan
+lebih besar daripada hari lain.
 
 ## Ketinggian
 
@@ -47,7 +47,7 @@ Tombol turun 1px dan kehilangan bayangan saat ditekan.
 ## Bentuk
 
 - Sudut panel 6px dan sudut kontrol 4px. Tidak ada tombol pil.
-- Tombol utama berwarna tulang `--color-ink`, satu untuk tiap bagian.
+- Tombol utama berwarna ink, satu untuk tiap bagian.
 - Satu panel tidak berisi panel lain.
 - Daftar angka memakai kelas `facts`, bukan deretan kartu statistik.
 - Tanpa gradient, efek kaca, dan efek mengilap.
@@ -71,7 +71,7 @@ wadahnya tetap dan panel harus tetap rapi saat gambar gagal dimuat.
 
 - Kontras teks minimal 4,5 banding 1. Warna hari tidak dipakai untuk teks. Pakai
   `--color-signal-strong` untuk menu yang aktif.
-- Sasaran sentuh minimal 44px, garis fokus 3px berwarna tulang.
+- Sasaran sentuh minimal 44px, garis fokus 3px berwarna ink.
 - Gerak dimatikan saat perangkat meminta gerak minimal.
 
 ## Bahasa

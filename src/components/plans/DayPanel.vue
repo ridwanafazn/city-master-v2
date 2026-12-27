@@ -36,7 +36,7 @@ defineProps<{
   overflow: hidden;
   padding: 20px 22px;
   border-radius: var(--radius-card);
-  background: var(--tone-low);
+  background: var(--tone);
   color: var(--on-tone);
   box-shadow: var(--shadow-low);
 }
@@ -118,7 +118,6 @@ defineProps<{
 }
 
 .day-panel--large {
-  background: var(--tone);
   box-shadow: var(--shadow-mid);
 }
 

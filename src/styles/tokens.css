@@ -17,32 +17,32 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Surfaces get lighter as they rise: well, paper, surface, raised. */
-  --color-well: #161819;
-  --color-paper: #202324;
-  --color-surface: #2d3132;
-  --color-raised: #3d4345;
-  --color-raised-hover: #4a5153;
-  --color-line: #474d4f;
+  /* Surfaces get lighter as they rise: well, paper, then surface and raised. */
+  --color-well: #e4e4df;
+  --color-paper: #f6f6f3;
+  --color-surface: #ffffff;
+  --color-raised: #ffffff;
+  --color-raised-hover: #ebebe6;
+  --color-line: #d3d3cd;
 
-  --color-ink: #ece9e2;
-  --color-ink-hover: #d3cfc5;
-  --color-on-ink: #1c1e1f;
-  --color-muted: #b3b4ae;
+  --color-ink: #17191c;
+  --color-ink-hover: #33373c;
+  --color-on-ink: #ffffff;
+  --color-muted: #54575a;
 
-  --color-signal: #b8623c;
-  --color-signal-strong: #df9068;
-  --color-data: #7f9fb4;
-  --color-success-ink: #bfd09c;
-  --color-success-bg: #2d3624;
-  --color-danger: #eb9a8c;
-  --color-danger-solid: #9c3a2c;
-  --color-danger-hover: #843024;
-  --color-danger-bg: #42251f;
-  --color-warning: #e2bf80;
-  --color-warning-bg: #3d331f;
+  --color-signal: #db5a2b;
+  --color-signal-strong: #b03f12;
+  --color-data: #2b57bd;
+  --color-success-ink: #3a5714;
+  --color-success-bg: #dde8c8;
+  --color-danger: #a82a1c;
+  --color-danger-solid: #a82a1c;
+  --color-danger-hover: #871f13;
+  --color-danger-bg: #f5dcd6;
+  --color-warning: #7a4700;
+  --color-warning-bg: #f5e3b8;
 
   /* Semantic aliases used by components. */
   --bg: var(--color-paper);
@@ -97,9 +97,9 @@
   --radius-control: 4px;
 
   /* Three heights: controls, panels, then dialogs. */
-  --shadow-low: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.22);
-  --shadow-mid: 0 3px 5px rgba(0, 0, 0, 0.4), 0 14px 28px rgba(0, 0, 0, 0.42);
-  --shadow-high: 0 4px 8px rgba(0, 0, 0, 0.4), 0 24px 56px rgba(0, 0, 0, 0.55);
+  --shadow-low: 0 1px 2px rgba(23, 25, 28, 0.24), 0 2px 5px rgba(23, 25, 28, 0.12);
+  --shadow-mid: 0 2px 4px rgba(23, 25, 28, 0.18), 0 12px 26px rgba(23, 25, 28, 0.16);
+  --shadow-high: 0 4px 8px rgba(23, 25, 28, 0.2), 0 24px 56px rgba(23, 25, 28, 0.32);
 
   --motion-fast: 160ms;
   --motion-base: 200ms;
@@ -123,18 +123,12 @@
   --z-toast: 60;
 }
 
-/* One matte colour per training day. Days past the fifth start over. */
-.tone-1 { --tone: #87442b; }
-.tone-2 { --tone: #37566b; }
-.tone-3 { --tone: #56623b; }
-.tone-4 { --tone: #7a5f2f; }
-.tone-5 { --tone: #565a60; }
-
-:where(.tone-1, .tone-2, .tone-3, .tone-4, .tone-5) {
-  --on-tone: #f4f1ea;
-  /* A day that is not open sits lower and darker. */
-  --tone-low: color-mix(in srgb, var(--tone) 74%, var(--color-well));
-}
+/* One strong matte colour per training day. Days past the fifth start over. */
+.tone-1 { --tone: #db5a2b; --on-tone: #17191c; }
+.tone-2 { --tone: #2b57bd; --on-tone: #ffffff; }
+.tone-3 { --tone: #86ad45; --on-tone: #17191c; }
+.tone-4 { --tone: #e3ac30; --on-tone: #17191c; }
+.tone-5 { --tone: #74abc9; --on-tone: #17191c; }
 
 .type-data,
 .tabular-nums {
@@ -155,7 +149,7 @@
 
 .ui-v2-scope ::selection {
   background: var(--color-signal);
-  color: var(--color-well);
+  color: var(--color-ink);
 }
 
 .ui-v2-scope :where(input, textarea) {

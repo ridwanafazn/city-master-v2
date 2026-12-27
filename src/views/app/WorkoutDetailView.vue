@@ -1038,7 +1038,7 @@ onUnmounted(() => {
   }
 
   .stage__figure {
-    height: 172px;
+    height: 136px;
     order: 0;
   }
 

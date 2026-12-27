@@ -60,7 +60,7 @@ withDefaults(
 
 .ui-badge--signal {
   background: var(--color-signal);
-  color: var(--color-well);
+  color: var(--color-ink);
 }
 
 .ui-badge--data {

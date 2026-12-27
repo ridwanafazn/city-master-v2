@@ -29,7 +29,7 @@ JYMZ adalah aplikasi rekomendasi program latihan:
 - Public flow: form parameter → process console → weekly plan, tanpa login.
 - App flow: auth → onboarding/profile → plan → workout → progress.
 
-Tampilan memakai Flat 2.0 dengan dasar grafit dan satu warna doff untuk tiap hari latihan, dengan IBM Plex dan ikon Phosphor.
+Tampilan memakai Flat 2.0 dengan dasar terang dan satu warna doff untuk tiap hari latihan, dengan IBM Plex dan ikon Phosphor.
 Aturan desain yang mengikat ada di [`../DESIGN.md`](../DESIGN.md).
 
 ---

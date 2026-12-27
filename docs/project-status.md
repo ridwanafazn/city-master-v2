@@ -251,7 +251,7 @@ Released 2026-12-27. Railway `b6c12bf0`, rollback `2c1461f9`. Cloudflare
 
 ### M5.4 — UI/UX refresh
 
-- [x] New look: Flat 2.0 on dark graphite, one matte colour per training day, IBM Plex,
+- [x] New look: light Flat 2.0, one strong matte colour per training day, IBM Plex,
       Phosphor icons, top navigation on desktop. No text below 14 px.
 - [x] New launcher icons. The app installs on Android from Chrome; not yet tried on
       a physical phone.

@@ -390,11 +390,11 @@ perlakukan browser profile sebagai data sensitif.
 
 ### Arah visual
 
-Flat 2.0 dengan dasar grafit. Tiap hari latihan punya satu warna doff yang sama di semua layar:
+Flat 2.0 dengan dasar terang. Tiap hari latihan punya satu warna doff yang sama di semua layar:
 
-- karat `#87442B`, baja `#37566B`, zaitun `#56623B`, kuningan `#7A5F2F`, besi `#565A60`;
-- dasar `#202324`, teks `#ECE9E2`, teks kedua `#B3B4AE`;
-- hanya tema gelap;
+- oranye `#DB5A2B`, biru `#2B57BD`, hijau `#86AD45`, kuning `#E3AC30`, biru muda `#74ABC9`;
+- dasar `#F6F6F3`, teks `#17191C`, teks kedua `#54575A`;
+- hanya tema terang;
 - Phosphor satu-satunya ikon;
 - tanpa chart/animasi library besar.
 

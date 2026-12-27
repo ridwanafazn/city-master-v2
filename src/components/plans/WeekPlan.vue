@@ -108,7 +108,7 @@ async function move(index: number) {
   padding: 10px 18px;
   border: 0;
   border-radius: var(--radius-control);
-  background: var(--tone-low);
+  background: var(--tone);
   color: var(--on-tone);
   cursor: pointer;
   font-size: var(--text-body);
@@ -129,7 +129,6 @@ async function move(index: number) {
   margin-bottom: 0;
   padding-bottom: 18px;
   border-radius: var(--radius-card) var(--radius-card) 0 0;
-  background: var(--tone);
 }
 
 .week-plan__panel {
