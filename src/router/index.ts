@@ -59,6 +59,12 @@ const router = createRouter({
       meta: { title: 'Buat akun | JYMZ', guestOnly: true },
     },
     {
+      path: '/auth/reset-password',
+      name: 'reset-password',
+      component: () => import('../views/auth/PasswordResetView.vue'),
+      meta: { title: 'Reset password | JYMZ' },
+    },
+    {
       path: '/shared/:token',
       name: 'shared-plan',
       component: () => import('../views/shared/PublicPlanView.vue'),
@@ -128,6 +134,12 @@ const router = createRouter({
           name: 'app-progress',
           component: () => import('../views/app/ProgressView.vue'),
           meta: { title: 'Progres | JYMZ', requiresProfile: true },
+        },
+        {
+          path: 'admin/safety',
+          name: 'app-admin-safety',
+          component: () => import('../views/app/AdminSafetyView.vue'),
+          meta: { title: 'Laporan keamanan | JYMZ' },
         },
         {
           path: 'debug',

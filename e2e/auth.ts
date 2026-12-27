@@ -50,6 +50,15 @@ export async function fakeNeonAuth(page: Page): Promise<void> {
       }
       return route.fulfill({ json: { user, token } })
     }
+    if (path.endsWith('/request-password-reset')) {
+      return route.fulfill({ json: { status: true } })
+    }
+    if (path.endsWith('/reset-password')) {
+      const { token: resetToken } = route.request().postDataJSON() as { token: string }
+      return resetToken === 'good-token'
+        ? route.fulfill({ json: { status: true } })
+        : route.fulfill({ status: 400, json: { code: 'INVALID_TOKEN', message: 'Invalid token' } })
+    }
     if (path.endsWith('/get-session')) {
       return route.fulfill({ json: session, headers: token ? { 'set-auth-jwt': token } : {} })
     }

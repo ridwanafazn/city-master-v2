@@ -2,8 +2,11 @@
   <AuthShell title="Masuk" description="Lanjutkan catatan latihan dan plan Anda.">
     <form class="auth-form" novalidate @submit.prevent="submit">
       <div v-if="route.query.deleted === '1'" class="auth-notice" role="status">
-        Permintaan penghapusan akun diterima. Akun tidak dapat dipakai lagi setelah
-        masa tenggang berakhir.
+        Permintaan penghapusan akun diterima. Akun langsung nonaktif, dan datanya
+        dihapus permanen setelah masa tenggang 30 hari.
+      </div>
+      <div v-if="route.query.reset === '1'" class="auth-notice" role="status">
+        Password baru tersimpan. Silakan masuk.
       </div>
 
       <AppInput
@@ -35,6 +38,9 @@
       </AppButton>
     </form>
 
+    <p class="auth-switch">
+      <RouterLink :to="{ name: 'reset-password' }">Lupa password?</RouterLink>
+    </p>
     <p class="auth-switch">
       Belum punya akun?
       <RouterLink :to="{ name: 'sign-up', query: { redirectTo } }">Buat akun</RouterLink>

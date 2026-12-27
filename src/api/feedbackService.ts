@@ -4,6 +4,9 @@ import type {
   FeedbackOut,
   SafetyReportCreate,
   SafetyReportOut,
+  SafetyReportPage,
+  SafetyReportUpdate,
+  SafetyStatus,
 } from '../types/feedback'
 
 export const feedbackService = {
@@ -17,6 +20,26 @@ export const feedbackService = {
   ): Promise<SafetyReportOut> {
     const response = await apiClient.post<SafetyReportOut>(
       '/safety-reports',
+      payload,
+    )
+    return response.data
+  },
+
+  /** Admin only. */
+  async listSafetyReports(
+    status: SafetyStatus,
+    cursor: string | null,
+  ): Promise<SafetyReportPage> {
+    const response = await apiClient.get<SafetyReportPage>('/admin/safety-reports', {
+      params: { status, limit: 20, ...(cursor ? { cursor } : {}) },
+    })
+    return response.data
+  },
+
+  /** Admin only. */
+  async updateSafetyReport(id: string, payload: SafetyReportUpdate): Promise<SafetyReportOut> {
+    const response = await apiClient.patch<SafetyReportOut>(
+      `/admin/safety-reports/${id}`,
       payload,
     )
     return response.data

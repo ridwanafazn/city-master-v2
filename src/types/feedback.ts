@@ -3,6 +3,8 @@
 export type Difficulty = 'too_easy' | 'just_right' | 'too_hard'
 export type SafetySeverity = 'low' | 'medium' | 'high' | 'critical'
 
+export type SafetyStatus = 'open' | 'triaged' | 'resolved' | 'dismissed'
+
 export interface FeedbackCreate {
   plan_id?: string | null
   workout_session_id?: string | null
@@ -40,6 +42,16 @@ export interface SafetyExercise {
   label: string
   exerciseId: string
   planExerciseId?: string
+}
+
+export interface SafetyReportUpdate {
+  status: SafetyStatus
+  resolution_note?: string
+}
+
+export interface SafetyReportPage {
+  items: SafetyReportOut[]
+  next_cursor?: string | null
 }
 
 export interface SafetyReportOut {

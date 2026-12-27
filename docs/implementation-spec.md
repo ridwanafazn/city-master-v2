@@ -139,7 +139,10 @@ GET    /api/v1/me
 DELETE /api/v1/me
 ```
 
-Tidak ada social login, password reset UI, MFA, atau passkey. Bukti:
+Reset password: `/auth/reset-password` meminta tautan lewat email, lalu menerima
+`?token=` atau `?error=INVALID_TOKEN` dari Neon Auth.
+
+Tidak ada social login, MFA, atau passkey. Bukti:
 [`m1-auth-and-account.md`](m1-auth-and-account.md) dan
 [`ui-ux-v2-phase-4.md`](ui-ux-v2-phase-4.md).
 
@@ -542,22 +545,21 @@ dan [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md).
 
 ## 8. Known limitations dan deviasi
 
-1. **`plan_invalid` backend:** kombinasi cedera yang mengecualikan kaki pada plan
-   2–5 hari dapat memilih cardio day dengan 2 exercise, sementara validasi
-   mengharapkan 3. Juga mengenai BMI ≥ 25. Sudah diperbaiki di PR backend `#9`,
-   berlaku di produksi setelah deploy.
+1. **Batas gerakan per cedera:** heuristik konservatif di backend
+   (`app/domain/movement_limits.py`), belum ditinjau trainer. Plan lama tetap
+   memuat latihan lamanya sampai diganti atau dibuat ulang.
 2. **Progress rebuild-on-read:** `daily_metrics` dihapus lalu diinsert ulang.
-   Frontend men-serialize progress/insights/history. M5.1 menambah kunci per
-   pengguna di backend; sebelum di-deploy, client lain harus melakukan hal yang
-   sama.
+   Backend mengunci per pengguna sejak M5.1; frontend juga men-serialize
+   progress/insights/history.
 3. **Lighthouse terautentikasi belum dijalankan:** belum ada akun uji aman dan
    Neon branch terpisah. Yang ada baru public flow.
 4. **Lighthouse desktop `NO_FCP`:** kegagalan environment headless, bukan error
    aplikasi. Layout desktop diperiksa lewat screenshot 1440 dan DOM.
 5. **Railway Free sleep:** `sleepApplication: true`; cold start diterima dan
    ditangani banner/wake state.
-6. **Auth terbatas:** email/password; belum ada password reset UI, social login,
-   MFA, atau passkey.
+6. **Auth terbatas:** email/password dengan reset lewat email; belum ada social
+   login, MFA, atau passkey. Permintaan hapus akun tidak bisa dibatalkan dari
+   aplikasi.
 7. **Unit conversion:** preferensi imperial disimpan, tetapi input/display tetap
    cm/kg.
 8. **Guest plan import:** endpoint `POST /plans/import` ada; UI belum ada.
@@ -568,8 +570,8 @@ dan [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md).
     background sync/service worker.
 12. **Rest timer:** ada di UI v2 (90 s, +30, Lewati), tetapi tidak persisten
     setelah reload dan tanpa audio cue.
-13. **Admin triage:** endpoint admin feedback/safety/audit ada, tetapi belum ada
-    UI admin; belum ada feedback history untuk user.
+13. **Admin:** `/app/admin/safety` hanya menangani safety report. Feedback dan
+    audit masih lewat API; belum ada feedback history untuk user.
 14. **PWA:** belum ada manifest/service worker.
 15. **M6/M7:** deferred; jangan mengaktifkan flag atau membangun UI-nya tanpa
     permintaan eksplisit.
