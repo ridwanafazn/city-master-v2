@@ -52,7 +52,7 @@ test.describe('installed app', () => {
     await expect(page.locator('main h1')).toBeVisible()
 
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('jymz-v1')
+      const cache = await caches.open('jymz-v2')
       return (await cache.keys()).map((request) => new URL(request.url).pathname + new URL(request.url).search)
     })
     expect(cached).toContain('/')

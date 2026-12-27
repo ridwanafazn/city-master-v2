@@ -1,6 +1,6 @@
 <template>
   <section class="week-plan" aria-label="Latihan per hari">
-    <div class="week-plan__tabs" role="tablist" aria-label="Hari latihan">
+    <div v-if="days.length > 1" class="week-plan__tabs" role="tablist" aria-label="Hari latihan">
       <button
         v-for="(item, index) in days"
         :id="`${uid}-tab-${item.day}`"
@@ -27,8 +27,8 @@
       :id="`${uid}-panel`"
       class="week-plan__panel"
       :class="dayTone(active.day)"
-      role="tabpanel"
-      :aria-labelledby="`${uid}-tab-${active.day}`"
+      :role="days.length > 1 ? 'tabpanel' : undefined"
+      :aria-labelledby="days.length > 1 ? `${uid}-tab-${active.day}` : undefined"
     >
       <header class="week-plan__head">
         <div>

@@ -548,10 +548,18 @@ async function saveNotes() {
   await workoutStore.updateNotes(workout.value.id, notes.value || null)
 }
 
+/** A running session opens at the next exercise, a finished one at the first with sets. */
+function openExercise() {
+  const list = workout.value?.exercises ?? []
+  const wanted = list.find((exercise) => Boolean(exercise.sets.length) !== isInProgress.value)
+  activeExerciseId.value = (wanted ?? list[0])?.id ?? null
+}
+
 async function confirmComplete() {
   if (!workout.value) return
   const ok = await workoutStore.complete(workout.value.id, notes.value || null)
   if (ok) {
+    openExercise()
     notes.value = workoutStore.workout?.notes ?? notes.value
     completeSheetOpen.value = false
     stopRest()
@@ -612,12 +620,7 @@ onMounted(async () => {
   await workoutStore.load(workoutId.value)
   notes.value = workoutStore.workout?.notes ?? ''
   ensureDrafts()
-  activeExerciseId.value =
-    (isInProgress.value
-      ? workout.value?.exercises.find((exercise) => !exercise.sets.length)?.id
-      : undefined) ??
-    workoutStore.workout?.exercises[0]?.id ??
-    null
+  openExercise()
   workoutStore.refreshPending(workoutId.value)
   timer = setInterval(() => {
     now.value = Date.now()
