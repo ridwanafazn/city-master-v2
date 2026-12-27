@@ -2,6 +2,7 @@ import apiClient from './client'
 import type {
   FeedbackCreate,
   FeedbackOut,
+  FeedbackPage,
   SafetyReportCreate,
   SafetyReportOut,
   SafetyReportPage,
@@ -12,6 +13,13 @@ import type {
 export const feedbackService = {
   async submitFeedback(payload: FeedbackCreate): Promise<FeedbackOut> {
     const response = await apiClient.post<FeedbackOut>('/feedback', payload)
+    return response.data
+  },
+
+  async listFeedback(cursor: string | null): Promise<FeedbackPage> {
+    const response = await apiClient.get<FeedbackPage>('/feedback', {
+      params: { limit: 20, ...(cursor ? { cursor } : {}) },
+    })
     return response.data
   },
 

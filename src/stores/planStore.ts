@@ -115,6 +115,22 @@ export const usePlanStore = defineStore('plan', {
       }
     },
 
+    async importGuest(payload: PlanCreatePayload, idempotencyKey: string): Promise<Plan | null> {
+      this.saving = true
+      this.clearError()
+      try {
+        this.plan = await plansService.importPlan(payload, idempotencyKey)
+        this.notice = 'Program disimpan.'
+        return this.plan
+      } catch (error) {
+        this.error = messageFor(error, 'Gagal menyimpan program.')
+        this.errorCode = error instanceof ApiError ? error.code : null
+        return null
+      } finally {
+        this.saving = false
+      }
+    },
+
     async update(planId: string, payload: PlanUpdatePayload): Promise<boolean> {
       this.saving = true
       this.clearError()

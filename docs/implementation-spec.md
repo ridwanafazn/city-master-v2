@@ -6,7 +6,7 @@ Frontend produksi: app `4ce0e58` (deployment `1307cc5a`); deployment final
 `82be0184` (`818ff98`).  
 Backend produksi: `971a6d9` (deployment `110567c8`).  
 Scope: **M0–M5 + UI/UX v2 fase 0–6**  
-Di luar scope: **M6 Collaboration dan M7 Release hardening** (deferred)
+Di luar scope: **M6 Collaboration** (ditutup) dan **M7 Release hardening** (dibatalkan)
 
 Dokumen ini adalah rujukan tunggal untuk **spesifikasi yang benar-benar
 diterapkan**, bukan hanya rencana atau catatan handover. Jika ada konflik dengan
@@ -71,8 +71,8 @@ Stack yang dipakai:
 | M4 Workout & offline sync | selesai | [`m4-workout-execution.md`](m4-workout-execution.md) |
 | M5 Progress, feedback, safety | selesai | [`m5-progress-feedback.md`](m5-progress-feedback.md) |
 | UI/UX v2 fase 0–6 | selesai & deployed | [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md) |
-| M6 Collaboration | deferred | tidak ada UI/flag produksi |
-| M7 Release hardening | deferred | lightweight deploy, bukan M7 penuh |
+| M6 Collaboration | ditutup | dataset dan rancangan fitur sudah dari personal trainer; tidak ada UI |
+| M7 Release hardening | dibatalkan | |
 
 Catatan: backend `main` juga berisi kode P1/P2 di balik flag (trainer,
 notifications, organizations, research, ops). Produksi hanya mengekspos endpoint
@@ -454,6 +454,7 @@ Toast, Skeleton, EmptyState, ErrorState, ServerWakeBanner
 | `/app/workouts` | auth + profile | riwayat |
 | `/app/workouts/:workoutId` | auth + profile | logger/detail |
 | `/app/progress` | auth + profile | progress |
+| `/app/feedback` | authenticated | riwayat masukan |
 | `/app/debug` | authenticated, hidden | diagnostics |
 | fallback | public | redirect `/` |
 
@@ -571,9 +572,10 @@ dan [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md).
 12. **Rest timer:** ada di UI v2 (90 s, +30, Lewati), tetapi tidak persisten
     setelah reload dan tanpa audio cue.
 13. **Admin:** `/app/admin/safety` hanya menangani safety report. Feedback dan
-    audit masih lewat API; belum ada feedback history untuk user.
-14. **PWA:** belum ada manifest/service worker.
-15. **M6/M7:** deferred; jangan mengaktifkan flag atau membangun UI-nya tanpa
+    audit masih lewat API; riwayat masukan pengguna ada di `/app/feedback`.
+14. **PWA:** `public/sw.js` menyimpan shell, `assets`, dan `fonts`. Respons API,
+    halaman auth, dan gambar latihan tidak disimpan.
+15. **M6/M7:** ditutup dan dibatalkan; jangan mengaktifkan flag atau membangun UI-nya tanpa
     permintaan eksplisit.
 16. **Database lokal:** `.env.local` memakai branch Neon `dev`, terpisah dari
     produksi (`main`). Checkout lama bisa masih menunjuk ke produksi; periksa dulu.

@@ -1,8 +1,8 @@
 # JYMZ project status
 
 Last updated: **2026-12-27**  
-Branch: `feat/m5-2-account-safety`  
-Scope decision: **M5.1 → M5.2 → M5.3 (optional); M6 and M7 stay deferred**.
+Branch: `feat/m5-3-convenience`  
+Scope decision: **M5.1 → M5.2 → M5.3 → M5.4; M6 is closed and M7 is dropped**.
 
 ## 1. Status summary
 
@@ -10,10 +10,11 @@ Scope decision: **M5.1 → M5.2 → M5.3 (optional); M6 and M7 stay deferred**.
 |---|---|
 | Product milestones M0–M5 | ✅ Complete |
 | M5.1 — Stabilization | ✅ Merged & deployed; three follow-ups open |
-| M5.2 — Account completeness & training safety | 🔄 In progress: code ready, not merged or deployed |
-| M5.3 — Convenience | 📋 Optional |
-| M6 — Collaboration | ⏸ Deferred indefinitely |
-| M7 — Release hardening | ⏸ Deferred indefinitely |
+| M5.2 — Account completeness & training safety | ✅ Merged & deployed; permanent deletion still off |
+| M5.3 — Convenience | ✅ Code ready |
+| M5.4 — UI/UX refresh | 🔄 In progress |
+| M6 — Collaboration | ✅ Closed; trainer input is already in the product |
+| M7 — Release hardening | ❌ Dropped |
 | Frontend production | ✅ Cloudflare Pages |
 | Backend production | ✅ Railway |
 | Database / auth | ✅ Neon Postgres + Neon Auth |
@@ -24,8 +25,10 @@ Scope decision: **M5.1 → M5.2 → M5.3 (optional); M6 and M7 stay deferred**.
 | Implementation spec | ✅ [`implementation-spec.md`](implementation-spec.md) |
 | Handover | ✅ Documented in [`handover.md`](handover.md) |
 
-M6 and M7 are intentionally deferred until further notice. They are not
-required for the current product scope. The active workstream is M5.2; see
+The dataset and the feature design come from a personal trainer at a gym in
+Cibiru, Bandung, so M6 needs no further work. The collaboration endpoints in the
+backend stay disabled. M7 was dropped on 2026-12-27. The active workstream is
+M5.4; see
 [section 7](#7-next-workstream).
 
 ## 2. Completed milestones
@@ -76,7 +79,11 @@ Deployment targets:
   Pages deployment `787192c6` (commit `0c72d6d`). Roll back to `110567c8` and
   `82be0184`. The public flow, sign-in guard and `/metrics` were checked live.
 - Built M5.2 on `feat/m5-2-account-safety` branches in both repositories.
-  Nothing from M5.2 is merged or deployed yet.
+  Merged through backend PR `#12` and frontend PR `#2`.
+- Deployed M5.2: Railway deployment `2c1461f9` (commit `df862fe`) and Cloudflare
+  Pages (commit `1aca59c`). Roll back to `3641b3bd` and `787192c6`. Public flow,
+  sign-in guard and the reset page passed a browser check in production.
+- Granted the owner's account the `platform_admin` role.
 - The first E2E run found that between about 1024 and 1400 px the "Catat set"
   button was covered by the session notes panel. Fixed in `WorkoutDetailView.vue`.
 
@@ -176,27 +183,26 @@ Deployment targets:
 7. The banner source and final assets are currently documentation files, not
    part of the app bundle.
 
-## 6. Deferred work
+## 6. Closed and dropped work
 
 ### M6 — Collaboration
 
 Trainer profile and clients, invitations and scopes, comments and reviews,
 notifications/calendar, organizations.
 
-**Status:** deferred indefinitely. Do not start without a new explicit request.
+**Status:** closed. A personal trainer in Cibiru, Bandung provided the dataset and
+feature design. No collaboration UI is planned.
 
 ### M7 — Release hardening
 
 Staging environment, E2E suite, performance gates, rollback plan, operational
 runbook.
 
-**Status:** deferred indefinitely. The current deployment is a lightweight
-production deploy, not full M7 hardening.
+**Status:** dropped on 2026-12-27.
 
 ## 7. Next workstream
 
-UI/UX v2 is complete and deployed. The order from here is M5.1, M5.2, then
-M5.3 if it is still wanted.
+UI/UX v2 is complete and deployed. The current milestone is M5.4.
 
 ### M5.1 — Stabilization (deployed)
 
@@ -216,7 +222,7 @@ Goal: what already exists works reliably and stays that way.
 - [ ] Retire the old Render service, which is still live.
 - [ ] Review the four open Dependabot PRs after the CI fix is on `main`.
 
-### M5.2 — Account completeness & training safety (code ready)
+### M5.2 — Account completeness & training safety (deployed)
 
 - [x] Password reset at `/auth/reset-password`, linked from the sign-in page.
 - [x] Accounts are really deleted after the 30-day grace period, including the
@@ -224,21 +230,27 @@ Goal: what already exists works reliably and stays that way.
 - [x] Injury limits per movement, for example no running or jumping with a
       `knee` injury.
 - [x] Admin page for safety reports at `/app/admin/safety`.
-- [ ] Merge the backend first, then the frontend: its E2E suite uses backend `main`.
-- [ ] Deploy both. Run `scripts/purge_accounts.py --dry-run` against production
-      before setting `ACCOUNT_PURGE_ENABLED=true`.
+- [x] Merged and deployed.
+- [ ] Set `ACCOUNT_PURGE_ENABLED=true`. The dry run on 2026-12-27 found one
+      account that would be deleted at once; the owner has to approve that.
 - [ ] Reset a real password once in production to confirm the email arrives.
-- [ ] Grant the first admin with `scripts/grant_admin.py <user-id>`.
-- [ ] Have a qualified trainer review `app/domain/movement_limits.py`.
+- [x] First admin granted with `scripts/grant_admin.py <user-id>`.
+- [ ] Have the trainer review `app/domain/movement_limits.py`. It was written
+      after the trainer's input.
 
-### M5.3 — Convenience (optional)
+### M5.3 — Convenience
 
-- [ ] PWA: manifest and service worker.
-- [ ] Import a guest plan after signing up.
-- [ ] Feedback history for users.
+- [x] Installable app. `public/sw.js` opens the app offline and never caches API
+      responses or page addresses.
+- [x] A program made without an account can be saved after signing up. It is not
+      offered when the profile has an injury the program did not consider.
+- [x] Feedback history at `/app/feedback`.
 
-M7 resumes when people use the app regularly. M6 waits for a trainer or gym that
-wants it.
+### M5.4 — UI/UX refresh
+
+- [ ] One readable typeface, no monospace labels, no text below 12 px.
+- [ ] Plain Indonesian copy without engine jargon.
+- [ ] Every screen checked on phone, tablet and desktop.
 
 Spesifikasi implementasi terkini: [`implementation-spec.md`](implementation-spec.md).  
 Handover dan deploy runbook: [`handover.md`](handover.md).

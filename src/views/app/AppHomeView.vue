@@ -40,6 +40,8 @@
       </AppButton>
     </div>
 
+    <GuestPlanOffer v-if="auth.profileComplete" />
+
     <p v-if="stale && savedAt" class="stale-note">
       Menampilkan data terakhir dari pukul {{ savedAtLabel }}. Tarik data terbaru
       saat koneksi stabil.
@@ -251,6 +253,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowRight, CalendarDays, Plus, RefreshCw } from '@lucide/vue'
+import GuestPlanOffer from '../../components/plans/GuestPlanOffer.vue'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import Badge from '../../components/ui-v2/Badge.vue'
 import EmptyState from '../../components/ui-v2/EmptyState.vue'

@@ -90,6 +90,12 @@
           <RouterLink to="/app/admin/safety" class="text-link">Laporan keamanan</RouterLink>
         </section>
 
+        <section class="rail-block" aria-labelledby="feedback-title">
+          <h2 id="feedback-title">Masukan</h2>
+          <p class="rail-copy">Lihat lagi masukan yang pernah Anda kirim.</p>
+          <RouterLink to="/app/feedback" class="text-link">Riwayat masukan</RouterLink>
+        </section>
+
         <section class="rail-block" aria-labelledby="data-title">
           <h2 id="data-title">Data</h2>
           <p class="rail-copy">

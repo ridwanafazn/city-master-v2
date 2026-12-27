@@ -178,6 +178,7 @@ import {
   GOAL_OPTIONS,
   injuryLabel,
 } from '../../lib/profileOptions'
+import { readGuestPlan } from '../../lib/guestPlan'
 import { useAuthStore } from '../../stores/authStore'
 import { useProfileStore } from '../../stores/profileStore'
 import type { ProfileInput } from '../../types/profile'
@@ -281,7 +282,9 @@ async function submit() {
     },
   })
   if (ok) {
-    await router.replace({ name: 'app-account', query: { onboarding: 'done' } })
+    await router.replace(
+      readGuestPlan() ? '/app' : { name: 'app-account', query: { onboarding: 'done' } },
+    )
   }
 }
 
