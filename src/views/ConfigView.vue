@@ -3,26 +3,17 @@
     <header class="public-top">
       <RouterLink to="/" class="public-brand">JYMZ</RouterLink>
       <div class="public-top__actions">
-        <span class="type-data">Engine publik</span>
         <RouterLink to="/auth/sign-in" class="text-link">Masuk</RouterLink>
       </div>
     </header>
 
     <main class="config-main">
       <header class="config-head">
-        <div>
-          <h1>Parameter latihan</h1>
-          <p>
-            Isi biometrik dan batasan. Rule engine menyusun split, lalu
-            genetic optimizer memilih exercise yang aman untuk cedera dan
-            equipment Anda.
-          </p>
-        </div>
-        <div class="bmi-panel">
-          <span class="type-label">BMI</span>
-          <strong class="type-data">{{ store.currentBmi.toFixed(1) }}</strong>
-          <Badge :variant="bmiTone">{{ bmiCategory.label }}</Badge>
-        </div>
+        <h1>Buat program latihan mingguan</h1>
+        <p>
+          Isi data tubuh, hari latihan, dan bagian yang cedera. Program langsung
+          jadi dan Anda belum perlu membuat akun.
+        </p>
       </header>
 
       <p v-if="localError" class="inline-error" role="alert">{{ localError }}</p>
@@ -30,20 +21,16 @@
       <form class="config-layout" novalidate @submit.prevent="startEngine">
         <div class="config-form">
           <section class="form-block" aria-labelledby="biometrics-title">
-            <h2 id="biometrics-title">Biometrik</h2>
-            <p class="form-lede">
-              Dasar perhitungan volume dan batas latihan mingguan.
-            </p>
+            <h2 id="biometrics-title">Data tubuh</h2>
             <div class="form-grid">
               <AppSelect
                 v-model="store.userProfile.gender"
-                label="Gender"
-                :options="genderOptions"
-                hint="Fokus upper/lower mengikuti pilihan ini."
+                label="Jenis kelamin"
+                :options="GENDER_OPTIONS"
               />
               <AppInput
                 v-model="heightModel"
-                label="Tinggi (cm)"
+                label="Tinggi dalam cm"
                 type="number"
                 min="100"
                 max="250"
@@ -54,7 +41,7 @@
               />
               <AppInput
                 v-model="weightModel"
-                label="Berat (kg)"
+                label="Berat dalam kg"
                 type="number"
                 min="30"
                 max="200"
@@ -66,26 +53,19 @@
             </div>
 
             <div class="days-row">
-              <div>
-                <span class="field-title">Hari tersedia / minggu</span>
-                <p class="form-hint">Plan akan mengisi jumlah hari ini.</p>
-              </div>
-              <SegmentedControl v-model="daysModel" label="Hari tersedia per minggu" :options="dayOptions" />
+              <span class="field-title">Hari latihan per minggu</span>
+              <SegmentedControl v-model="daysModel" label="Hari latihan per minggu" :options="dayOptions" />
             </div>
           </section>
 
           <section class="form-block" aria-labelledby="constraints-title">
-            <h2 id="constraints-title">Batasan</h2>
-            <p class="form-lede">
-              Tandai area yang harus dihindari dan area yang ingin diprioritaskan.
-            </p>
+            <h2 id="constraints-title">Bagian tubuh</h2>
 
             <div class="chip-section">
               <div class="chip-section__head">
-                <h3>Batasan cedera</h3>
-                <span class="type-data">{{ store.userProfile.injuries.length }} dipilih</span>
+                <h3>Cedera</h3>
               </div>
-              <p class="form-hint">Klik untuk memilih. Area ini akan dihindari.</p>
+              <p class="form-hint">Latihan untuk bagian ini tidak akan dipilih.</p>
               <div class="chip-grid">
                 <Chip
                   v-for="part in BODY_PART_OPTIONS"
@@ -100,10 +80,9 @@
 
             <div class="chip-section">
               <div class="chip-section__head">
-                <h3>Target fokus</h3>
-                <span class="type-data">{{ store.userProfile.preferred_body_part.length }} dipilih</span>
+                <h3>Prioritas</h3>
               </div>
-              <p class="form-hint">Opsional. Kosong berarti split otomatis.</p>
+              <p class="form-hint">Boleh dikosongkan.</p>
               <div class="chip-grid">
                 <Chip
                   v-for="part in BODY_PART_OPTIONS"
@@ -119,11 +98,10 @@
 
           <section class="form-block" aria-labelledby="equipment-title">
             <div class="chip-section__head">
-              <h2 id="equipment-title">Peralatan</h2>
-              <span class="type-data">{{ store.userProfile.preferred_equipment.length }} dipilih</span>
+              <h2 id="equipment-title">Alat</h2>
             </div>
             <p class="form-lede">
-              Kosong berarti semua equipment dianggap tersedia.
+              Kosongkan jika semua alat tersedia.
             </p>
             <div class="chip-grid">
               <Chip
@@ -142,20 +120,16 @@
           <div class="run-panel">
             <h2>Ringkasan</h2>
             <dl class="rail-list">
-              <div><dt>BMI</dt><dd>{{ store.currentBmi.toFixed(1) }} · {{ bmiCategory.label }}</dd></div>
+              <div><dt>BMI</dt><dd>{{ bmiText }}</dd></div>
               <div><dt>Hari</dt><dd>{{ store.userProfile.available_days }}</dd></div>
-              <div><dt>Cedera</dt><dd>{{ store.userProfile.injuries.length }}</dd></div>
-              <div><dt>Target</dt><dd>{{ store.userProfile.preferred_body_part.length }}</dd></div>
-              <div><dt>Equipment</dt><dd>{{ store.userProfile.preferred_equipment.length || 'Semua' }}</dd></div>
+              <div><dt>Cedera</dt><dd>{{ listText(store.userProfile.injuries, 'Tidak ada') }}</dd></div>
+              <div><dt>Prioritas</dt><dd>{{ listText(store.userProfile.preferred_body_part, 'Otomatis') }}</dd></div>
+              <div><dt>Alat</dt><dd>{{ store.userProfile.preferred_equipment.length ? `${store.userProfile.preferred_equipment.length} dipilih` : 'Semua' }}</dd></div>
             </dl>
-            <AppButton type="submit" hero block size="lg" :loading="store.isProcessing">
-              Jalankan optimasi
+            <AppButton type="submit" block size="lg" :loading="store.isProcessing">
+              Buat program
               <ArrowRight :size="18" aria-hidden="true" />
             </AppButton>
-            <p class="run-note">
-              Proses berjalan di server. Anda tidak perlu akun untuk mencoba
-              engine publik.
-            </p>
           </div>
         </aside>
       </form>
@@ -170,12 +144,10 @@ import { ArrowRight } from '@lucide/vue'
 import AppButton from '../components/ui-v2/AppButton.vue'
 import AppInput from '../components/ui-v2/AppInput.vue'
 import AppSelect from '../components/ui-v2/AppSelect.vue'
-import Badge from '../components/ui-v2/Badge.vue'
 import Chip from '../components/ui-v2/Chip.vue'
 import SegmentedControl from '../components/ui-v2/SegmentedControl.vue'
-import { BODY_PART_OPTIONS, bodyPartLabel } from '../lib/planOptions'
-import { EQUIPMENT_OPTIONS, equipmentLabel } from '../lib/profileOptions'
-import { preloadUiFonts } from '../lib/preloadFonts'
+import { bmiLabel, BODY_PART_OPTIONS, bodyPartLabel } from '../lib/planOptions'
+import { EQUIPMENT_OPTIONS, equipmentLabel, GENDER_OPTIONS } from '../lib/profileOptions'
 import { useFitnessStore } from '../stores/fitnessStore'
 import type { UiOption } from '../components/ui-v2'
 
@@ -185,12 +157,7 @@ const localError = ref('')
 const heightError = ref('')
 const weightError = ref('')
 
-preloadUiFonts()
 
-const genderOptions: UiOption[] = [
-  { value: 'male', label: 'Male' },
-  { value: 'female', label: 'Female' },
-]
 const dayOptions: UiOption[] = [1, 2, 3, 4, 5].map((days) => ({
   value: String(days),
   label: `${days} hari`,
@@ -229,14 +196,16 @@ watch(
   },
 )
 
-const bmiCategory = computed(() => {
+const bmiText = computed(() => {
   const bmi = store.currentBmi
-  if (bmi < 18.5) return { label: 'Underweight', tone: 'warning' as const }
-  if (bmi < 25) return { label: 'Normal', tone: 'success' as const }
-  if (bmi < 30) return { label: 'Overweight', tone: 'warning' as const }
-  return { label: 'Obese', tone: 'danger' as const }
+  const category =
+    bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Overweight' : 'Obesitas'
+  return `${bmi.toLocaleString('id-ID', { maximumFractionDigits: 1 })}, ${bmiLabel(category)}`
 })
-const bmiTone = computed(() => bmiCategory.value.tone)
+
+function listText(parts: string[], empty: string): string {
+  return parts.length ? parts.map(bodyPartLabel).join(', ') : empty
+}
 
 function toggle(array: string[], item: string) {
   const index = array.indexOf(item)
@@ -249,10 +218,10 @@ function validate(): boolean {
   heightError.value = ''
   weightError.value = ''
   if (!store.userProfile.height_cm || store.userProfile.height_cm < 100 || store.userProfile.height_cm > 250) {
-    heightError.value = 'Isi tinggi antara 100–250 cm.'
+    heightError.value = 'Isi tinggi antara 100 dan 250 cm.'
   }
   if (!store.userProfile.weight_kg || store.userProfile.weight_kg < 30 || store.userProfile.weight_kg > 200) {
-    weightError.value = 'Isi berat antara 30–200 kg.'
+    weightError.value = 'Isi berat antara 30 dan 200 kg.'
   }
   return !heightError.value && !weightError.value
 }
@@ -279,7 +248,7 @@ function startEngine() {
   max-width: var(--content-max);
   margin: 0 auto;
   padding: 20px var(--gutter-mobile);
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .public-brand {
@@ -287,10 +256,9 @@ function startEngine() {
   align-items: center;
   min-height: var(--touch-target);
   color: var(--color-ink);
-  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
@@ -302,8 +270,7 @@ function startEngine() {
 
 .public-top__actions .type-data {
   color: var(--color-muted);
-  font-size: 0.625rem;
-  text-transform: uppercase;
+  font-size: var(--text-label);
 }
 
 .text-link {
@@ -313,8 +280,8 @@ function startEngine() {
   min-width: var(--touch-target);
   min-height: var(--touch-target);
   color: var(--color-signal-strong);
-  font-size: 0.8125rem;
-  font-weight: 650;
+  font-size: var(--text-small);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -327,46 +294,18 @@ function startEngine() {
   padding: 40px var(--gutter-mobile) 64px;
 }
 
-.config-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-ink);
-}
-
 .config-head h1 {
-  max-width: 16ch;
+  max-width: 18ch;
   margin: 0;
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
-  font-weight: 750;
-  letter-spacing: -0.035em;
-  line-height: 0.96;
+  font-size: var(--text-display);
+  text-wrap: balance;
 }
 
 .config-head p {
-  max-width: 62ch;
-  margin: 16px 0 0;
+  max-width: 58ch;
+  margin: 12px 0 0;
   color: var(--color-muted);
   font-size: var(--text-body-lg);
-  line-height: var(--leading-relaxed);
-}
-
-.bmi-panel {
-  display: grid;
-  flex: 0 0 auto;
-  gap: 4px;
-  min-width: 150px;
-  padding: 16px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
-}
-
-.bmi-panel strong {
-  font-size: 2.25rem;
-  line-height: 1;
 }
 
 .config-layout {
@@ -385,7 +324,7 @@ function startEngine() {
   display: grid;
   gap: 14px;
   padding-top: 18px;
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .form-block h2 {
@@ -416,14 +355,14 @@ function startEngine() {
 }
 
 .field-title {
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   font-weight: 600;
 }
 
 .form-hint {
   margin: 3px 0 0;
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   line-height: 1.45;
 }
 
@@ -448,7 +387,7 @@ function startEngine() {
 
 .chip-section__head span {
   color: var(--color-muted);
-  font-size: 0.625rem;
+  font-size: var(--text-label);
 }
 
 .chip-grid {
@@ -466,7 +405,7 @@ function startEngine() {
   display: grid;
   gap: 16px;
   padding: 20px;
-  border: 1px solid var(--color-ink);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-surface-raised);
 }
@@ -490,21 +429,14 @@ function startEngine() {
 
 .rail-list dt {
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 
 .rail-list dd {
   margin: 0;
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   text-align: right;
-}
-
-.run-note {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 0.75rem;
-  line-height: 1.5;
 }
 
 .inline-error {
@@ -514,7 +446,7 @@ function startEngine() {
   border-radius: var(--radius-control);
   background: var(--color-danger-bg);
   color: var(--color-danger);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 @media (min-width: 641px) {
@@ -526,18 +458,6 @@ function startEngine() {
 }
 
 @media (max-width: 900px) {
-  .config-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .bmi-panel {
-    width: 100%;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 12px;
-  }
-
   .config-layout {
     grid-template-columns: 1fr;
     gap: 32px;

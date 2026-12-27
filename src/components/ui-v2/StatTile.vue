@@ -38,7 +38,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
 <template>
   <div class="ui-stat">
     <div class="ui-stat__head">
-      <span class="type-label ui-stat__label">{{ label }}</span>
+      <span class="ui-stat__label">{{ label }}</span>
       <span v-if="$slots.icon" class="ui-stat__icon" aria-hidden="true">
         <slot name="icon" />
       </span>
@@ -97,7 +97,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
 
 .ui-stat__value {
   color: var(--color-ink);
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-size: var(--text-h1);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -105,7 +105,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
 
 .ui-stat__unit {
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .ui-stat__trend {
@@ -113,7 +113,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
   align-items: center;
   gap: 4px;
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
 }
 

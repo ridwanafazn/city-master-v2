@@ -24,7 +24,7 @@ test('a program made before signing up can be saved to the account', async ({ pa
 
 test('a guest program is not offered when the profile has a new injury', async ({ page }) => {
   await makeGuestPlan(page)
-  await signUp(page, 'tamu-lutut', 'Knee')
+  await signUp(page, 'tamu-lutut', 'Lutut')
   await expect(page.getByRole('button', { name: 'Buat program baru' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Simpan program' })).toHaveCount(0)
 })
@@ -33,8 +33,8 @@ test('sent feedback shows up in the history', async ({ page }) => {
   await signUp(page, 'masukan')
   await createPlan(page, 'Plan masukan')
   await page.getByLabel('Komentar').fill('Istirahatnya kurang lama')
-  await page.getByRole('button', { name: 'Kirim feedback' }).click()
-  await expect(page.getByText('Feedback terkirim.')).toBeVisible()
+  await page.getByRole('button', { name: 'Kirim masukan' }).click()
+  await expect(page.getByText('Masukan terkirim.')).toBeVisible()
 
   await page.goto('/app/account')
   await page.getByRole('link', { name: 'Riwayat masukan' }).click()

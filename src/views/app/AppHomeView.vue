@@ -1,26 +1,14 @@
 <template>
   <div class="today">
     <header class="today-head">
-      <div class="today-head__copy">
-        <p class="today-date">{{ dateLabel }}</p>
-        <h1 class="today-title">{{ greeting }}, {{ firstName }}.</h1>
-        <p class="today-lede">
-          Satu sesi yang jelas lebih baik daripada dashboard yang penuh angka.
-          Mulai dari yang sudah tercatat.
-        </p>
+      <div>
+        <h1>{{ greeting }}, {{ firstName }}</h1>
+        <p>{{ dateLabel }}</p>
       </div>
-      <div class="today-head__actions">
-        <Badge v-if="auth.me && auth.profileComplete" variant="success" dot>Profil siap</Badge>
-        <AppButton
-          variant="ghost"
-          size="sm"
-          :loading="refreshing"
-          @click="refresh"
-        >
-          <RefreshCw v-if="!refreshing" :size="15" aria-hidden="true" />
-          Muat ulang
-        </AppButton>
-      </div>
+      <AppButton variant="ghost" size="sm" :loading="refreshing" @click="refresh">
+        <RefreshCw v-if="!refreshing" :size="16" aria-hidden="true" />
+        Muat ulang
+      </AppButton>
     </header>
 
     <div
@@ -29,10 +17,9 @@
       role="status"
     >
       <div>
-        <strong>Profil belum lengkap.</strong>
+        <strong>Profil belum lengkap</strong>
         <p>
-          Lengkapi tinggi, berat, equipment, cedera, dan consent agar JYMZ bisa
-          membuat plan yang aman.
+          Isi tinggi, berat, alat, dan cedera supaya programnya aman untuk Anda.
         </p>
       </div>
       <AppButton size="sm" @click="router.push('/app/onboarding')">
@@ -43,8 +30,7 @@
     <GuestPlanOffer v-if="auth.profileComplete" />
 
     <p v-if="stale && savedAt" class="stale-note">
-      Menampilkan data terakhir dari pukul {{ savedAtLabel }}. Tarik data terbaru
-      saat koneksi stabil.
+      Ini data terakhir dari pukul {{ savedAtLabel }}. Muat ulang saat koneksi stabil.
     </p>
 
     <div v-if="loading" class="today-grid" aria-busy="true" aria-label="Memuat hari ini">
@@ -77,28 +63,18 @@
         <article v-if="activeWorkout" class="session-card session-card--live">
           <header class="session-card__head">
             <div>
-              <h2>{{ activeWorkout.title }}</h2>
+              <h2>{{ sessionTitle(activeWorkout.title) }}</h2>
               <p class="session-meta">
-                Day {{ activeWorkout.day_number ?? '—' }} · {{ activeWorkout.focus }}
+                {{ focusLabel(activeWorkout.focus) }}, {{ activeWorkout.exercise_count }} latihan
               </p>
             </div>
-            <Badge variant="signal" dot>Live</Badge>
+            <Badge variant="signal">Berjalan</Badge>
           </header>
 
-          <div class="session-stats">
-            <div>
-              <span>Set tercatat</span>
-              <strong>{{ activeWorkout.total_sets }}</strong>
-            </div>
-            <div>
-              <span>Volume</span>
-              <strong>{{ formatKg(activeWorkout.total_volume_kg) }}</strong>
-            </div>
-            <div>
-              <span>Latihan</span>
-              <strong>{{ activeWorkout.exercise_count }}</strong>
-            </div>
-          </div>
+          <p class="session-progress">
+            {{ activeWorkout.total_sets }} set tercatat, total beban
+            {{ formatKg(activeWorkout.total_volume_kg) }}.
+          </p>
 
           <div class="session-actions">
             <AppButton @click="continueWorkout">
@@ -114,23 +90,21 @@
         <article v-else-if="plan && nextDay" class="session-card">
           <header class="session-card__head">
             <div>
-              <h2>Day {{ nextDay.day }} · {{ nextDay.day_focus }}</h2>
+              <h2>Hari {{ nextDay.day }}, {{ focusLabel(nextDay.day_focus) }}</h2>
               <p class="session-meta">
-                {{ plan.title }} · {{ nextDay.exercises.length }} latihan ·
-                {{ plan.split_type }}
+                {{ nextDay.exercises.length }} latihan dari {{ plan.title }}
               </p>
             </div>
-            <Badge variant="data">{{ plan.current_version ? `v${plan.current_version}` : 'Plan' }}</Badge>
           </header>
 
           <div class="exercise-list">
             <div
-              v-for="exercise in nextDay.exercises.slice(0, 4)"
+              v-for="exercise in nextDay.exercises"
               :key="exercise.id"
               class="exercise-row"
             >
-              <span>{{ exercise.exercise_name }}</span>
-              <span>{{ exercise.body_part }}</span>
+              <span>{{ capitalize(exercise.exercise_name) }}</span>
+              <span>{{ bodyPartLabel(exercise.body_part) }}</span>
             </div>
           </div>
 
@@ -141,20 +115,20 @@
               Mulai sesi
               <ArrowRight :size="17" aria-hidden="true" />
             </AppButton>
-            <AppButton variant="secondary" @click="openPlan">Lihat plan</AppButton>
+            <AppButton variant="secondary" @click="openPlan">Lihat program</AppButton>
           </div>
         </article>
 
         <EmptyState
           v-else
-          title="Belum ada plan untuk hari ini"
-          description="Buat plan pertama dari profil Anda. Setelah itu JYMZ akan menandai sesi berikutnya di sini."
+          title="Belum ada program"
+          description="Buat program dari profil Anda. Sesi berikutnya akan tampil di sini."
         >
           <template #icon><CalendarDays :size="24" /></template>
           <template #action>
             <AppButton @click="router.push('/app/plans/new')">
               <Plus :size="17" aria-hidden="true" />
-              Buat plan
+              Buat program
             </AppButton>
           </template>
         </EmptyState>
@@ -175,13 +149,13 @@
                 <th scope="col">Tanggal</th>
                 <th scope="col">Sesi</th>
                 <th scope="col">Set</th>
-                <th scope="col">Volume</th>
+                <th scope="col">Total beban</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="session in recentWorkouts" :key="session.id">
                 <td>{{ formatSessionDate(session.started_at) }}</td>
-                <td>{{ session.title }}</td>
+                <td>{{ sessionTitle(session.title) }}</td>
                 <td>{{ session.total_sets }}</td>
                 <td>{{ formatKg(session.total_volume_kg) }}</td>
               </tr>
@@ -205,7 +179,7 @@
                 <td>{{ week?.workouts_completed ?? 0 }}</td>
               </tr>
               <tr>
-                <th scope="row">Volume</th>
+                <th scope="row">Total beban</th>
                 <td>{{ formatKg(week?.total_volume_kg ?? 0) }}</td>
               </tr>
               <tr>
@@ -217,33 +191,18 @@
                 <td>{{ formatDuration(week?.duration_seconds ?? 0) }}</td>
               </tr>
               <tr>
-                <th scope="row">Streak</th>
+                <th scope="row">Latihan beruntun</th>
                 <td>{{ streakDays }} hari</td>
               </tr>
               <tr>
-                <th scope="row">28 hari</th>
+                <th scope="row">4 minggu terakhir</th>
                 <td>{{ workoutsLast28Days }} sesi</td>
               </tr>
             </tbody>
           </table>
 
-          <p v-if="insights?.summary" class="ledger__summary">{{ insights.summary }}</p>
         </section>
 
-        <nav class="rail-links" aria-label="Akses cepat">
-          <RouterLink to="/app/progress">
-            <span>Progres</span>
-            <ArrowRight :size="16" aria-hidden="true" />
-          </RouterLink>
-          <RouterLink to="/app/workouts">
-            <span>Riwayat sesi</span>
-            <ArrowRight :size="16" aria-hidden="true" />
-          </RouterLink>
-          <RouterLink to="/app/plans">
-            <span>Daftar plan</span>
-            <ArrowRight :size="16" aria-hidden="true" />
-          </RouterLink>
-        </nav>
       </aside>
     </div>
   </div>
@@ -263,6 +222,7 @@ import { plansService } from '../../api/plansService'
 import { progressService } from '../../api/progressService'
 import { workoutsService } from '../../api/workoutsService'
 import { readHomeCache, writeHomeCache } from '../../lib/homeCache'
+import { bodyPartLabel, capitalize, focusLabel, sessionTitle } from '../../lib/planOptions'
 import { browserTimezone } from '../../lib/profileOptions'
 import { useAuthStore } from '../../stores/authStore'
 import { useWorkoutStore } from '../../stores/workoutStore'
@@ -330,11 +290,11 @@ const savedAtLabel = computed(() => {
 })
 
 const weekRangeLabel = computed(() => {
-  if (!week.value?.week_start) return '—'
+  if (!week.value?.week_start) return ''
   const start = new Date(`${week.value.week_start}T00:00:00`)
   const end = new Date(start.getTime() + 6 * 86_400_000)
   const fmt = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short' })
-  return `${fmt.format(start)} – ${fmt.format(end)}`
+  return `${fmt.format(start)} sampai ${fmt.format(end)}`
 })
 
 function formatKg(value: number): string {
@@ -342,11 +302,11 @@ function formatKg(value: number): string {
 }
 
 function formatDuration(seconds: number): string {
-  if (!seconds) return '—'
+  if (!seconds) return '0 menit'
   const minutes = Math.round(seconds / 60)
-  if (minutes < 60) return `${minutes} m`
+  if (minutes < 60) return `${minutes} menit`
   const hours = Math.floor(minutes / 60)
-  return `${hours}j ${minutes % 60}m`
+  return `${hours} jam ${minutes % 60} menit`
 }
 
 function formatSessionDate(value: string): string {
@@ -491,49 +451,24 @@ onMounted(() => {
 
 .today-head {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-5);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
+  gap: 16px;
 }
 
-.today-head__copy {
-  min-width: 0;
-}
-
-.today-date {
-  margin: 0 0 8px;
-  color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.today-title {
-  max-width: 18ch;
+.today-head h1 {
   margin: 0;
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  font-weight: 750;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-size: var(--text-h1);
+  overflow-wrap: anywhere;
 }
 
-.today-lede {
-  max-width: 58ch;
-  margin: 14px 0 0;
+.today-head p {
+  margin: 4px 0 0;
   color: var(--color-muted);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
 }
 
-.today-head__actions {
-  display: flex;
+.today-head :deep(.ui-btn) {
   flex: 0 0 auto;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
 }
 
 .profile-callout {
@@ -555,15 +490,15 @@ onMounted(() => {
   max-width: 68ch;
   margin: 3px 0 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
 .stale-note {
   margin: 0;
   color: var(--color-warning);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .today-grid {
@@ -594,7 +529,7 @@ onMounted(() => {
 }
 
 .session-card--live {
-  border-color: var(--color-ink);
+  border-color: var(--color-signal-strong);
 }
 
 .session-card__head {
@@ -608,47 +543,20 @@ onMounted(() => {
 
 .session-card__head h2 {
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: var(--text-h2);
   line-height: 1.05;
 }
 
 .session-meta {
   margin: 6px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   line-height: 1.45;
 }
 
-.session-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-bottom: 1px solid var(--color-line);
-}
-
-.session-stats div {
-  display: grid;
-  gap: 4px;
-  padding: 14px 16px;
-  border-right: 1px solid var(--color-line);
-}
-
-.session-stats div:last-child {
-  border-right: 0;
-}
-
-.session-stats span {
-  color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.session-stats strong {
-  font-family: var(--font-data);
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
+.session-progress {
+  margin: 16px 0 0;
 }
 
 .session-actions {
@@ -670,7 +578,7 @@ onMounted(() => {
   gap: 16px;
   padding: 10px 0;
   border-bottom: 1px solid var(--color-line);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
 }
 
 .exercise-row:last-child {
@@ -683,9 +591,8 @@ onMounted(() => {
 
 .exercise-row span:last-child {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .inline-error {
@@ -695,12 +602,12 @@ onMounted(() => {
   border-radius: var(--radius-control);
   background: var(--color-danger-bg);
   color: var(--color-danger);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
 .recent {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .recent__head {
@@ -723,8 +630,8 @@ onMounted(() => {
   min-height: var(--touch-target);
   justify-content: flex-end;
   color: var(--color-signal-strong);
-  font-size: 0.8125rem;
-  font-weight: 650;
+  font-size: var(--text-small);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -736,26 +643,23 @@ onMounted(() => {
 
 .recent__table th {
   padding: 8px 10px 8px 0;
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.05em;
   text-align: left;
-  text-transform: uppercase;
 }
 
 .recent__table td {
   padding: 10px 10px 10px 0;
   border-bottom: 1px solid var(--color-line);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .recent__table td:first-child,
 .recent__table td:nth-child(3),
 .recent__table td:nth-child(4) {
-  font-family: var(--font-data);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -767,7 +671,7 @@ onMounted(() => {
 }
 
 .ledger {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .ledger__head {
@@ -785,7 +689,7 @@ onMounted(() => {
 
 .ledger__head span {
   color: var(--color-muted);
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
 }
 
 .ledger__table {
@@ -803,45 +707,15 @@ onMounted(() => {
 .ledger__table th {
   color: var(--color-muted);
   font-family: var(--font-body);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 500;
 }
 
 .ledger__table td {
   color: var(--color-ink);
-  font-family: var(--font-data);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-.ledger__summary {
-  margin: 14px 0 0;
-  color: var(--color-muted);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-
-.rail-links {
-  display: grid;
-  border-top: 1px solid var(--color-line);
-}
-
-.rail-links a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: var(--touch-target);
-  border-bottom: 1px solid var(--color-line);
-  color: var(--color-ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.rail-links a:hover {
-  color: var(--color-signal-strong);
 }
 
 .skeleton-card {
@@ -853,19 +727,9 @@ onMounted(() => {
   .today-grid {
     grid-template-columns: 1fr;
   }
-
-  .today-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 @media (max-width: 640px) {
-  .today-head__actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
   .profile-callout {
     flex-direction: column;
     align-items: flex-start;
@@ -876,12 +740,8 @@ onMounted(() => {
     padding: var(--space-4);
   }
 
-  .session-stats div {
-    padding: 12px 10px;
-  }
-
   .session-card__head {
-    flex-direction: column;
+    gap: 12px;
   }
 }
 </style>

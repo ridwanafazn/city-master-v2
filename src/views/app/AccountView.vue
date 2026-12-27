@@ -3,19 +3,19 @@
     <header class="page-head">
       <div class="page-head__copy">
         <h1>Akun</h1>
-        <p>Identitas, consent, dan kontrol akses JYMZ. Data latihan tetap di profil.</p>
+        <p>Data akun dan izin penggunaan data.</p>
       </div>
       <div class="page-head__actions">
         <AppButton variant="secondary" :loading="loading" @click="refresh">Muat ulang</AppButton>
         <AppButton :disabled="!auth.profileComplete" @click="router.push('/app/profile')">
-          Edit profil
+          Ubah profil
         </AppButton>
         <AppButton variant="ghost" @click="signOut">Keluar</AppButton>
       </div>
     </header>
 
     <p v-if="route.query.onboarding === 'done'" class="inline-notice" role="status">
-      Profil berhasil disimpan. Data ini sekarang dipakai untuk plan dan workout.
+      Profil tersimpan.
     </p>
     <p v-if="auth.error" class="inline-error" role="alert">{{ auth.error }}</p>
 
@@ -30,8 +30,7 @@
           </div>
           <dl class="identity-list">
             <div><dt>Nama</dt><dd>{{ auth.displayName }}</dd></div>
-            <div><dt>Email</dt><dd>{{ auth.email || '—' }}</dd></div>
-            <div><dt>Role</dt><dd>{{ auth.roles.length ? auth.roles.join(', ') : 'user' }}</dd></div>
+            <div><dt>Email</dt><dd>{{ auth.email || 'Belum ada' }}</dd></div>
             <div><dt>Email terverifikasi</dt><dd>{{ auth.user?.emailVerified ? 'Ya' : 'Belum' }}</dd></div>
             <div><dt>Bergabung</dt><dd>{{ createdAtLabel }}</dd></div>
           </dl>
@@ -39,11 +38,11 @@
 
         <section class="account-section" aria-labelledby="consent-title">
           <div class="section-head">
-            <h2 id="consent-title">Consent</h2>
-            <span class="type-data">{{ activeConsentCount }} / 4 aktif</span>
+            <h2 id="consent-title">Izin data</h2>
+            <span class="type-data">{{ activeConsentCount }} dari 4 aktif</span>
           </div>
           <table class="consent-table">
-            <caption class="sr-only">Status consent akun</caption>
+            <caption class="sr-only">Status izin data</caption>
             <tbody>
               <tr v-for="option in CONSENT_OPTIONS" :key="option.value">
                 <th scope="row">{{ option.label }}</th>
@@ -54,28 +53,23 @@
                 </td>
               </tr>
               <tr v-if="!Object.keys(auth.consents).length">
-                <td colspan="2" class="muted">Belum ada data consent.</td>
+                <td colspan="2" class="muted">Belum ada data izin.</td>
               </tr>
             </tbody>
           </table>
-          <p class="section-hint">Kelola consent di halaman profil.</p>
-          <AppButton variant="secondary" size="sm" @click="router.push('/app/profile')">
-            Kelola profil & consent
+          <AppButton class="consent-manage" variant="secondary" size="sm" @click="router.push('/app/profile')">
+            Ubah izin
           </AppButton>
         </section>
 
         <section class="account-section" aria-labelledby="advanced-title">
           <details>
-            <summary id="advanced-title">Advanced</summary>
-            <p class="section-hint">
-              Diagnostics backend dan detail identitas teknis.
-            </p>
+            <summary id="advanced-title">Detail teknis</summary>
             <dl class="identity-list">
-              <div><dt>User ID</dt><dd>{{ auth.me?.user.id ?? '—' }}</dd></div>
-              <div><dt>Auth subject</dt><dd>{{ auth.user?.id ?? '—' }}</dd></div>
-              <div><dt>Onboarding</dt><dd>{{ auth.profileComplete ? 'Selesai' : 'Belum selesai' }}</dd></div>
+              <div><dt>ID pengguna</dt><dd>{{ auth.me?.user.id ?? 'Belum ada' }}</dd></div>
+              <div><dt>ID login</dt><dd>{{ auth.user?.id ?? 'Belum ada' }}</dd></div>
             </dl>
-            <RouterLink to="/app/debug" class="text-link">Buka diagnostics</RouterLink>
+            <RouterLink to="/app/debug" class="text-link">Periksa koneksi server</RouterLink>
           </details>
         </section>
       </div>
@@ -97,9 +91,9 @@
         </section>
 
         <section class="rail-block" aria-labelledby="data-title">
-          <h2 id="data-title">Data</h2>
+          <h2 id="data-title">Unduh data</h2>
           <p class="rail-copy">
-            Unduh salinan data akun dari halaman profil.
+            Salinan data akun bisa diunduh dari halaman profil.
           </p>
           <RouterLink to="/app/profile" class="text-link">Buka profil</RouterLink>
         </section>
@@ -111,7 +105,7 @@
             setelah 30 hari.
           </p>
           <p v-if="auth.deletion" class="deletion-note" role="status">
-            Request {{ auth.deletion.status }} · dijadwalkan
+            Dihapus permanen pada
             {{ new Date(auth.deletion.scheduled_for).toLocaleDateString('id-ID') }}
           </p>
           <AppButton variant="danger" size="sm" @click="deleteDialogOpen = true">
@@ -206,8 +200,6 @@ onMounted(() => {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-5);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
 }
 
 .page-head__copy h1 {
@@ -244,7 +236,7 @@ onMounted(() => {
 
 .account-section {
   padding-top: 16px;
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .section-head {
@@ -275,14 +267,14 @@ onMounted(() => {
 
 .identity-list dt {
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .identity-list dd {
   margin: 0;
   overflow-wrap: anywhere;
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   text-align: right;
 }
 
@@ -300,7 +292,7 @@ onMounted(() => {
 
 .consent-table th {
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 500;
 }
 
@@ -311,8 +303,12 @@ onMounted(() => {
 .section-hint {
   margin: 10px 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
+}
+
+.consent-manage {
+  margin-top: 12px;
 }
 
 .account-rail {
@@ -322,7 +318,7 @@ onMounted(() => {
 
 .rail-block {
   padding-top: 10px;
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .rail-block h2 {
@@ -333,7 +329,7 @@ onMounted(() => {
 .rail-copy {
   margin: 0 0 10px;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
@@ -344,8 +340,8 @@ onMounted(() => {
 .deletion-note {
   margin: 0 0 10px;
   color: var(--color-warning);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .text-link {
@@ -353,8 +349,8 @@ onMounted(() => {
   align-items: center;
   min-height: var(--touch-target);
   color: var(--color-signal-strong);
-  font-size: 0.8125rem;
-  font-weight: 650;
+  font-size: var(--text-small);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -364,7 +360,7 @@ onMounted(() => {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-control);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 

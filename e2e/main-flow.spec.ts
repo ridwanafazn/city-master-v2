@@ -8,8 +8,8 @@ test('a new user signs up, creates a plan, trains and sees progress', async ({ p
 
   await page.getByRole('button', { name: 'Mulai sesi' }).first().click()
   await expect(page).toHaveURL(/\/app\/workouts\/.+/)
-  await page.getByLabel('Reps', { exact: true }).fill('10')
-  await page.getByLabel('Beban (kg)').fill('20')
+  await page.getByLabel('Repetisi', { exact: true }).fill('10')
+  await page.getByLabel('Beban dalam kg').fill('20')
   await page.getByRole('button', { name: 'Catat set' }).click()
   await expect(page.getByText('1 set tercatat')).toBeVisible()
   await page.getByRole('button', { name: 'Selesaikan sesi' }).click()
@@ -19,7 +19,7 @@ test('a new user signs up, creates a plan, trains and sees progress', async ({ p
   await page.goto('/app/progress')
   const stats = page.getByLabel('Ringkasan progres')
   await expect(stats.locator('div', { hasText: 'Sesi' }).locator('dd')).toHaveText('1')
-  await expect(stats.locator('div', { hasText: 'Volume' }).locator('dd')).toContainText('200')
+  await expect(stats.locator('div', { hasText: 'Total beban' }).locator('dd')).toContainText('200')
 })
 
 test('the app asks signed-out visitors to sign in', async ({ page }) => {
@@ -30,10 +30,10 @@ test('the app asks signed-out visitors to sign in', async ({ page }) => {
 
 test('a visitor gets a weekly plan without an account', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel('Tinggi (cm)').fill('170')
-  await page.getByLabel('Berat (kg)').fill('65')
+  await page.getByLabel('Tinggi dalam cm').fill('170')
+  await page.getByLabel('Berat dalam kg').fill('65')
   await page.locator('form button[type="submit"]').click()
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 15_000 })
-  await expect(page.getByRole('heading', { name: 'Hasil optimasi' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Program mingguan Anda' })).toBeVisible()
   await expect(page.getByRole('tab').first()).toBeVisible()
 })

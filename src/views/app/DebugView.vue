@@ -2,8 +2,8 @@
   <div class="debug">
     <header class="debug-head">
       <div>
-        <h1>Diagnostics</h1>
-        <p>Route internal untuk memeriksa koneksi backend. Tidak ditautkan dari navigasi.</p>
+        <h1>Koneksi server</h1>
+        <p>Status teknis untuk memeriksa masalah.</p>
       </div>
       <AppButton variant="secondary" :loading="loading" @click="check">
         Periksa ulang
@@ -62,7 +62,7 @@ onMounted(check)
   justify-content: space-between;
   gap: 24px;
   padding-bottom: 20px;
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .debug-head h1 {
@@ -91,14 +91,14 @@ onMounted(check)
 
 .debug-list dt {
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .debug-list dd {
   margin: 0;
   overflow-wrap: anywhere;
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .debug-error {
@@ -109,15 +109,15 @@ onMounted(check)
 }
 
 .debug-error strong {
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   color: var(--color-danger);
 }
 
 .debug-error p {
   margin: 4px 0 0;
   color: var(--color-ink);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 @media (max-width: 640px) {

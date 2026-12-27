@@ -13,11 +13,10 @@ const props = withDefaults(
 
 const WIDTH = 720
 const HEIGHT = 220
-const PAD = { top: 18, right: 10, bottom: 28, left: 44 }
+const PAD = { top: 4, right: 10, bottom: 1, left: 10 }
 
-const maxVolume = computed(() =>
-  Math.max(1, ...props.days.map((day) => day.total_volume_kg)),
-)
+const peak = computed(() => Math.max(0, ...props.days.map((day) => day.total_volume_kg)))
+const maxVolume = computed(() => Math.max(1, peak.value))
 
 const plotWidth = WIDTH - PAD.left - PAD.right
 const plotHeight = HEIGHT - PAD.top - PAD.bottom
@@ -49,8 +48,8 @@ function shortDate(value: string): string {
 const firstDate = computed(() => props.days[0]?.date ?? '')
 const lastDate = computed(() => props.days.at(-1)?.date ?? '')
 const summary = computed(() => {
-  if (!props.days.length) return 'Belum ada data volume.'
-  return `Volume harian ${shortDate(firstDate.value)} sampai ${shortDate(lastDate.value)}. Puncak ${new Intl.NumberFormat('id-ID').format(maxVolume.value)} kilogram.`
+  if (!props.days.length) return 'Belum ada beban tercatat.'
+  return `Beban per hari dari ${shortDate(firstDate.value)} sampai ${shortDate(lastDate.value)}. Puncak ${new Intl.NumberFormat('id-ID').format(peak.value)} kilogram.`
 })
 </script>
 
@@ -80,23 +79,6 @@ const summary = computed(() => {
         stroke-width="1"
         stroke-dasharray="3 4"
       />
-      <text
-        :x="PAD.left - 8"
-        :y="PAD.top + 4"
-        text-anchor="end"
-        class="volume-chart__axis"
-      >
-        {{ new Intl.NumberFormat('id-ID').format(maxVolume) }}
-      </text>
-      <text
-        :x="PAD.left - 8"
-        :y="PAD.top + plotHeight"
-        text-anchor="end"
-        class="volume-chart__axis"
-      >
-        0
-      </text>
-
       <g v-for="(day, index) in days" :key="day.date">
         <rect
           :x="barX(index)"
@@ -106,20 +88,18 @@ const summary = computed(() => {
           fill="var(--color-data)"
           rx="1"
         >
-          <title>{{ shortDate(day.date) }}: {{ day.total_volume_kg }} kg</title>
+          <title>{{ shortDate(day.date) }}, {{ day.total_volume_kg }} kg</title>
         </rect>
       </g>
 
-      <text :x="PAD.left" :y="HEIGHT - 6" text-anchor="start" class="volume-chart__axis">
-        {{ shortDate(firstDate) }}
-      </text>
-      <text :x="WIDTH - PAD.right" :y="HEIGHT - 6" text-anchor="end" class="volume-chart__axis">
-        {{ shortDate(lastDate) }}
-      </text>
     </svg>
-    <p class="volume-chart__summary">{{ summary }}</p>
+    <div class="volume-chart__axis" aria-hidden="true">
+      <span>{{ shortDate(firstDate) }}</span>
+      <span>Tertinggi {{ new Intl.NumberFormat('id-ID').format(peak) }} kg</span>
+      <span v-if="lastDate !== firstDate">{{ shortDate(lastDate) }}</span>
+    </div>
   </div>
-  <p v-else class="volume-chart__empty">Belum ada data volume pada rentang ini.</p>
+  <p v-else class="volume-chart__empty">Belum ada beban tercatat di rentang ini.</p>
 </template>
 
 <style scoped>
@@ -130,22 +110,16 @@ const summary = computed(() => {
 .volume-chart svg {
   display: block;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 180px;
 }
 
 .volume-chart__axis {
-  fill: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 10px;
-}
-
-.volume-chart__summary {
-  margin: 8px 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  line-height: 1.45;
+  font-size: var(--text-label);
 }
 
 .volume-chart__empty {
@@ -156,6 +130,6 @@ const summary = computed(() => {
   border: 1px dashed var(--color-line);
   border-radius: var(--radius-control);
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 </style>

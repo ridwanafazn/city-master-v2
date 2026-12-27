@@ -29,8 +29,6 @@ export const useFitnessStore = defineStore('fitness', {
 
     // Status Mesin (Processing State)
     isProcessing: false,
-    engineLogs: [] as string[],
-    processTime: '0.0000',
 
     // Hasil Optimasi (Output Data)
     recommendationResult: null as RecommendationResponse | null,
@@ -42,21 +40,11 @@ export const useFitnessStore = defineStore('fitness', {
 
   actions: {
     /**
-     * Menambahkan log ke Processing Console untuk efek visual "Informatics Engineering".
-     */
-    addLog(message: string) {
-      const timestamp = new Date().toLocaleTimeString('en-GB', { hour12: false })
-      this.engineLogs.push(`[${timestamp}] ${message}`)
-    },
-
-    /**
      * Membersihkan state sebelum memulai proses optimasi baru.
      */
     resetEngine() {
-      this.engineLogs = []
       this.recommendationResult = null
       this.error = null
-      this.processTime = '0.0000'
     },
 
     /**
@@ -65,25 +53,15 @@ export const useFitnessStore = defineStore('fitness', {
     async generateWeeklySchedule() {
       this.resetEngine()
       this.isProcessing = true
-      
-      this.addLog('Initializing Engine Parameters...')
-      this.addLog(`BMI Detected: ${(this.userProfile.weight_kg / Math.pow(this.userProfile.height_cm / 100, 2)).toFixed(1)}`)
 
       try {
-        this.addLog('Contacting Rule Engine (Experta)...')
         const response = await apiClient.post<RecommendationResponse>('/recommendation/', this.userProfile)
-        
-        this.addLog('Activating Genetic Optimizer (PyGAD)...')
-        this.addLog('Evolutionary process converged.')
-        
+
         this.recommendationResult = response.data
         saveGuestPlan(this.userProfile, response.data)
-        this.processTime = response.headers['x-process-time'] || '0.0000'
         
-        this.addLog('Optimization complete. Data ready for Dashboard.')
       } catch (err: any) {
-        this.error = err.response?.data?.message || 'Engine Failure: Terjadi kesalahan pada proses optimasi.'
-        this.addLog(`[ERROR] ${this.error}`)
+        this.error = err.response?.data?.message || 'Server belum bisa menyusun program. Coba lagi sebentar lagi.'
       } finally {
         this.isProcessing = false
       }

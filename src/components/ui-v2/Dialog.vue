@@ -131,6 +131,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
 
 .ui-dialog__title {
   margin: 0;
+  font-weight: 700;
   font-size: var(--text-h3);
   line-height: var(--leading-snug);
 }

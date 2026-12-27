@@ -1,9 +1,9 @@
 <template>
   <section class="feedback-form" aria-labelledby="safety-title">
-    <h3 id="safety-title">Laporkan exercise tidak aman</h3>
+    <h3 id="safety-title">Laporkan latihan tidak aman</h3>
 
-    <AppSelect v-model="selectedId" label="Exercise" :options="exerciseOptions" />
-    <AppSelect v-model="severity" label="Severity" :options="severityOptions" />
+    <AppSelect v-model="selectedId" label="Latihan" :options="exerciseOptions" />
+    <AppSelect v-model="severity" label="Tingkat bahaya" :options="severityOptions" />
     <AppTextarea
       v-model="reason"
       label="Alasan"
@@ -17,7 +17,7 @@
       {{ feedbackStore.error }}
     </p>
     <p v-else-if="sent" class="feedback-notice" role="status">
-      Safety report terkirim. Tim akan meninjau.
+      Laporan terkirim. Kami akan meninjaunya.
     </p>
 
     <div class="feedback-actions">
@@ -27,7 +27,7 @@
         :loading="feedbackStore.submitting"
         @click="submit"
       >
-        Kirim safety report
+        Kirim laporan
       </AppButton>
     </div>
   </section>
@@ -58,10 +58,10 @@ const exerciseOptions = computed<UiOption[]>(() =>
   props.exercises.map((exercise) => ({ value: exercise.id, label: exercise.label })),
 )
 const severityOptions: UiOption[] = [
-  { value: 'low', label: 'Low' },
-  { value: 'medium', label: 'Medium' },
-  { value: 'high', label: 'High' },
-  { value: 'critical', label: 'Critical' },
+  { value: 'low', label: 'Rendah' },
+  { value: 'medium', label: 'Sedang' },
+  { value: 'high', label: 'Tinggi' },
+  { value: 'critical', label: 'Kritis' },
 ]
 const selected = computed(
   () => props.exercises.find((item) => item.id === selectedId.value) ?? null,
@@ -115,7 +115,7 @@ async function submit() {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-control);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 

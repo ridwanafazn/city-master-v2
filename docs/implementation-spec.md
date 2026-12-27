@@ -116,8 +116,7 @@ POST /api/v1/recommendation/by-focus
 GET /api/v1/shared/{token}
 ```
 
-Batasan: satu CTA utama per layar, tanpa progress bar palsu, log memakai mono
-karena data. Bukti: [`ui-ux-v2-phase-5.md`](ui-ux-v2-phase-5.md).
+Batasan: satu CTA utama per layar, tanpa progress bar atau log palsu. Bukti: [`ui-ux-v2-phase-5.md`](ui-ux-v2-phase-5.md).
 
 ### 3.2 Auth dan account
 
@@ -409,10 +408,7 @@ Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
 
 | Item | Nilai |
 |---|---|
-| Display | Bricolage Grotesque, 40,4 KB |
-| Body | Public Sans, 26,2 KB |
-| Data | JetBrains Mono, 39,5 KB |
-| Total font | 106,1 KiB di disk; 109,5 KB transfer |
+| Font | Hanken Grotesk variable, 34,7 KB |
 | Radius | 10 px control, 12 px card, 999 px pill |
 | Touch target | minimal 44×44 px |
 | Max width | 1240 px |
@@ -420,7 +416,7 @@ Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
 | Motion | 160/200/240 ms, entrance `cubic-bezier(.2,.8,.2,1)` |
 | Reduced motion | guard global |
 
-Font display/body di-preload statis dari `index.html`. JetBrains Mono on-demand.
+Font di-preload statis dari `index.html`.
 
 ### Primitives
 

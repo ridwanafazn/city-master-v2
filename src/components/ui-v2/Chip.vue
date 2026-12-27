@@ -44,7 +44,7 @@ const emit = defineEmits<{
   color: var(--color-ink);
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   font-weight: 600;
   line-height: 1.2;
   transition:

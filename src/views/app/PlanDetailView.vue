@@ -4,34 +4,33 @@
       <div class="page-head__copy">
         <RouterLink to="/app/plans" class="back-link">
           <ArrowLeft :size="15" aria-hidden="true" />
-          Daftar plan
+          Program
         </RouterLink>
         <div class="title-row">
-          <h1>{{ plan?.title || 'Plan' }}</h1>
-          <Badge v-if="plan" :variant="plan.status === 'active' ? 'success' : 'neutral'" :dot="plan.status === 'active'">
-            {{ plan.status === 'active' ? 'Aktif' : plan.status }}
+          <h1>{{ plan?.title || 'Program' }}</h1>
+          <Badge v-if="plan" :variant="plan.status === 'active' ? 'success' : 'neutral'">
+            {{ plan.status === 'active' ? 'Aktif' : 'Arsip' }}
           </Badge>
         </div>
         <p v-if="plan" class="page-meta">
-          {{ splitLabel(plan.split_type) }} · {{ plan.days.length }} hari · BMI
-          {{ plan.bmi?.toFixed(1) ?? '—' }} ({{ plan.bmi_category || '—' }})
+          {{ plan.days.length }} hari untuk {{ splitLabel(plan.split_type) }}
         </p>
       </div>
       <div class="page-actions">
         <AppButton variant="secondary" :loading="planStore.exporting" @click="exportPdf">
           <Download :size="16" aria-hidden="true" />
-          PDF
+          Unduh PDF
         </AppButton>
         <AppButton variant="secondary" :loading="planStore.exporting" @click="exportIcs">
           <CalendarDays :size="16" aria-hidden="true" />
-          ICS
+          Kalender
         </AppButton>
       </div>
     </header>
 
     <ErrorState
       v-if="planStore.error && !plan"
-      title="Plan tidak bisa dimuat"
+      title="Program tidak bisa dimuat"
       :message="planStore.error"
       @retry="loadPlan"
     />
@@ -47,20 +46,20 @@
 
     <template v-else-if="plan">
       <div v-if="plan.warnings.length" class="warning-block" role="status">
-        <strong>Catatan plan</strong>
+        <strong>Catatan program</strong>
         <ul>
-          <li v-for="warning in plan.warnings" :key="warning">{{ warning }}</li>
+          <li v-for="warning in plan.warnings" :key="warning">{{ warningLabel(warning) }}</li>
         </ul>
       </div>
 
       <div class="plan-layout">
         <div class="plan-main">
-          <Tabs v-model="activeDayKey" :tabs="dayTabs" label="Hari plan">
+          <Tabs v-model="activeDayKey" :tabs="dayTabs" label="Hari latihan">
             <div v-if="activeDay" class="day-panel">
               <div class="day-head">
                 <div>
-                  <h2>{{ activeDay.day_focus }}</h2>
-                  <p>{{ activeDay.exercises.length }} latihan · Day {{ activeDay.day }}</p>
+                  <h2>{{ focusLabel(activeDay.day_focus) }}</h2>
+                  <p>{{ activeDay.exercises.length }} latihan</p>
                 </div>
                 <div class="day-actions">
                   <AppButton
@@ -70,7 +69,7 @@
                     @click="regenerateDay"
                   >
                     <RefreshCw :size="15" aria-hidden="true" />
-                    Regenerate
+                    Acak ulang
                   </AppButton>
                   <AppButton
                     size="sm"
@@ -99,25 +98,21 @@
                     height="56"
                   />
                   <div class="exercise-row__main">
-                    <h3>{{ exercise.exercise_name }}</h3>
-                    <p>
-                      {{ bodyPartLabel(exercise.body_part) }} ·
-                      {{ exercise.equipment.join(', ') }}
-                    </p>
+                    <h3>{{ capitalize(exercise.exercise_name) }}</h3>
+                    <p>{{ [bodyPartLabel(exercise.body_part), ...exercise.equipment.map(equipmentLabel)].join(', ') }}</p>
                   </div>
-                  <Badge v-if="exercise.locked" variant="outline">Locked</Badge>
                   <div class="exercise-row__actions">
                     <IconButton
-                      :label="exercise.locked ? 'Buka kunci exercise' : 'Kunci exercise'"
+                      :label="exercise.locked ? `Buka kunci ${exercise.exercise_name}` : `Kunci ${exercise.exercise_name}`"
                       variant="secondary"
                       :disabled="planStore.saving"
                       @click="toggleLock(exercise)"
                     >
-                      <LockOpen v-if="exercise.locked" :size="17" />
-                      <Lock v-else :size="17" />
+                      <Lock v-if="exercise.locked" :size="18" class="is-locked" />
+                      <LockOpen v-else :size="18" />
                     </IconButton>
                     <IconButton
-                      label="Ganti exercise"
+                      :label="`Ganti ${exercise.exercise_name}`"
                       variant="secondary"
                       :disabled="planStore.saving || exercise.locked"
                       @click="swapExercise(exercise)"
@@ -132,16 +127,16 @@
 
           <div class="sticky-start">
             <div>
-              <span class="type-data">Day {{ activeDay?.day }} · {{ activeDay?.day_focus }}</span>
-              <strong>{{ activeDay?.exercises.length }} latihan siap</strong>
+              <strong>Hari {{ activeDay?.day }}</strong>
+              <span>{{ activeDay?.exercises.length }} latihan</span>
             </div>
             <AppButton :loading="startingWorkout" @click="startWorkout">Mulai sesi</AppButton>
           </div>
 
           <section class="feedback-section" aria-labelledby="feedback-title">
-            <h2 id="feedback-title">Feedback & safety</h2>
+            <h2 id="feedback-title">Masukan dan keamanan</h2>
             <div class="feedback-grid">
-              <FeedbackForm :plan-id="plan.id" title="Feedback plan" />
+              <FeedbackForm :plan-id="plan.id" title="Masukan program" />
               <SafetyReportForm
                 v-if="planSafetyExercises.length"
                 :plan-id="plan.id"
@@ -153,30 +148,29 @@
 
         <aside class="plan-rail">
           <section class="rail-block" aria-labelledby="metadata-title">
-            <h2 id="metadata-title">Ringkasan plan</h2>
+            <h2 id="metadata-title">Ringkasan</h2>
             <dl class="rail-list">
-              <div><dt>Split</dt><dd>{{ splitLabel(plan.split_type) }}</dd></div>
-              <div><dt>Hari</dt><dd>{{ plan.days.length }}</dd></div>
-              <div><dt>Versi</dt><dd>v{{ plan.current_version }}</dd></div>
+              <div v-if="plan.bmi && plan.bmi_category"><dt>BMI</dt><dd>{{ plan.bmi.toLocaleString('id-ID', { maximumFractionDigits: 1 }) }}, {{ bmiLabel(plan.bmi_category) }}</dd></div>
+              <div><dt>Versi</dt><dd>{{ plan.current_version }}</dd></div>
               <div><dt>Dibuat</dt><dd>{{ formatDate(plan.created_at) }}</dd></div>
               <div><dt>Diperbarui</dt><dd>{{ formatDate(plan.updated_at) }}</dd></div>
             </dl>
           </section>
 
           <section class="rail-block" aria-labelledby="share-title">
-            <h2 id="share-title">Bagikan plan</h2>
+            <h2 id="share-title">Bagikan program</h2>
             <p class="rail-copy">
-              Link read-only. Token hanya ditampilkan sekali setelah dibuat.
+              Siapa pun yang punya tautan bisa melihat program ini tanpa nama Anda.
             </p>
             <div class="share-form">
               <AppSelect v-model="shareDaysModel" label="Masa berlaku" :options="shareOptions" />
-              <AppButton :disabled="planStore.saving" @click="createShare">
-                Buat link
+              <AppButton variant="secondary" :disabled="planStore.saving" @click="createShare">
+                Buat tautan
               </AppButton>
             </div>
             <div v-if="planStore.share" class="share-result">
               <AppInput
-                label="Share URL"
+                label="Tautan"
                 :model-value="frontendShareUrl"
                 readonly
               />
@@ -196,23 +190,22 @@
           <details class="rail-block versions">
             <summary>
               <span>Riwayat versi</span>
-              <span class="type-data">{{ planStore.versions.length }}</span>
             </summary>
-            <p v-if="!planStore.versions.length" class="rail-copy">Belum ada riwayat.</p>
+            <p v-if="!planStore.versions.length" class="rail-copy">Belum ada perubahan.</p>
             <ul v-else class="version-list">
               <li v-for="version in planStore.versions" :key="version.version">
-                <span>v{{ version.version }} · {{ splitLabel(version.split_type) }}</span>
+                <span>Versi {{ version.version }}</span>
                 <span>{{ formatDate(version.created_at) }}</span>
               </li>
             </ul>
           </details>
 
           <section class="rail-block rail-danger" aria-labelledby="danger-title">
-            <h2 id="danger-title">Zona hapus</h2>
-            <p class="rail-copy">Plan dan riwayat terkait akan dihapus permanen.</p>
+            <h2 id="danger-title">Hapus program</h2>
+            <p class="rail-copy">Program tidak bisa dikembalikan setelah dihapus.</p>
             <AppButton variant="danger" size="sm" @click="deleteDialogOpen = true">
               <Trash2 :size="15" aria-hidden="true" />
-              Hapus plan
+              Hapus program
             </AppButton>
           </section>
         </aside>
@@ -221,10 +214,10 @@
 
     <Dialog
       v-model:open="deleteDialogOpen"
-      title="Hapus plan ini?"
-      description="Plan dan riwayat yang terkait akan dihapus permanen. Tindakan ini tidak bisa dibatalkan."
+      title="Hapus program ini?"
+      description="Program dihapus permanen dan tidak bisa dikembalikan."
       tone="danger"
-      confirm-label="Hapus plan"
+      confirm-label="Hapus program"
       :loading="planStore.saving"
       @confirm="deletePlan"
     />
@@ -255,7 +248,16 @@ import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import Tabs from '../../components/ui-v2/Tabs.vue'
 import FeedbackForm from '../../components/feedback/FeedbackForm.vue'
 import SafetyReportForm from '../../components/feedback/SafetyReportForm.vue'
-import { bodyPartLabel, SHARE_EXPIRY_OPTIONS, splitLabel } from '../../lib/planOptions'
+import {
+  bmiLabel,
+  bodyPartLabel,
+  capitalize,
+  focusLabel,
+  SHARE_EXPIRY_OPTIONS,
+  splitLabel,
+  warningLabel,
+} from '../../lib/planOptions'
+import { equipmentLabel } from '../../lib/profileOptions'
 import { usePlanStore } from '../../stores/planStore'
 import { useProfileStore } from '../../stores/profileStore'
 import { useWorkoutStore } from '../../stores/workoutStore'
@@ -279,8 +281,7 @@ const startingWorkout = ref(false)
 const dayTabs = computed<TabItem[]>(() =>
   (plan.value?.days ?? []).map((day) => ({
     id: String(day.day),
-    label: `Day ${day.day}`,
-    count: day.exercises.length,
+    label: `Hari ${day.day}`,
   })),
 )
 
@@ -306,7 +307,7 @@ const planSafetyExercises = computed<SafetyExercise[]>(() => {
   return plan.value.days.flatMap((day) =>
     day.exercises.map((exercise) => ({
       id: `${day.day}-${exercise.id}`,
-      label: `Day ${day.day} · ${exercise.exercise_name}`,
+      label: `Hari ${day.day}, ${exercise.exercise_name}`,
       exerciseId: exercise.exercise_id,
       planExerciseId: exercise.id,
     })),
@@ -399,15 +400,15 @@ async function copyShare() {
   if (!frontendShareUrl.value) return
   try {
     await navigator.clipboard.writeText(frontendShareUrl.value)
-    planStore.notice = 'Share link disalin.'
+    planStore.notice = 'Tautan disalin.'
   } catch {
-    planStore.notice = 'Share link siap; salin manual dari field.'
+    planStore.notice = 'Tautan siap. Salin dari kolom di bawah.'
   }
 }
 
 async function revokeShare() {
   const ok = await planStore.revokeShare(planId.value)
-  if (ok) planStore.notice = 'Share link dicabut.'
+  if (ok) planStore.notice = 'Tautan dicabut.'
 }
 
 async function exportPdf() {
@@ -443,15 +444,13 @@ onMounted(async () => {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-5);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
 }
 
 .page-head__copy h1 {
   max-width: 20ch;
   margin: 6px 0 0;
   font-size: var(--text-h1);
-  line-height: 1.02;
+  line-height: var(--leading-tight);
 }
 
 .title-row {
@@ -464,9 +463,8 @@ onMounted(async () => {
 .page-meta {
   margin: 8px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .back-link {
@@ -475,7 +473,7 @@ onMounted(async () => {
   gap: 6px;
   min-height: var(--touch-target);
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
 }
@@ -495,7 +493,7 @@ onMounted(async () => {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-control);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
@@ -531,7 +529,7 @@ onMounted(async () => {
   margin: 6px 0 0;
   padding-left: 18px;
   color: var(--color-ink);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
@@ -557,8 +555,6 @@ onMounted(async () => {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--color-line);
 }
 
 .day-head h2 {
@@ -569,9 +565,8 @@ onMounted(async () => {
 .day-head p {
   margin: 4px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .day-actions {
@@ -581,7 +576,7 @@ onMounted(async () => {
 }
 
 .exercise-list {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .exercise-row {
@@ -609,22 +604,25 @@ onMounted(async () => {
 
 .exercise-row__main h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1.25;
 }
 
 .exercise-row__main p {
   margin: 3px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .exercise-row__actions {
   display: flex;
   gap: 4px;
   flex: 0 0 auto;
+}
+
+.is-locked {
+  color: var(--color-signal-strong);
 }
 
 .sticky-start {
@@ -636,7 +634,7 @@ onMounted(async () => {
   gap: 16px;
   margin-top: 40px;
   padding-top: 20px;
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .feedback-section h2 {
@@ -646,7 +644,7 @@ onMounted(async () => {
 
 .feedback-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 16px;
 }
 
@@ -656,7 +654,7 @@ onMounted(async () => {
 }
 
 .rail-block {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
   padding-top: 10px;
 }
 
@@ -668,7 +666,7 @@ onMounted(async () => {
 .rail-copy {
   margin: 0 0 10px;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
@@ -687,14 +685,14 @@ onMounted(async () => {
 
 .rail-list dt {
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 
 .rail-list dd {
   margin: 0;
   overflow-wrap: anywhere;
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   text-align: right;
 }
 
@@ -716,13 +714,11 @@ onMounted(async () => {
 }
 
 .versions summary {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
+  min-height: 44px;
   font-size: var(--text-h3);
   font-weight: 700;
+  line-height: 44px;
+  cursor: pointer;
 }
 
 .version-list {
@@ -737,8 +733,8 @@ onMounted(async () => {
   gap: 12px;
   padding: 8px 0;
   border-bottom: 1px solid var(--color-line);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .version-list li span:last-child {
@@ -769,20 +765,20 @@ onMounted(async () => {
     gap: 12px;
     margin-top: 8px;
     padding: 10px 0;
-    border-top: 1px solid var(--color-ink);
+    border-top: 1px solid var(--color-line);
     background: var(--color-paper);
   }
 
   .sticky-start span {
     display: block;
     color: var(--color-muted);
-    font-size: 0.625rem;
+    font-size: var(--text-label);
   }
 
   .sticky-start strong {
     display: block;
     margin-top: 2px;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
 
   .feedback-grid {
@@ -797,17 +793,11 @@ onMounted(async () => {
   }
 
   .day-head {
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .exercise-row {
-    flex-wrap: wrap;
-  }
-
-  .exercise-row__actions {
-    width: 100%;
-    justify-content: flex-end;
+    gap: 10px;
   }
 }
 </style>

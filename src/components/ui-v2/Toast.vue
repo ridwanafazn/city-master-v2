@@ -82,14 +82,14 @@ const role = computed(() => (props.variant === 'error' || props.variant === 'off
   margin: 0;
   color: var(--color-ink);
   font-size: var(--text-small);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.4;
 }
 
 .ui-toast__message {
   margin: 2px 0 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 

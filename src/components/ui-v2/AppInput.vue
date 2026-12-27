@@ -94,7 +94,6 @@ function onInput(event: Event) {
 }
 
 .ui-input--numeric {
-  font-family: var(--font-data);
   font-variant-numeric: tabular-nums;
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <AuthShell title="Masuk" description="Lanjutkan catatan latihan dan plan Anda.">
+  <AuthShell title="Masuk" description="Buka program dan catatan latihan Anda.">
     <form class="auth-form" novalidate @submit.prevent="submit">
       <div v-if="route.query.deleted === '1'" class="auth-notice" role="status">
         Permintaan penghapusan akun diterima. Akun langsung nonaktif, dan datanya
@@ -34,7 +34,7 @@
       </p>
 
       <AppButton type="submit" block :loading="submitting">
-        {{ submitting ? 'Memeriksa…' : 'Masuk' }}
+        {{ submitting ? 'Memeriksa' : 'Masuk' }}
       </AppButton>
     </form>
 
@@ -130,7 +130,7 @@ async function submit() {
   border-radius: var(--radius-control);
   background: var(--color-danger-bg);
   color: var(--color-danger);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   line-height: 1.45;
 }
@@ -155,7 +155,7 @@ async function submit() {
   padding: 0 4px;
   margin: -12px -4px;
   color: var(--color-signal-strong);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }

@@ -16,13 +16,13 @@
       :message="error"
       @retry="load()"
     />
-    <p v-else-if="loading && !reports.length" class="muted" role="status">Memuat laporan…</p>
+    <p v-else-if="loading && !reports.length" class="muted" role="status">Memuat laporan</p>
     <EmptyState v-else-if="!reports.length" title="Tidak ada laporan dengan status ini" />
 
     <ul v-else class="report-list">
       <li v-for="report in reports" :key="report.id" class="report">
         <div class="report__head">
-          <h2>{{ report.exercise_name || `Latihan ${report.exercise_id}` }}</h2>
+          <h2>{{ capitalize(report.exercise_name || `Latihan ${report.exercise_id}`) }}</h2>
           <Badge :variant="severityVariant(report.severity)">
             {{ SEVERITY_LABELS[report.severity] ?? report.severity }}
           </Badge>
@@ -30,7 +30,7 @@
         </div>
         <p class="report__reason">{{ report.reason }}</p>
         <p v-if="report.resolution_note && isClosed(report)" class="report__note">
-          Catatan admin: {{ report.resolution_note }}
+          Catatan admin. {{ report.resolution_note }}
         </p>
 
         <form v-if="!isClosed(report)" class="report__form" @submit.prevent>
@@ -87,6 +87,7 @@ import Badge from '../../components/ui-v2/Badge.vue'
 import EmptyState from '../../components/ui-v2/EmptyState.vue'
 import ErrorState from '../../components/ui-v2/ErrorState.vue'
 import SegmentedControl from '../../components/ui-v2/SegmentedControl.vue'
+import { capitalize } from '../../lib/planOptions'
 import type { SafetyReportOut, SafetyStatus } from '../../types/feedback'
 
 const STATUS_OPTIONS = [
@@ -203,8 +204,6 @@ onMounted(() => void load())
   justify-content: space-between;
   gap: var(--space-4);
   width: 100%;
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
 }
 
 .page-head h1 {
@@ -246,8 +245,8 @@ onMounted(() => void load())
 
 .report__head time {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .report__reason,

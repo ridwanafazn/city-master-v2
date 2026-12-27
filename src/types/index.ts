@@ -42,7 +42,8 @@ export interface RecommendationDay {
 export interface RecommendationResponse {
   bmi: number;
   bmi_category: string;
-  split_type: string;
+  split_type: string
+  warnings?: string[];
   schedule: Record<string, string>; // Maps ke Dict[str, str] di Pydantic
   days: RecommendationDay[];
 }

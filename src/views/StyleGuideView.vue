@@ -87,9 +87,7 @@ const colophon = [
   ['Edisi', '01 · fase 1'],
   ['Status', 'Fondasi / belum di produksi'],
   ['Rute', '/style-guide'],
-  ['Display', 'Bricolage Grotesque'],
-  ['Body', 'Public Sans'],
-  ['Data', 'JetBrains Mono'],
+  ['Font', 'Hanken Grotesk'],
   ['Paper', '#F8F7F4'],
   ['Signal', '#C2410C untuk teks & CTA'],
   ['Gerak', '160–240 ms'],
@@ -98,45 +96,45 @@ const colophon = [
 const typeRows = [
   {
     role: 'Display 1',
-    token: '--text-display-1',
+    token: '--text-display',
     sample: 'Beban naik.',
     cls: 'fm-type-display-1',
-    spec: '40–64 px · Bricolage 750 · -0,035em',
+    spec: '32 sampai 48 px, tebal 700',
   },
   {
     role: 'Display 2',
-    token: '--text-display-2',
+    token: '--text-h1',
     sample: 'Minggu ke-3 / lower strength',
     cls: 'fm-type-display-2',
-    spec: '32–44 px · Bricolage 700',
+    spec: '28 sampai 36 px, tebal 700',
   },
   {
     role: 'Heading',
     token: '--text-h2',
     sample: 'Catatan sesi',
     cls: 'fm-type-h2',
-    spec: '24 px · Bricolage 700',
+    spec: '22 px, tebal 700',
   },
   {
     role: 'Body',
     token: '--text-body',
     sample: 'Tambahkan beban 2,5 kg jika semua repetisi bersih dan RPE tetap di bawah 9.',
     cls: 'fm-type-body',
-    spec: '16 px · Public Sans 400 · measure 65–75ch',
+    spec: '16 px, tebal 400, lebar baris 65 sampai 75 karakter',
   },
   {
     role: 'Data',
     token: '--font-data',
     sample: '82,5 kg × 5 · RPE 8 · 150 s',
     cls: 'type-data',
-    spec: 'JetBrains Mono · tabular nums',
+    spec: 'Angka dengan lebar seragam',
   },
   {
     role: 'Label',
     token: '--text-label',
     sample: 'WAKTU ISTIRAHAT',
     cls: 'type-label',
-    spec: '12 px · mono · hanya untuk metadata',
+    spec: '14 px untuk keterangan',
   },
 ]
 
@@ -243,8 +241,8 @@ const motions = [
 const doRules = [
   'Heading membawa maknanya sendiri; tanpa kicker di atasnya.',
   'Tabel untuk data berulang: set, beban, repetisi, RPE, volume.',
-  'Satu CTA utama per viewport; offset shadow hanya untuk CTA hero.',
-  'Mono hanya untuk data, satuan, ID, dan timestamp.',
+  'Satu tombol utama per layar.',
+  'Satu font untuk semua teks dan angka.',
   'Warna status selalu disertai teks atau ikon.',
   'Target sentuh 44 px dan focus ring yang terlihat.',
   'Copy menyebut aksi dan konsekuensi: “Catat set”, “Hapus plan”.',
@@ -256,7 +254,7 @@ const dontRules = [
   'Grid overlay di hero tanpa alat ukur nyata.',
   'Empat kartu statistik seragam sebagai struktur halaman.',
   'Kartu di dalam kartu.',
-  'Mono untuk paragraf panjang.',
+  'Font monospace, gradient, dan efek mengilap.',
   'Emoji atau glyph Unicode sebagai ikon.',
   'Gradient text, glassmorphism, atau shadow tebal tanpa alasan dunia.',
   'CTA palsu di halaman dokumentasi.',
@@ -448,7 +446,7 @@ function onSheetSave() {
               <dl class="fm-notes__list">
                 <div>
                   <dt>Angka</dt>
-                  <dd>Tabular, mono, satuan menempel pada nilai.</dd>
+                  <dd>Lebar seragam, satuan menempel pada nilai.</dd>
                 </div>
                 <div>
                   <dt>Aksi</dt>
@@ -466,12 +464,12 @@ function onSheetSave() {
         <section id="type" class="fm-section">
           <SectionHeader
             title="Type"
-            description="Display untuk pernyataan; body untuk instruksi; mono hanya untuk beban, repetisi, waktu, dan ID. Mono tidak dipakai untuk paragraf."
+            description="Satu font untuk semuanya. Ukuran dan ketebalan membedakan judul dari isi."
           />
 
           <div class="fm-type-statement">
             <p>Kalau angkanya salah, latihannya salah.</p>
-            <span>Bricolage Grotesque · display 750</span>
+            <span>Hanken Grotesk 700</span>
           </div>
 
           <div class="fm-table-scroll">
@@ -539,7 +537,7 @@ function onSheetSave() {
         <section id="controls" class="fm-section">
           <SectionHeader
             title="Controls"
-            description="Satu aksi utama per viewport. Tombol hero memakai offset shadow; tombol lain hanya border dan perubahan warna."
+            description="Satu aksi utama per viewport."
           />
 
           <div class="fm-controls">
@@ -603,7 +601,7 @@ function onSheetSave() {
             <div class="fm-control-row">
               <span class="fm-control-row__label">Hero CTA</span>
               <div class="fm-control-row__items">
-                <AppButton hero>
+                <AppButton>
                   Mulai sesi
                   <ArrowRight :size="18" aria-hidden="true" />
                 </AppButton>
@@ -668,7 +666,7 @@ function onSheetSave() {
               <ol>
                 <li>Label di luar placeholder; placeholder bukan label.</li>
                 <li>Hint dulu, error kemudian.</li>
-                <li>Angka dan satuan memakai mono/tabular.</li>
+                <li>Angka memakai lebar seragam.</li>
                 <li>Target sentuh 44 px, focus ring terlihat.</li>
                 <li>Tombol menyebut aksi: “Simpan plan”, bukan “Submit”.</li>
               </ol>
@@ -887,7 +885,6 @@ function onSheetSave() {
               </div>
               <div class="fm-shadow-row">
                 <div class="fm-shadow fm-shadow--raised">Raised</div>
-                <div class="fm-shadow fm-shadow--cta">CTA</div>
               </div>
             </div>
 
@@ -1041,7 +1038,6 @@ function onSheetSave() {
   align-items: center;
   min-height: var(--touch-target);
   color: var(--color-ink);
-  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -1051,10 +1047,8 @@ function onSheetSave() {
 
 .fm-top__edition {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-back {
@@ -1063,7 +1057,7 @@ function onSheetSave() {
   gap: 6px;
   min-height: var(--touch-target);
   color: var(--color-ink);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
 }
@@ -1101,7 +1095,7 @@ function onSheetSave() {
   min-height: var(--touch-target);
   border-bottom: 1px solid var(--color-line);
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
 }
@@ -1147,7 +1141,7 @@ function onSheetSave() {
   width: 100%;
   align-self: end;
   border-collapse: collapse;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .fm-colophon th,
@@ -1166,8 +1160,8 @@ function onSheetSave() {
 
 .fm-colophon td {
   color: var(--color-ink);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-section {
@@ -1208,7 +1202,7 @@ function onSheetSave() {
 .fm-workout__meta-line {
   margin: 4px 0 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .fm-readiness {
@@ -1229,19 +1223,16 @@ function onSheetSave() {
 }
 
 .fm-readiness strong {
-  font-family: var(--font-data);
   font-size: 1.125rem;
   font-variant-numeric: tabular-nums;
 }
 
 .fm-label {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.06em;
   line-height: 1.3;
-  text-transform: uppercase;
 }
 
 .fm-table-scroll {
@@ -1259,19 +1250,16 @@ function onSheetSave() {
   padding: 10px 16px;
   border-bottom: 1px solid var(--color-ink);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.06em;
   text-align: left;
-  text-transform: uppercase;
 }
 
 .fm-log td {
   padding: 11px 16px;
   border-bottom: 1px solid var(--color-line);
-  font-family: var(--font-data);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1333,14 +1321,13 @@ function onSheetSave() {
 
 .fm-notes__list dt {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-notes__list dd {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
@@ -1357,7 +1344,6 @@ function onSheetSave() {
 .fm-type-statement p {
   max-width: 20ch;
   margin: 0;
-  font-family: var(--font-display);
   font-size: clamp(2rem, 4.6vw, 3.25rem);
   font-weight: 750;
   letter-spacing: -0.03em;
@@ -1366,10 +1352,8 @@ function onSheetSave() {
 
 .fm-type-statement span {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-table {
@@ -1382,18 +1366,16 @@ function onSheetSave() {
   padding: 8px 12px 8px 0;
   border-bottom: 1px solid var(--color-ink);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.06em;
   text-align: left;
-  text-transform: uppercase;
 }
 
 .fm-table td {
   padding: 12px 12px 12px 0;
   border-bottom: 1px solid var(--color-line);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   vertical-align: top;
 }
 
@@ -1410,34 +1392,31 @@ function onSheetSave() {
 
 .fm-table code {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-spec {
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
 .fm-type-display-1 {
-  font-family: var(--font-display);
-  font-size: var(--text-display-1);
+  font-size: var(--text-display);
   font-weight: 750;
   letter-spacing: -0.035em;
   line-height: 1;
 }
 
 .fm-type-display-2 {
-  font-family: var(--font-display);
-  font-size: var(--text-display-2);
+  font-size: var(--text-h1);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
 
 .fm-type-h2 {
-  font-family: var(--font-display);
   font-size: var(--text-h2);
   font-weight: 700;
   line-height: var(--leading-snug);
@@ -1476,7 +1455,7 @@ function onSheetSave() {
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
@@ -1500,7 +1479,7 @@ function onSheetSave() {
 
 .fm-control-row__label {
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .fm-control-row__items {
@@ -1512,7 +1491,7 @@ function onSheetSave() {
 
 .fm-inline-note {
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 
 .fm-form-layout {
@@ -1543,7 +1522,7 @@ function onSheetSave() {
   margin: 0;
   padding-left: 18px;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.55;
 }
 
@@ -1591,8 +1570,8 @@ function onSheetSave() {
 
 .fm-session-table td:first-child {
   width: auto;
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-card-head {
@@ -1626,17 +1605,17 @@ function onSheetSave() {
 }
 
 .fm-plan-row strong {
-  font-size: 0.875rem;
+  font-size: var(--text-small);
 }
 
 .fm-plan-row div span {
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 
 .fm-plan-row > span {
   text-align: right;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .fm-card-foot {
@@ -1722,8 +1701,8 @@ function onSheetSave() {
   gap: 12px;
   align-items: center;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-space-bar {
@@ -1743,12 +1722,12 @@ function onSheetSave() {
   display: grid;
   gap: 3px;
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 
 .fm-radius-item code {
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-radius-box {
@@ -1774,31 +1753,26 @@ function onSheetSave() {
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-surface-raised);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-shadow--raised {
   box-shadow: var(--shadow-raised);
 }
 
-.fm-shadow--cta {
-  border-color: var(--color-ink);
-  box-shadow: var(--shadow-cta);
-}
-
 .fm-motion-note {
   max-width: 72ch;
   margin: 16px 0 0;
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
 .fm-motion-note code {
   color: var(--color-ink);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .fm-rules {
@@ -1824,7 +1798,7 @@ function onSheetSave() {
 .fm-rule-list li {
   padding: 10px 0;
   border-bottom: 1px solid var(--color-line);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
@@ -1851,7 +1825,6 @@ function onSheetSave() {
 .fm-footer__title {
   margin: 0 0 6px;
   color: var(--color-ink);
-  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -1859,7 +1832,7 @@ function onSheetSave() {
   max-width: 62ch;
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
@@ -1880,8 +1853,8 @@ function onSheetSave() {
 }
 
 .fm-sheet-summary strong {
-  font-family: var(--font-data);
-  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-body);
 }
 
 .fm-muted {

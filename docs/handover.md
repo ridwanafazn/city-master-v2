@@ -197,7 +197,7 @@ menambah migration baru.
 |---|---|
 | `https://jymz.pages.dev/` | 200 |
 | Judul halaman public | `Parameter latihan \| JYMZ` |
-| Font preload | Bricolage + Public Sans loaded |
+| Font preload | Hanken Grotesk loaded |
 | Public config request auth/Neon | 0 |
 | Sign-in | tampil normal |
 | `/app` dan `/shared/test` SPA fallback | 200 |

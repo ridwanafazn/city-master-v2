@@ -3,10 +3,6 @@
     <header class="page-head">
       <div class="page-head__copy">
         <h1>Riwayat sesi</h1>
-        <p>
-          Sesi aktif tetap di atas. Semua set yang tercatat tersimpan sebagai
-          log latihan, bukan ringkasan samar.
-        </p>
       </div>
       <div class="page-head__actions">
         <AppButton
@@ -15,10 +11,10 @@
           :loading="workoutStore.syncing"
           @click="sync"
         >
-          Sync {{ workoutStore.pendingCount }}
+          Kirim {{ workoutStore.pendingCount }} perubahan
         </AppButton>
         <AppButton @click="router.push('/app/plans')">
-          Mulai dari plan
+          Pilih program
           <ArrowRight :size="17" aria-hidden="true" />
         </AppButton>
       </div>
@@ -44,11 +40,11 @@
       role="status"
     >
       <div>
-        <strong>{{ workoutStore.pendingCount }} perubahan menunggu sinkronisasi</strong>
-        <p>Set tetap tersimpan di perangkat ini. Kirim saat koneksi stabil.</p>
+        <strong>{{ workoutStore.pendingCount }} perubahan belum terkirim</strong>
+        <p>Set tetap tersimpan di perangkat ini.</p>
       </div>
       <AppButton variant="secondary" :loading="workoutStore.syncing" @click="sync">
-        Sync sekarang
+        Kirim sekarang
       </AppButton>
     </div>
 
@@ -62,12 +58,12 @@
     <EmptyState
       v-else-if="!workoutStore.workouts.length"
       title="Belum ada sesi"
-      description="Buka plan dan mulai sesi pertama. Setelah selesai, sesi akan muncul di sini."
+      description="Buka program, lalu mulai sesi pertama."
     >
       <template #icon><Dumbbell :size="24" /></template>
       <template #action>
         <AppButton @click="router.push('/app/plans')">
-          Buka plan
+          Buka program
           <ArrowRight :size="17" aria-hidden="true" />
         </AppButton>
       </template>
@@ -77,7 +73,6 @@
       <section v-if="activeWorkouts.length" class="history-section" aria-labelledby="active-title">
         <div class="history-section__head">
           <h2 id="active-title">Sesi aktif</h2>
-          <span class="type-data">{{ activeWorkouts.length }}</span>
         </div>
         <RouterLink
           v-for="workout in activeWorkouts"
@@ -86,14 +81,14 @@
           class="workout-row workout-row--active"
         >
           <div class="workout-row__title">
-            <h3>{{ workout.title }}</h3>
-            <p>{{ workout.focus }}</p>
+            <h3>{{ sessionTitle(workout.title) }}</h3>
+            <p>{{ focusLabel(workout.focus) }}</p>
           </div>
           <div class="workout-row__meta">
             <span>{{ workout.total_sets }} set</span>
             <span>{{ formatKg(workout.total_volume_kg) }}</span>
           </div>
-          <Badge variant="signal" dot>Live</Badge>
+          <Badge variant="signal">Berjalan</Badge>
           <span class="workout-row__open">
             Lanjutkan
             <ArrowRight :size="15" aria-hidden="true" />
@@ -104,7 +99,6 @@
       <section class="history-section" aria-labelledby="completed-title">
         <div class="history-section__head">
           <h2 id="completed-title">Sesi selesai</h2>
-          <span class="type-data">{{ completedWorkouts.length }}</span>
         </div>
 
         <p v-if="!completedWorkouts.length" class="history-empty">
@@ -118,8 +112,8 @@
           class="workout-row"
         >
           <div class="workout-row__title">
-            <h3>{{ workout.title }}</h3>
-            <p>{{ workout.focus }}</p>
+            <h3>{{ sessionTitle(workout.title) }}</h3>
+            <p>{{ focusLabel(workout.focus) }}</p>
           </div>
           <div class="workout-row__meta">
             <span>{{ workout.total_sets }} set</span>
@@ -152,6 +146,7 @@ import Badge from '../../components/ui-v2/Badge.vue'
 import EmptyState from '../../components/ui-v2/EmptyState.vue'
 import ErrorState from '../../components/ui-v2/ErrorState.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
+import { focusLabel, sessionTitle } from '../../lib/planOptions'
 import { useWorkoutStore } from '../../stores/workoutStore'
 
 const workoutStore = useWorkoutStore()
@@ -177,10 +172,10 @@ function formatKg(value: number): string {
 }
 
 function formatDuration(seconds?: number | null): string {
-  if (!seconds) return '—'
+  if (!seconds) return '0 menit'
   const minutes = Math.round(seconds / 60)
-  if (minutes < 60) return `${minutes} m`
-  return `${Math.floor(minutes / 60)}j ${minutes % 60}m`
+  if (minutes < 60) return `${minutes} menit`
+  return `${Math.floor(minutes / 60)} jam ${minutes % 60} menit`
 }
 
 async function sync() {
@@ -216,8 +211,6 @@ onMounted(async () => {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-5);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
 }
 
 .page-head__copy h1 {
@@ -245,7 +238,7 @@ onMounted(async () => {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-control);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
@@ -279,11 +272,11 @@ onMounted(async () => {
 .sync-strip p {
   margin: 3px 0 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .history-loading {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .history-loading__row {
@@ -294,7 +287,7 @@ onMounted(async () => {
 }
 
 .history-section {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .history-section__head {
@@ -312,7 +305,7 @@ onMounted(async () => {
 
 .history-section__head span {
   color: var(--color-muted);
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
 }
 
 .workout-row {
@@ -345,23 +338,22 @@ onMounted(async () => {
 .workout-row__title p {
   margin: 4px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .workout-row__meta {
   display: flex;
   gap: 12px;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .workout-row__date {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .workout-row__open {
@@ -369,15 +361,15 @@ onMounted(async () => {
   align-items: center;
   gap: 4px;
   color: var(--color-signal-strong);
-  font-size: 0.8125rem;
-  font-weight: 650;
+  font-size: var(--text-small);
+  font-weight: 600;
 }
 
 .history-empty {
   margin: 0;
   padding: 20px 0;
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
 }
 
 .load-more {

@@ -10,11 +10,11 @@
     />
 
     <div class="profile-fields__grid">
-      <AppSelect v-model="profile.gender" label="Gender" :options="genderOptions" />
+      <AppSelect v-model="profile.gender" label="Jenis kelamin" :options="genderOptions" />
       <AppSelect v-model="profile.goal" label="Tujuan" :options="goalOptions" />
       <AppInput
         v-model="heightModel"
-        label="Tinggi (cm)"
+        label="Tinggi dalam cm"
         type="number"
         min="51"
         max="300"
@@ -24,7 +24,7 @@
       />
       <AppInput
         v-model="weightModel"
-        label="Berat (kg)"
+        label="Berat dalam kg"
         type="number"
         min="11"
         max="400"
@@ -36,13 +36,13 @@
       <AppSelect v-model="sessionModel" label="Durasi sesi" :options="sessionOptions" />
       <AppInput
         v-model="profile.timezone"
-        label="Timezone"
+        label="Zona waktu"
         placeholder="Asia/Jakarta"
-        hint="Nama IANA, contoh Asia/Jakarta."
+        hint="Contoh Asia/Jakarta"
         required
       />
-      <AppSelect v-model="profile.locale" label="Locale" :options="localeOptions" />
-      <AppSelect v-model="profile.unit_system" label="Unit" :options="unitOptions" />
+      <AppSelect v-model="profile.locale" label="Format tanggal" :options="localeOptions" />
+      <AppSelect v-model="profile.unit_system" label="Satuan" :options="unitOptions" />
     </div>
   </div>
 </template>
@@ -91,8 +91,8 @@ const sessionOptions: UiOption[] = SESSION_MINUTES_OPTIONS.map((minutes) => ({
   label: `${minutes} menit`,
 }))
 const localeOptions: UiOption[] = [
-  { value: 'id-ID', label: 'id-ID' },
-  { value: 'en-US', label: 'en-US' },
+  { value: 'id-ID', label: 'Indonesia' },
+  { value: 'en-US', label: 'Amerika' },
 ]
 const unitOptions: UiOption[] = UNIT_SYSTEM_OPTIONS.map((option) => ({
   value: option.value,

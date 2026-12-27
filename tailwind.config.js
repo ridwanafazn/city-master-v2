@@ -25,11 +25,7 @@ export default {
         'warning-bg': 'var(--color-warning-bg)',
       },
       fontFamily: {
-        display: ['Bricolage Grotesque', 'Public Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        body: ['Public Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        data: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-        // Legacy pages intentionally keep the system mono stack until phase 2.
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        body: ['Hanken Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         none: '0',
@@ -51,7 +47,6 @@ export default {
       boxShadow: {
         card: 'var(--shadow-card)',
         raised: 'var(--shadow-raised)',
-        cta: 'var(--shadow-cta)',
         focus: 'var(--shadow-focus)',
       },
       maxWidth: {

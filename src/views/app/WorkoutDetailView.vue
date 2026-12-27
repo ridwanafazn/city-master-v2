@@ -7,18 +7,16 @@
           Riwayat sesi
         </RouterLink>
         <div class="title-row">
-          <h1>{{ workout?.title || 'Sesi' }}</h1>
+          <h1>{{ workout ? sessionTitle(workout.title) : 'Sesi' }}</h1>
           <Badge
             v-if="workout"
             :variant="workout.status === 'in_progress' ? 'signal' : 'success'"
-            :dot="workout.status === 'in_progress'"
           >
             {{ statusLabel }}
           </Badge>
         </div>
         <p v-if="workout" class="page-meta">
-          {{ workout.focus }} · {{ workout.exercises.length }} latihan ·
-          {{ workout.timezone }}
+          {{ focusLabel(workout.focus) }}, {{ workout.exercises.length }} latihan
         </p>
       </div>
 
@@ -29,7 +27,7 @@
           :loading="workoutStore.syncing"
           @click="syncNow"
         >
-          Sync {{ workoutStore.pendingCount }}
+          Kirim {{ workoutStore.pendingCount }} perubahan
         </AppButton>
         <AppButton
           v-if="workout?.status === 'in_progress'"
@@ -44,11 +42,11 @@
 
     <div v-if="workoutStore.offline || workoutStore.pendingCount" class="offline-banner" role="status">
       <div>
-        <strong>{{ workoutStore.offline ? 'Mode offline' : 'Sinkronisasi tertunda' }}</strong>
+        <strong>{{ workoutStore.offline ? 'Anda sedang offline' : 'Ada perubahan yang belum terkirim' }}</strong>
         <p>{{ workoutStore.pendingCount }} perubahan tersimpan di perangkat ini.</p>
       </div>
       <AppButton variant="secondary" size="sm" :loading="workoutStore.syncing" @click="syncNow">
-        Sync sekarang
+        Kirim sekarang
       </AppButton>
     </div>
 
@@ -73,19 +71,12 @@
           <span :style="{ width: `${restPercent}%` }" />
         </div>
         <div class="rest-bar__actions">
-          <AppButton variant="ghost" size="sm" @click="addRest(30)">+30 s</AppButton>
+          <AppButton variant="ghost" size="sm" @click="addRest(30)">Tambah 30 detik</AppButton>
           <AppButton variant="secondary" size="sm" @click="stopRest">Lewati</AppButton>
         </div>
       </div>
 
-      <dl v-if="workout.status === 'completed'" class="completion-ledger">
-        <div><dt>Set</dt><dd>{{ workout.total_sets }}</dd></div>
-        <div><dt>Reps</dt><dd>{{ workout.total_reps }}</dd></div>
-        <div><dt>Volume</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
-        <div><dt>Durasi</dt><dd>{{ elapsedLabel }}</dd></div>
-      </dl>
-
-      <div class="workout-layout">
+      <div class="workout-layout" :class="{ 'is-done': workout.status === 'completed' }">
         <div class="workout-main">
           <section class="exercise-stack" aria-label="Latihan dalam sesi">
             <article
@@ -102,10 +93,9 @@
               >
                 <span class="exercise-index type-data">{{ index + 1 }}</span>
                 <span class="exercise-head__copy">
-                  <strong>{{ exercise.exercise_name }}</strong>
+                  <strong>{{ capitalize(exercise.exercise_name) }}</strong>
                   <small>
-                    {{ exercise.body_part }} · {{ exercise.equipment.join(', ') }} ·
-                    {{ exercise.sets.length }} set
+                    {{ bodyPartLabel(exercise.body_part) }}, {{ exercise.sets.length }} set
                   </small>
                 </span>
                 <ChevronUp v-if="activeExerciseId === exercise.id" :size="18" aria-hidden="true" />
@@ -128,7 +118,7 @@
                     @click="openSubstitute(exercise)"
                   >
                     <RefreshCw :size="15" aria-hidden="true" />
-                    Ganti exercise
+                    Ganti latihan
                   </AppButton>
                 </div>
 
@@ -140,7 +130,7 @@
                     <thead>
                       <tr>
                         <th scope="col">Set</th>
-                        <th scope="col">Reps</th>
+                        <th scope="col">Repetisi</th>
                         <th scope="col">Beban</th>
                         <th scope="col">RPE</th>
                         <th scope="col">Catatan</th>
@@ -157,7 +147,7 @@
                               type="number"
                               min="0"
                               class="set-cell-input"
-                              :aria-label="`Reps set ${set.set_number}`"
+                              :aria-label="`Repetisi set ${set.set_number}`"
                             />
                           </td>
                           <td>
@@ -199,10 +189,10 @@
                           </td>
                         </template>
                         <template v-else>
-                          <td>{{ set.reps ?? '—' }}</td>
-                          <td>{{ set.weight_kg != null ? `${set.weight_kg} kg` : '—' }}</td>
-                          <td>{{ set.rpe ?? '—' }}</td>
-                          <td class="set-notes">{{ set.notes || '—' }}</td>
+                          <td>{{ set.reps ?? '-' }}</td>
+                          <td>{{ set.weight_kg != null ? `${set.weight_kg} kg` : '-' }}</td>
+                          <td>{{ set.rpe ?? '-' }}</td>
+                          <td class="set-notes">{{ set.notes || '-' }}</td>
                           <td>
                             <div v-if="workout.status === 'in_progress'" class="row-actions">
                               <template v-if="confirmingSetId === set.id">
@@ -227,7 +217,7 @@
                                 </IconButton>
                               </template>
                             </div>
-                            <span v-else class="type-data muted">—</span>
+                            <span v-else class="type-data muted">-</span>
                           </td>
                         </template>
                       </tr>
@@ -244,9 +234,9 @@
                   @submit.prevent="addSet(exercise)"
                 >
                   <div class="stepper-field">
-                    <label :for="`reps-${exercise.id}`">Reps</label>
+                    <label :for="`reps-${exercise.id}`">Repetisi</label>
                     <div class="stepper">
-                      <IconButton label="Kurangi reps" variant="secondary" size="sm" @click="adjustDraft('reps', -1)">
+                      <IconButton label="Kurangi repetisi" variant="secondary" size="sm" @click="adjustDraft('reps', -1)">
                         <Minus :size="15" />
                       </IconButton>
                       <input
@@ -256,14 +246,14 @@
                         min="0"
                         inputmode="numeric"
                       />
-                      <IconButton label="Tambah reps" variant="secondary" size="sm" @click="adjustDraft('reps', 1)">
+                      <IconButton label="Tambah repetisi" variant="secondary" size="sm" @click="adjustDraft('reps', 1)">
                         <Plus :size="15" />
                       </IconButton>
                     </div>
                   </div>
 
                   <div class="stepper-field">
-                    <label :for="`weight-${exercise.id}`">Beban (kg)</label>
+                    <label :for="`weight-${exercise.id}`">Beban dalam kg</label>
                     <div class="stepper">
                       <IconButton label="Kurangi beban" variant="secondary" size="sm" @click="adjustDraft('weight_kg', -2.5, 0)">
                         <Minus :size="15" />
@@ -282,8 +272,8 @@
                     </div>
                   </div>
 
-                  <div class="rpe-field">
-                    <span>RPE</span>
+                  <div class="rpe-field" role="group" aria-label="Tingkat usaha RPE">
+                    <span>Tingkat usaha RPE, 10 paling berat</span>
                     <div class="rpe-options">
                       <Chip
                         v-for="value in [6, 7, 8, 9, 10]"
@@ -316,7 +306,7 @@
                     class="ui-v2-control set-notes-input"
                     rows="2"
                     :aria-label="`Catatan set untuk ${exercise.exercise_name}`"
-                    placeholder="Contoh: tempo 3-1-1, rep terakhir grind."
+                    placeholder="Contoh repetisi terakhir terasa berat"
                   />
                 </form>
               </div>
@@ -324,12 +314,12 @@
           </section>
 
           <section v-if="workout.status === 'completed'" class="feedback-section" aria-labelledby="feedback-title">
-            <h2 id="feedback-title">Feedback & safety</h2>
+            <h2 id="feedback-title">Masukan dan keamanan</h2>
             <div class="feedback-grid">
               <FeedbackForm
                 :plan-id="workout.plan_id"
                 :workout-id="workout.id"
-                title="Feedback sesi"
+                title="Masukan sesi"
               />
               <SafetyReportForm
                 v-if="safetyExercises.length"
@@ -343,12 +333,12 @@
 
         <aside class="workout-rail">
           <section class="rail-block" aria-labelledby="session-summary-title">
-            <h2 id="session-summary-title">Sesi</h2>
+            <h2 id="session-summary-title">Ringkasan</h2>
             <dl class="rail-list">
-              <div><dt>Status</dt><dd>{{ statusLabel }}</dd></div>
               <div><dt>Durasi</dt><dd>{{ elapsedLabel }}</dd></div>
               <div><dt>Set</dt><dd>{{ workout.total_sets }}</dd></div>
-              <div><dt>Volume</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
+              <div><dt>Repetisi</dt><dd>{{ workout.total_reps }}</dd></div>
+              <div><dt>Total beban</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
             </dl>
           </section>
 
@@ -358,7 +348,7 @@
               v-model="notes"
               label="Catatan sesi"
               :rows="4"
-              placeholder="Fokus, kondisi tubuh, atau catatan untuk sesi berikutnya."
+              placeholder="Catatan untuk sesi berikutnya"
             />
             <AppButton
               v-if="workout.status === 'in_progress'"
@@ -378,20 +368,18 @@
     <Sheet
       v-model:open="completeSheetOpen"
       title="Selesaikan sesi"
-      description="Ringkasan sebelum disimpan."
     >
       <template v-if="workout">
         <dl class="sheet-summary">
           <div><dt>Set</dt><dd>{{ workout.total_sets }}</dd></div>
-          <div><dt>Reps</dt><dd>{{ workout.total_reps }}</dd></div>
-          <div><dt>Volume</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
+          <div><dt>Repetisi</dt><dd>{{ workout.total_reps }}</dd></div>
+          <div><dt>Total beban</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
           <div><dt>Durasi</dt><dd>{{ elapsedLabel }}</dd></div>
         </dl>
         <AppTextarea
           v-model="notes"
           label="Catatan sesi"
           :rows="3"
-          placeholder="Catatan akhir sebelum sesi ditutup."
         />
       </template>
       <template #footer>
@@ -406,20 +394,20 @@
 
     <Sheet
       v-model:open="substituteSheetOpen"
-      title="Ganti exercise"
-      description="Kandidat berasal dari fokus sesi dan menghormati cedera di profil."
+      title="Ganti latihan"
+      description="Pilihan ini sesuai dengan fokus sesi dan cedera di profil Anda."
     >
       <div v-if="loadingCandidates" class="candidate-loading" aria-busy="true">
         <Skeleton :lines="3" height="0.75rem" />
       </div>
       <p v-else-if="!candidates.length" class="rail-copy">
-        Tidak ada kandidat aman. Coba ubah equipment atau fokus sesi.
+        Tidak ada pengganti yang aman untuk alat Anda.
       </p>
       <ul v-else class="candidate-list">
         <li v-for="candidate in candidates" :key="String(candidate.exercise_id)">
           <button type="button" class="candidate-row" @click="chooseSubstitute(String(candidate.exercise_id))">
-            <span>{{ candidate.exercise_name }}</span>
-            <small>{{ candidate.body_part }} · {{ candidate.equipment.join(', ') }}</small>
+            <span>{{ capitalize(candidate.exercise_name) }}</span>
+            <small>{{ [bodyPartLabel(candidate.body_part), ...candidate.equipment.map(equipmentLabel)].join(', ') }}</small>
           </button>
         </li>
       </ul>
@@ -451,6 +439,8 @@ import Sheet from '../../components/ui-v2/Sheet.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import FeedbackForm from '../../components/feedback/FeedbackForm.vue'
 import SafetyReportForm from '../../components/feedback/SafetyReportForm.vue'
+import { bodyPartLabel, capitalize, focusLabel, sessionTitle } from '../../lib/planOptions'
+import { equipmentLabel } from '../../lib/profileOptions'
 import { fitnessService } from '../../api/fitnessService'
 import { useProfileStore } from '../../stores/profileStore'
 import { useWorkoutStore } from '../../stores/workoutStore'
@@ -497,11 +487,11 @@ const activeExercise = computed(() =>
 const statusLabel = computed(() => {
   if (workout.value?.status === 'completed') return 'Selesai'
   if (workout.value?.status === 'abandoned') return 'Dihentikan'
-  return 'Live'
+  return 'Berjalan'
 })
 
 const elapsedLabel = computed(() => {
-  if (!workout.value) return '—'
+  if (!workout.value) return '-'
   if (workout.value.status === 'completed') {
     return formatDuration(workout.value.duration_seconds)
   }
@@ -531,10 +521,10 @@ const safetyExercises = computed<SafetyExercise[]>(() =>
 )
 
 function formatDuration(seconds?: number | null): string {
-  if (seconds == null) return '—'
+  if (seconds == null) return '-'
   const minutes = Math.floor(seconds / 60)
   const remainder = seconds % 60
-  return `${minutes}m ${String(remainder).padStart(2, '0')}s`
+  return `${minutes} mnt ${remainder} dtk`
 }
 
 function formatKg(value: number): string {
@@ -766,15 +756,13 @@ onUnmounted(() => {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-5);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
 }
 
 .page-head__copy h1 {
   max-width: 20ch;
   margin: 6px 0 0;
   font-size: var(--text-h1);
-  line-height: 1.02;
+  line-height: var(--leading-tight);
 }
 
 .title-row {
@@ -787,9 +775,8 @@ onUnmounted(() => {
 .page-meta {
   margin: 8px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .back-link {
@@ -798,7 +785,7 @@ onUnmounted(() => {
   gap: 6px;
   min-height: var(--touch-target);
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
 }
@@ -831,7 +818,7 @@ onUnmounted(() => {
 .offline-banner p {
   margin: 3px 0 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .inline-error,
@@ -839,7 +826,7 @@ onUnmounted(() => {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-control);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
@@ -869,7 +856,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 14px;
   padding: 10px 12px;
-  border: 1px solid var(--color-ink);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-control);
   background: var(--color-paper);
   box-shadow: var(--shadow-card);
@@ -888,11 +875,10 @@ onUnmounted(() => {
 
 .rest-bar__copy span {
   color: var(--color-muted);
-  font-size: 0.625rem;
+  font-size: var(--text-label);
 }
 
 .rest-bar__copy strong {
-  font-family: var(--font-data);
   font-size: 1.125rem;
   font-variant-numeric: tabular-nums;
 }
@@ -917,39 +903,6 @@ onUnmounted(() => {
   gap: 6px;
 }
 
-.completion-ledger {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0;
-  border-top: 1px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.completion-ledger div {
-  display: grid;
-  gap: 3px;
-  padding: 12px 16px;
-  border-right: 1px solid var(--color-line);
-}
-
-.completion-ledger div:last-child {
-  border-right: 0;
-}
-
-.completion-ledger dt {
-  color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
-  text-transform: uppercase;
-}
-
-.completion-ledger dd {
-  margin: 0;
-  font-family: var(--font-data);
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
-}
-
 .workout-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.55fr);
@@ -962,7 +915,7 @@ onUnmounted(() => {
 }
 
 .exercise-stack {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .exercise-block {
@@ -996,7 +949,7 @@ onUnmounted(() => {
   border: 1px solid var(--color-line);
   border-radius: 50%;
   color: var(--color-muted);
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
 }
 
 .exercise-head__copy {
@@ -1013,10 +966,9 @@ onUnmounted(() => {
 .exercise-head__copy small {
   overflow: hidden;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -1043,21 +995,18 @@ onUnmounted(() => {
 
 .set-table th {
   padding: 8px 10px 8px 0;
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.05em;
   text-align: left;
-  text-transform: uppercase;
 }
 
 .set-table td {
   padding: 10px 10px 10px 0;
   border-bottom: 1px solid var(--color-line);
-  font-family: var(--font-data);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1083,8 +1032,8 @@ onUnmounted(() => {
   border-radius: 8px;
   background: var(--color-surface-raised);
   color: var(--color-ink);
-  font-family: var(--font-data);
-  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-small);
 }
 
 .row-actions {
@@ -1105,8 +1054,6 @@ onUnmounted(() => {
   gap: 14px;
   align-items: end;
   margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-line);
 }
 
 .stepper-field {
@@ -1118,7 +1065,7 @@ onUnmounted(() => {
 .stepper-field label,
 .rpe-field > span {
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 
 .stepper {
@@ -1136,8 +1083,8 @@ onUnmounted(() => {
   border-radius: var(--radius-control);
   background: var(--color-surface-raised);
   color: var(--color-ink);
-  font-family: var(--font-data);
-  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-body);
   text-align: center;
 }
 
@@ -1171,7 +1118,7 @@ onUnmounted(() => {
   background: transparent;
   color: var(--color-muted);
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -1187,7 +1134,7 @@ onUnmounted(() => {
 }
 
 .rail-block {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
   padding-top: 10px;
 }
 
@@ -1217,20 +1164,20 @@ onUnmounted(() => {
 
 .rail-list dt {
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 
 .rail-list dd {
   margin: 0;
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   text-align: right;
 }
 
 .rail-copy {
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
@@ -1243,7 +1190,7 @@ onUnmounted(() => {
   gap: 16px;
   margin-top: 40px;
   padding-top: 20px;
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .feedback-section h2 {
@@ -1253,7 +1200,7 @@ onUnmounted(() => {
 
 .feedback-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 16px;
 }
 
@@ -1292,36 +1239,29 @@ onUnmounted(() => {
 
 .candidate-row small {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .sheet-summary {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
   margin: 0 0 16px;
 }
 
 .sheet-summary div {
-  display: grid;
-  gap: 2px;
-  padding: 8px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-line);
 }
 
 .sheet-summary dt {
   color: var(--color-muted);
-  font-size: 0.625rem;
 }
 
 .sheet-summary dd {
   margin: 0;
-  font-family: var(--font-data);
-  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .muted {
@@ -1336,6 +1276,10 @@ onUnmounted(() => {
   .workout-layout {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .is-done .workout-rail {
+    order: -1;
   }
 
   .feedback-grid {
@@ -1371,14 +1315,6 @@ onUnmounted(() => {
     flex-wrap: wrap;
   }
 
-  .completion-ledger {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .completion-ledger div:nth-child(2) {
-    border-right: 0;
-  }
-
   .rest-bar {
     grid-template-columns: 1fr auto;
   }
@@ -1386,10 +1322,6 @@ onUnmounted(() => {
   .rest-bar__track {
     grid-column: 1 / -1;
     grid-row: 2;
-  }
-
-  .sheet-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

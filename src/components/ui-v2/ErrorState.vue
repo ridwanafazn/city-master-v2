@@ -32,7 +32,7 @@ const emit = defineEmits<{
       <h3 class="ui-error__title">{{ title }}</h3>
       <p class="ui-error__message">{{ message }}</p>
       <p v-if="requestId" class="ui-error__request">
-        Request ID: <code>{{ requestId }}</code>
+        Kode permintaan <code>{{ requestId }}</code>
       </p>
     </div>
     <div class="ui-error__action">
@@ -87,8 +87,8 @@ const emit = defineEmits<{
 .ui-error__request {
   margin: 8px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   overflow-wrap: anywhere;
 }
 

@@ -7,34 +7,36 @@
 
     <main class="auth-main">
       <section class="auth-story" aria-label="Tentang JYMZ">
-        <p class="auth-story__statement">Latihan yang tercatat, bukan ditebak.</p>
+        <p class="auth-story__statement">Program dan catatan latihan Anda</p>
         <p class="auth-story__copy">
-          JYMZ menyimpan set, beban, dan keputusan Anda di satu tempat. Masuk untuk
-          melanjutkan plan dan melihat apa yang sudah bergerak.
+          Masuk untuk membuka program, mencatat set di gym, dan membandingkan
+          beban dari minggu ke minggu.
         </p>
 
         <div class="auth-log" aria-hidden="true">
           <div class="auth-log__head">
-            <span>Lower strength</span>
-            <span>Day 2</span>
+            <span>Contoh catatan</span>
+            <span>Set</span>
+            <span>Beban</span>
+            <span>RPE</span>
           </div>
           <div class="auth-log__row">
             <span>Back squat</span>
             <span>3 × 5</span>
             <span>80 kg</span>
-            <span>RPE 8</span>
+            <span>8</span>
           </div>
           <div class="auth-log__row">
             <span>Romanian deadlift</span>
             <span>3 × 8</span>
             <span>70 kg</span>
-            <span>RPE 7</span>
+            <span>7</span>
           </div>
           <div class="auth-log__row">
             <span>Calf raise</span>
             <span>3 × 12</span>
             <span>40 kg</span>
-            <span>RPE 8</span>
+            <span>8</span>
           </div>
         </div>
       </section>
@@ -49,14 +51,12 @@
     </main>
 
     <footer class="auth-foot">
-      <span>JYMZ · catatan latihan pribadi</span>
-      <span>Signal Editorial</span>
+      <span>Program dan catatan latihan pribadi</span>
     </footer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { preloadUiFonts } from '../../lib/preloadFonts'
 
 withDefaults(
   defineProps<{
@@ -68,7 +68,6 @@ withDefaults(
   },
 )
 
-preloadUiFonts()
 </script>
 
 <style scoped>
@@ -89,7 +88,7 @@ preloadUiFonts()
   width: 100%;
   margin: 0 auto;
   padding: 20px var(--gutter-mobile);
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .auth-brand {
@@ -97,10 +96,9 @@ preloadUiFonts()
   align-items: center;
   min-height: var(--touch-target);
   color: var(--color-ink);
-  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1;
   text-decoration: none;
 }
@@ -110,7 +108,7 @@ preloadUiFonts()
   align-items: center;
   min-height: var(--touch-target);
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
 }
@@ -137,11 +135,9 @@ preloadUiFonts()
 
 .auth-story__statement {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-  font-weight: 750;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
 }
 
 .auth-story__copy {
@@ -155,7 +151,7 @@ preloadUiFonts()
 .auth-log {
   margin-top: 32px;
   overflow: hidden;
-  border: 1px solid var(--color-ink);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-surface-raised);
 }
@@ -174,15 +170,12 @@ preloadUiFonts()
   border-bottom-color: var(--color-ink);
   background: var(--color-surface);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .auth-log__row {
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -192,7 +185,7 @@ preloadUiFonts()
 
 .auth-log__row span:first-child {
   font-family: var(--font-body);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
 }
 
@@ -234,10 +227,8 @@ preloadUiFonts()
   padding: 16px var(--gutter-mobile) 24px;
   border-top: 1px solid var(--color-line);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 @media (min-width: 641px) {
@@ -270,8 +261,5 @@ preloadUiFonts()
     justify-content: center;
   }
 
-  .auth-foot span:last-child {
-    display: none;
-  }
 }
 </style>

@@ -12,12 +12,11 @@
     </div>
 
     <p class="picker-hint">
-      {{ selected.length }} dipilih. Cedera akan dihindari saat plan dibuat.
+      Latihan yang membebani bagian ini tidak akan dipilih.
     </p>
 
     <div v-if="selected.length && !healthConsent" class="consent-warning" role="status">
-      Consent <strong>health data processing</strong> wajib aktif sebelum cedera
-      bisa disimpan.
+      Izin data kesehatan harus aktif sebelum cedera bisa disimpan.
     </div>
   </div>
 </template>
@@ -59,7 +58,7 @@ function toggle(value: string) {
 .picker-hint {
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   line-height: 1.45;
 }
 
@@ -69,7 +68,7 @@ function toggle(value: string) {
   border-radius: var(--radius-control);
   background: var(--color-warning-bg);
   color: var(--color-ink);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 </style>

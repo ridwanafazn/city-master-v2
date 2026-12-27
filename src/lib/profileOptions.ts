@@ -1,27 +1,27 @@
 import type { ConsentKind, Goal, Experience, Gender, ProfileInput, UnitSystem } from '../types/profile'
 
 export const GENDER_OPTIONS: { value: Gender; label: string }[] = [
-  { value: 'male', label: 'Male' },
-  { value: 'female', label: 'Female' },
+  { value: 'male', label: 'Pria' },
+  { value: 'female', label: 'Wanita' },
 ]
 
 export const GOAL_OPTIONS: { value: Goal; label: string; hint: string }[] = [
-  { value: 'muscle_gain', label: 'Muscle gain', hint: 'Hypertrophy and strength' },
-  { value: 'fat_loss', label: 'Fat loss', hint: 'Higher density, controlled volume' },
-  { value: 'general_health', label: 'General health', hint: 'Balanced weekly movement' },
+  { value: 'muscle_gain', label: 'Menambah otot', hint: 'Otot dan kekuatan' },
+  { value: 'fat_loss', label: 'Menurunkan lemak', hint: 'Jeda lebih singkat' },
+  { value: 'general_health', label: 'Kesehatan umum', hint: 'Latihan seimbang' },
 ]
 
 export const EXPERIENCE_OPTIONS: { value: Experience; label: string }[] = [
-  { value: 'beginner', label: 'Beginner' },
-  { value: 'intermediate', label: 'Intermediate' },
-  { value: 'advanced', label: 'Advanced' },
+  { value: 'beginner', label: 'Pemula' },
+  { value: 'intermediate', label: 'Menengah' },
+  { value: 'advanced', label: 'Mahir' },
 ]
 
 export const SESSION_MINUTES_OPTIONS = [30, 45, 60, 90] as const
 
 export const UNIT_SYSTEM_OPTIONS: { value: UnitSystem; label: string }[] = [
-  { value: 'metric', label: 'Metric (cm / kg)' },
-  { value: 'imperial', label: 'Imperial preference' },
+  { value: 'metric', label: 'Metrik, cm dan kg' },
+  { value: 'imperial', label: 'Imperial, inci dan pon' },
 ]
 
 export const EQUIPMENT_OPTIONS = [
@@ -45,28 +45,28 @@ export const EQUIPMENT_OPTIONS = [
 ] as const
 
 export const INJURY_OPTIONS: { value: string; label: string }[] = [
-  { value: 'knee', label: 'Knee' },
-  { value: 'lower back', label: 'Lower back' },
-  { value: 'shoulder', label: 'Shoulder' },
-  { value: 'elbow', label: 'Elbow' },
-  { value: 'wrist', label: 'Wrist' },
-  { value: 'ankle', label: 'Ankle' },
-  { value: 'hip', label: 'Hip' },
-  { value: 'neck', label: 'Neck' },
-  { value: 'chest', label: 'Chest' },
-  { value: 'back', label: 'Back' },
-  { value: 'abs', label: 'Abs' },
-  { value: 'biceps', label: 'Biceps' },
-  { value: 'triceps', label: 'Triceps' },
-  { value: 'forearms', label: 'Forearms' },
-  { value: 'glutes', label: 'Glutes' },
-  { value: 'quadriceps', label: 'Quadriceps' },
-  { value: 'hamstrings', label: 'Hamstrings' },
-  { value: 'calves', label: 'Calves' },
+  { value: 'knee', label: 'Lutut' },
+  { value: 'lower back', label: 'Punggung bawah' },
+  { value: 'shoulder', label: 'Sendi bahu' },
+  { value: 'elbow', label: 'Siku' },
+  { value: 'wrist', label: 'Pergelangan tangan' },
+  { value: 'ankle', label: 'Pergelangan kaki' },
+  { value: 'hip', label: 'Pinggul' },
+  { value: 'neck', label: 'Leher' },
+  { value: 'chest', label: 'Dada' },
+  { value: 'back', label: 'Punggung' },
+  { value: 'abs', label: 'Perut' },
+  { value: 'biceps', label: 'Bisep' },
+  { value: 'triceps', label: 'Trisep' },
+  { value: 'forearms', label: 'Lengan bawah' },
+  { value: 'glutes', label: 'Bokong' },
+  { value: 'quadriceps', label: 'Paha depan' },
+  { value: 'hamstrings', label: 'Paha belakang' },
+  { value: 'calves', label: 'Betis' },
   { value: 'acl', label: 'ACL' },
-  { value: 'meniscus', label: 'Meniscus' },
+  { value: 'meniscus', label: 'Meniskus' },
   { value: 'rotator cuff', label: 'Rotator cuff' },
-  { value: 'sciatica', label: 'Sciatica' },
+  { value: 'sciatica', label: 'Saraf skiatik' },
   { value: 'tennis elbow', label: 'Tennis elbow' },
 ]
 
@@ -78,27 +78,27 @@ export const CONSENT_OPTIONS: {
 }[] = [
   {
     value: 'health_data_processing',
-    label: 'Health data processing',
+    label: 'Data kesehatan',
     description:
-      'Wajib untuk menyimpan cedera dan menghasilkan plan yang aman. Cabut consent akan menghapus cedera tersimpan.',
+      'Wajib jika Anda mencatat cedera. Mencabut izin ini menghapus cedera yang tersimpan.',
     requiredForInjuries: true,
   },
   {
     value: 'research_analytics',
-    label: 'Research analytics',
+    label: 'Riset produk',
     description:
-      'Event dan eksperimen anonim untuk riset produk. Tidak memengaruhi fitur inti.',
+      'Data penggunaan tanpa nama untuk memperbaiki JYMZ. Semua fitur tetap jalan tanpa izin ini.',
   },
   {
     value: 'trainer_sharing',
-    label: 'Trainer sharing',
+    label: 'Berbagi dengan trainer',
     description:
-      'Izinkan trainer yang Anda undang melihat plan, workout, feedback, dan progress sesuai scope.',
+      'Mengizinkan trainer yang Anda undang melihat program dan catatan latihan.',
   },
   {
     value: 'marketing',
-    label: 'Marketing',
-    description: 'Email/pesan produk. Bisa dicabut kapan saja.',
+    label: 'Kabar produk',
+    description: 'Email tentang JYMZ. Bisa dicabut kapan saja.',
   },
 ]
 
@@ -124,11 +124,25 @@ export function defaultProfileInput(): ProfileInput {
   }
 }
 
+const EQUIPMENT_LABELS: Record<string, string> = {
+  barbell: 'Barbel',
+  'body weight': 'Tanpa alat',
+  cable: 'Mesin kabel',
+  'chest press machine': 'Mesin chest press',
+  dumbbell: 'Dumbel',
+  'elliptical machine': 'Elliptical',
+  'exercise bike': 'Sepeda statis',
+  'ez barbell': 'Barbel EZ',
+  'leverage machine': 'Mesin beban',
+  rope: 'Tali',
+  'sled machine': 'Mesin sled',
+  'smith machine': 'Smith machine',
+  weighted: 'Beban tambahan',
+  'wheel roller': 'Ab wheel',
+}
+
 export function equipmentLabel(value: string): string {
-  return value
-    .split(' ')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ')
+  return EQUIPMENT_LABELS[value] ?? value.charAt(0).toUpperCase() + value.slice(1)
 }
 
 export function injuryLabel(value: string): string {

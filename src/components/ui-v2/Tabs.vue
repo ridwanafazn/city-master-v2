@@ -103,7 +103,7 @@ async function onKeydown(event: KeyboardEvent, index: number) {
   color: var(--color-muted);
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -135,8 +135,8 @@ async function onKeydown(event: KeyboardEvent, index: number) {
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 600;
 }
 

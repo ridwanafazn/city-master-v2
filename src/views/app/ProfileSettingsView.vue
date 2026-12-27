@@ -4,16 +4,12 @@
       <div class="page-head__copy">
         <h1>Profil latihan</h1>
         <p>
-          Data ini dipakai untuk menyusun plan: tujuan, level, waktu sesi,
-          equipment, cedera, dan consent.
+          Program berikutnya disusun dari data ini.
         </p>
       </div>
       <div class="page-head__actions">
         <AppButton variant="secondary" @click="router.push('/app/account')">
           Akun
-        </AppButton>
-        <AppButton variant="ghost" @click="router.push('/app/onboarding')">
-          Onboarding
         </AppButton>
       </div>
     </header>
@@ -32,8 +28,7 @@
       <div class="profile-main">
         <section class="profile-section" aria-labelledby="profile-identity-title">
           <div class="section-head">
-            <h2 id="profile-identity-title">Identitas & profil</h2>
-            <span class="type-data">{{ auth.profileComplete ? 'Lengkap' : 'Belum lengkap' }}</span>
+            <h2 id="profile-identity-title">Data tubuh dan tujuan</h2>
           </div>
           <ProfileFields v-model:profile="draftProfile" :show-display-name="false" />
           <div class="section-actions">
@@ -43,19 +38,19 @@
 
         <section class="profile-section" aria-labelledby="profile-equipment-title">
           <div class="section-head">
-            <h2 id="profile-equipment-title">Equipment</h2>
+            <h2 id="profile-equipment-title">Alat</h2>
             <span class="type-data">{{ draftEquipment.length }} dipilih</span>
           </div>
           <EquipmentPicker v-model="draftEquipment" />
           <div class="section-actions">
-            <AppButton :loading="profileStore.saving" @click="saveEquipment">Simpan equipment</AppButton>
+            <AppButton :loading="profileStore.saving" @click="saveEquipment">Simpan alat</AppButton>
           </div>
         </section>
 
         <section class="profile-section" aria-labelledby="profile-injuries-title">
           <div class="section-head">
             <h2 id="profile-injuries-title">Cedera</h2>
-            <span class="type-data">{{ draftInjuries.length }} area</span>
+            <span class="type-data">{{ draftInjuries.length }} dipilih</span>
           </div>
           <InjuryPicker
             v-model="draftInjuries"
@@ -66,7 +61,7 @@
             class="inline-warning"
             role="status"
           >
-            Simpan consent health data processing terlebih dahulu.
+            Simpan izin data kesehatan lebih dulu.
           </p>
           <div class="section-actions">
             <AppButton
@@ -81,12 +76,11 @@
 
         <section class="profile-section" aria-labelledby="profile-consent-title">
           <div class="section-head">
-            <h2 id="profile-consent-title">Consent</h2>
-            <span class="type-data">{{ profileStore.policyVersion }}</span>
+            <h2 id="profile-consent-title">Izin data</h2>
           </div>
           <ConsentPanel v-model="consentDraft" :policy-version="profileStore.policyVersion" />
           <p v-if="revokingHealthWithInjuries" class="inline-warning" role="status">
-            Mencabut health consent akan menghapus cedera yang tersimpan.
+            Mencabut izin data kesehatan akan menghapus cedera yang tersimpan.
           </p>
           <div class="section-actions">
             <AppButton
@@ -94,39 +88,23 @@
               :disabled="!consentChanged"
               @click="saveConsents"
             >
-              Simpan consent
+              Simpan izin
             </AppButton>
           </div>
         </section>
       </div>
 
       <aside class="profile-rail">
-        <section class="rail-block" aria-labelledby="profile-status-title">
-          <h2 id="profile-status-title">Status akun</h2>
-          <dl class="rail-list">
-            <div><dt>Profil</dt><dd>{{ auth.profileComplete ? 'Lengkap' : 'Belum lengkap' }}</dd></div>
-            <div><dt>Email</dt><dd>{{ auth.email || '—' }}</dd></div>
-            <div><dt>Consent aktif</dt><dd>{{ activeConsentCount }} / 4</dd></div>
-          </dl>
-        </section>
-
         <section class="rail-block" aria-labelledby="profile-export-title">
-          <h2 id="profile-export-title">Data</h2>
+          <h2 id="profile-export-title">Unduh data</h2>
           <p class="rail-copy">
-            Unduh profil, equipment, cedera, consent, dan data fitur sebagai JSON.
+            Salinan profil, program, dan catatan latihan Anda dalam format JSON.
           </p>
           <AppButton variant="secondary" :loading="profileStore.saving" @click="exportData">
             Unduh data
           </AppButton>
         </section>
 
-        <section class="rail-block" aria-labelledby="profile-advanced-title">
-          <h2 id="profile-advanced-title">Advanced</h2>
-          <p class="rail-copy">
-            Diagnostik backend dan readiness tersedia di route internal.
-          </p>
-          <RouterLink to="/app/debug" class="rail-link">Buka diagnostics</RouterLink>
-        </section>
       </aside>
     </div>
   </div>
@@ -210,7 +188,7 @@ async function saveEquipment() {
   localError.value = null
   notice.value = null
   const ok = await profileStore.saveEquipment([...draftEquipment.value])
-  if (ok) notice.value = 'Equipment tersimpan.'
+  if (ok) notice.value = 'Alat tersimpan.'
 }
 
 async function saveInjuries() {
@@ -231,7 +209,7 @@ async function saveConsents() {
       Boolean(granted) !== Boolean(profileStore.activeConsents[kind]),
   )
   if (!changes.length) {
-    notice.value = 'Tidak ada perubahan consent.'
+    notice.value = 'Tidak ada perubahan izin.'
     return
   }
   for (const [kind, granted] of changes) {
@@ -239,14 +217,14 @@ async function saveConsents() {
     if (!ok) return
   }
   hydrate()
-  notice.value = 'Consent diperbarui.'
+  notice.value = 'Izin diperbarui.'
 }
 
 async function exportData() {
   localError.value = null
   notice.value = null
   const ok = await profileStore.exportData()
-  if (ok) notice.value = 'Export diunduh.'
+  if (ok) notice.value = 'Data diunduh.'
 }
 
 onMounted(async () => {
@@ -266,8 +244,6 @@ onMounted(async () => {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-5);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
 }
 
 .page-head__copy h1 {
@@ -304,7 +280,7 @@ onMounted(async () => {
 
 .profile-section {
   padding-top: 16px;
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .section-head {
@@ -337,7 +313,7 @@ onMounted(async () => {
 
 .rail-block {
   padding-top: 10px;
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .rail-block h2 {
@@ -348,44 +324,8 @@ onMounted(async () => {
 .rail-copy {
   margin: 0 0 10px;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
-}
-
-.rail-list {
-  margin: 0;
-}
-
-.rail-list div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.rail-list dt {
-  color: var(--color-muted);
-  font-size: 0.75rem;
-}
-
-.rail-list dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-align: right;
-}
-
-.rail-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  color: var(--color-signal-strong);
-  font-size: 0.8125rem;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
 }
 
 .inline-notice,
@@ -394,7 +334,7 @@ onMounted(async () => {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-control);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 

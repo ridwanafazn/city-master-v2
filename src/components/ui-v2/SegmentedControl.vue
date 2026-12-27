@@ -74,7 +74,7 @@ const groupName = useId()
   color: var(--color-muted);
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   font-weight: 600;
   transition:
     background-color var(--motion-fast) var(--ease-exit),
@@ -125,7 +125,7 @@ const groupName = useId()
 
 @media (max-width: 420px) {
   .ui-segmented__item {
-    font-size: 0.8125rem;
+    font-size: var(--text-small);
   }
 
   .ui-segmented__label {

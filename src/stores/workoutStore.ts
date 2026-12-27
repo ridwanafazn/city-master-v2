@@ -130,7 +130,7 @@ export const useWorkoutStore = defineStore('workout', {
         this.refreshPending(workout.id)
         return workout
       } catch (error) {
-        this.error = messageFor(error, 'Gagal memulai workout.')
+        this.error = messageFor(error, 'Gagal memulai sesi.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return null
       } finally {
@@ -152,7 +152,7 @@ export const useWorkoutStore = defineStore('workout', {
         this.nextCursor = response.next_cursor ?? null
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal memuat riwayat workout.')
+        this.error = messageFor(error, 'Gagal memuat riwayat sesi.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -180,7 +180,7 @@ export const useWorkoutStore = defineStore('workout', {
           this.refreshPending(workoutId)
           return true
         }
-        this.error = messageFor(error, 'Gagal memuat workout.')
+        this.error = messageFor(error, 'Gagal memuat sesi.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -229,7 +229,7 @@ export const useWorkoutStore = defineStore('workout', {
           cacheWorkout(this.workout)
           this.offline = true
           this.refreshPending(workoutId)
-          this.notice = 'Set disimpan offline. Akan disinkronkan saat online.'
+          this.notice = 'Set disimpan di perangkat ini dan dikirim saat online.'
           return true
         }
         this.error = messageFor(error, 'Gagal menyimpan set.')
@@ -265,7 +265,7 @@ export const useWorkoutStore = defineStore('workout', {
             recalcTotals(this.workout)
             cacheWorkout(this.workout)
           }
-          this.notice = 'Set offline diperbarui.'
+          this.notice = 'Set di perangkat ini diperbarui.'
           return true
         }
 
@@ -293,7 +293,7 @@ export const useWorkoutStore = defineStore('workout', {
           }
           this.offline = true
           this.refreshPending(workoutId)
-          this.notice = 'Perubahan set disimpan offline.'
+          this.notice = 'Perubahan disimpan di perangkat ini.'
           return true
         }
       } catch (error) {
@@ -355,7 +355,7 @@ export const useWorkoutStore = defineStore('workout', {
           }
           this.offline = true
           this.refreshPending(workoutId)
-          this.notice = 'Hapus set disimpan offline.'
+          this.notice = 'Penghapusan set disimpan di perangkat ini.'
           return true
         }
       } catch (error) {
@@ -375,7 +375,7 @@ export const useWorkoutStore = defineStore('workout', {
         this.workout = workout
         cacheWorkout(workout)
         this.refreshPending(workoutId)
-        this.notice = 'Workout selesai.'
+        this.notice = 'Sesi selesai.'
         return true
       } catch (error) {
         if (isNetworkError(error) && this.workout) {
@@ -398,10 +398,10 @@ export const useWorkoutStore = defineStore('workout', {
           cacheWorkout(this.workout)
           this.offline = true
           this.refreshPending(workoutId)
-          this.notice = 'Workout selesai offline. Menunggu sinkronisasi.'
+          this.notice = 'Sesi selesai dan dikirim saat online.'
           return true
         }
-        this.error = messageFor(error, 'Gagal menyelesaikan workout.')
+        this.error = messageFor(error, 'Gagal menyelesaikan sesi.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -415,10 +415,10 @@ export const useWorkoutStore = defineStore('workout', {
       try {
         this.workout = await workoutsService.updateNotes(workoutId, notes)
         cacheWorkout(this.workout)
-        this.notice = 'Catatan workout tersimpan.'
+        this.notice = 'Catatan tersimpan.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal menyimpan catatan workout.')
+        this.error = messageFor(error, 'Gagal menyimpan catatan.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -440,7 +440,7 @@ export const useWorkoutStore = defineStore('workout', {
           replacementExerciseId,
         )
         cacheWorkout(this.workout)
-        this.notice = 'Exercise diganti.'
+        this.notice = 'Latihan diganti.'
         return true
       } catch (error) {
         if (isNetworkError(error)) {
@@ -457,10 +457,10 @@ export const useWorkoutStore = defineStore('workout', {
           })
           this.offline = true
           this.refreshPending(workoutId)
-          this.notice = 'Substitusi disimpan offline.'
+          this.notice = 'Penggantian disimpan di perangkat ini.'
           return true
         }
-        this.error = messageFor(error, 'Gagal mengganti exercise.')
+        this.error = messageFor(error, 'Gagal mengganti latihan.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -493,10 +493,10 @@ export const useWorkoutStore = defineStore('workout', {
         this.refreshPending(workoutId)
         this.offline = false
         if (failed.length) {
-          this.error = `Sebagian mutation gagal: ${failed.join('; ')}`
+          this.error = `Sebagian perubahan gagal dikirim. ${failed.join(', ')}`
           this.errorCode = 'sync_partial_failure'
         } else {
-          this.notice = `${remove.length} mutation tersinkron.`
+          this.notice = `${remove.length} perubahan terkirim.`
         }
         if (this.workout) {
           await this.load(this.workout.id)
@@ -505,10 +505,10 @@ export const useWorkoutStore = defineStore('workout', {
       } catch (error) {
         if (isNetworkError(error)) {
           this.offline = true
-          this.error = 'Masih offline. Mutation tetap disimpan.'
+          this.error = 'Masih offline. Perubahan tetap tersimpan.'
           this.errorCode = 'offline'
         } else {
-          this.error = messageFor(error, 'Gagal sinkronisasi.')
+          this.error = messageFor(error, 'Gagal mengirim perubahan.')
           this.errorCode = error instanceof ApiError ? error.code : null
         }
         return false

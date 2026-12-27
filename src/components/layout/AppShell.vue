@@ -4,7 +4,6 @@
       <aside class="app-sidebar">
         <RouterLink to="/app" class="app-brand">
           <span class="app-brand__mark">JYMZ</span>
-          <span class="app-brand__sub">field log</span>
         </RouterLink>
 
         <nav class="app-nav" aria-label="Navigasi utama">
@@ -97,7 +96,6 @@ import { computed, onMounted, type Component } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { ChartColumn, ClipboardList, Dumbbell, House, Settings, UserRound } from '@lucide/vue'
 import ServerWakeBanner from '../ui-v2/ServerWakeBanner.vue'
-import { preloadUiFonts } from '../../lib/preloadFonts'
 import { useServerWake } from '../../lib/useServerWake'
 import { useAuthStore } from '../../stores/authStore'
 
@@ -113,14 +111,13 @@ const auth = useAuthStore()
 const route = useRoute()
 const wake = useServerWake()
 
-preloadUiFonts()
 onMounted(() => {
   if (!auth.me) void auth.loadMe()
 })
 
 const navItems: NavItem[] = [
   { to: '/app', label: 'Hari ini', shortLabel: 'Hari ini', icon: House, exact: true },
-  { to: '/app/plans', label: 'Plan', shortLabel: 'Plan', icon: ClipboardList },
+  { to: '/app/plans', label: 'Program', shortLabel: 'Program', icon: ClipboardList },
   { to: '/app/workouts', label: 'Sesi', shortLabel: 'Sesi', icon: Dumbbell },
   { to: '/app/progress', label: 'Progres', shortLabel: 'Progres', icon: ChartColumn },
   { to: '/app/profile', label: 'Profil', shortLabel: 'Profil', icon: UserRound },
@@ -198,19 +195,10 @@ const initials = computed(() => {
 }
 
 .app-brand__mark {
-  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1;
-}
-
-.app-brand__sub {
-  color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .app-nav {
@@ -227,7 +215,7 @@ const initials = computed(() => {
   border-radius: var(--radius-control);
   color: var(--color-muted);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -270,8 +258,8 @@ const initials = computed(() => {
   border: 1px solid var(--color-line);
   border-radius: 50%;
   background: var(--color-surface);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 600;
 }
 
@@ -284,8 +272,8 @@ const initials = computed(() => {
 
 .app-account__copy strong {
   overflow: hidden;
-  font-size: 0.8125rem;
-  font-weight: 650;
+  font-size: var(--text-small);
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -293,8 +281,8 @@ const initials = computed(() => {
 .app-account__copy small {
   overflow: hidden;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -345,8 +333,8 @@ const initials = computed(() => {
     background: var(--color-paper);
   }
 
-  .app-brand--compact .app-brand__mark {
-    font-size: 1.375rem;
+  .app-brand--compact {
+    align-items: center;
   }
 
   .app-avatar-link {
@@ -389,7 +377,7 @@ const initials = computed(() => {
     border-radius: var(--radius-control);
     color: var(--color-muted);
     font-family: var(--font-body);
-    font-size: 0.625rem;
+    font-size: var(--text-label);
     font-weight: 600;
     text-decoration: none;
   }

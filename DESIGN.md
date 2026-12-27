@@ -58,13 +58,11 @@ pill tanpa hierarki.
 
 ### Tipografi
 
-- **Bricolage Grotesque** hanya untuk display, page title, dan angka besar.
-- **Public Sans** untuk body, form, instruction, dan tombol.
-- **JetBrains Mono** hanya untuk data, satuan, ID, timestamp, dan label
-  metadata pendek. Mono tidak boleh dipakai untuk paragraf.
-- Body measure 65–75ch. Display tracking tidak lebih rapat dari `-0.035em`.
-- Jangan memakai uppercase untuk kalimat. Uppercase hanya untuk label data
-  pendek.
+- Satu font untuk semuanya: **Hanken Grotesk**. Ukuran dan ketebalan yang
+  membedakan judul, isi, dan label.
+- Skala ada di `src/styles/tokens.css`. Teks terkecil 14 px, isi 16 px.
+- Body measure 65–75ch.
+- Tanpa uppercase, letter-spacing, dan monospace.
 - Angka yang bisa berubah memakai `font-variant-numeric: tabular-nums`.
 
 ### Warna
@@ -86,7 +84,7 @@ pill tanpa hierarki.
   yang memang berdiri sendiri.
 - Jangan menaruh kartu di dalam kartu.
 - Jangan memakai empat kartu statistik seragam sebagai struktur halaman.
-- Satu CTA utama per viewport. Offset shadow hanya untuk CTA hero.
+- Satu CTA utama per viewport. Tanpa offset shadow.
 - Default card: 1 px border, tanpa shadow. Shadow hanya untuk panel yang
   benar-benar mengambang.
 - Radius: 10 px control, 12 px card, 999 px pill. Pill hanya untuk kontrol
@@ -117,8 +115,12 @@ pill tanpa hierarki.
 ### Copy
 
 - Bahasa Indonesia, langsung, memakai istilah gym: set, repetisi, beban, RPE,
-  tempo, istirahat, readiness, PR.
-- Tombol menyebut aksi: “Catat set”, “Simpan plan”, “Hapus plan”.
+  istirahat, rekor.
+- Istilah tetap: Program, Latihan, Sesi, Alat, Izin data, Masukan, Total beban.
+- Teks antarmuka tidak memakai tanda kurung, titik dua, `&`, atau tanda pisah.
+  Nama latihan dari dataset ditampilkan apa adanya.
+- Istilah mesin seperti seed, engine, dan mutation tidak ditampilkan.
+- Tombol menyebut aksi: “Catat set”, “Simpan program”, “Hapus program”.
 - Hindari kata generik tanpa bukti: “seamless”, “delightful”, “calm”,
   “next-generation”.
 - Jangan menampilkan CTA palsu di halaman dokumentasi.
@@ -136,9 +138,9 @@ Ini bukan preferensi. Pelanggaran harus diperbaiki sebelum review:
 4. Grid overlay di hero tanpa alat ukur/blueprint nyata di bawahnya.
 5. Empat kartu statistik seragam sebagai struktur halaman.
 6. Kartu di dalam kartu.
-7. Monospace untuk paragraf panjang.
+7. Monospace di antarmuka.
 8. Emoji atau glyph Unicode sebagai ikon.
-9. Gradient text, glassmorphism, atau shadow tebal tanpa alasan dunia.
+9. Gradient, efek mengilap, glassmorphism, atau shadow tebal.
 10. Fake CTA atau tombol yang tidak melakukan apa pun di halaman dokumentasi.
 11. Klaim performa/angka yang tidak punya sumber; nilai contoh harus diberi
     label “contoh data”.

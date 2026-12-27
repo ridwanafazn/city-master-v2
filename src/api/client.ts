@@ -88,7 +88,7 @@ export function toApiError(error: unknown): ApiError {
         body?.message ||
         envelope.message ||
         axiosError.message ||
-        'Tidak dapat menghubungi backend.',
+        'Tidak dapat menghubungi server.',
       details: body?.details ?? envelope.detail,
       requestId,
     })

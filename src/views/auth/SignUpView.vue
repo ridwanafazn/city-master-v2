@@ -1,5 +1,5 @@
 <template>
-  <AuthShell title="Buat akun" description="Mulai dengan profil latihan yang bisa Anda ubah kapan saja.">
+  <AuthShell title="Buat akun" description="Simpan program dan catat latihan Anda.">
     <form class="auth-form" novalidate @submit.prevent="submit">
       <AppInput
         v-model="name"
@@ -24,7 +24,7 @@
         type="password"
         autocomplete="new-password"
         placeholder="Minimal 8 karakter"
-        hint="Minimal 8 karakter. Gunakan kombinasi yang tidak dipakai di layanan lain."
+        hint="Jangan pakai password dari layanan lain."
         required
         :error="passwordError"
       />
@@ -35,7 +35,7 @@
       </p>
 
       <AppButton type="submit" block :loading="submitting">
-        {{ submitting ? 'Membuat akun…' : 'Buat akun' }}
+        {{ submitting ? 'Membuat akun' : 'Buat akun' }}
       </AppButton>
     </form>
 
@@ -123,7 +123,7 @@ async function submit() {
   border-radius: var(--radius-control);
   background: var(--color-danger-bg);
   color: var(--color-danger);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   line-height: 1.45;
 }
@@ -148,7 +148,7 @@ async function submit() {
   padding: 0 4px;
   margin: -12px -4px;
   color: var(--color-signal-strong);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }

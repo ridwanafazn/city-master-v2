@@ -31,8 +31,8 @@ withDefaults(
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 650;
+  font-size: var(--text-label);
+  font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;

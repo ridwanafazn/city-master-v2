@@ -158,7 +158,7 @@ async function submit() {
   align-items: center;
   min-height: var(--touch-target);
   color: var(--color-signal-strong);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }

@@ -40,15 +40,15 @@ const content = computed(() => {
   if (props.state === 'waking') {
     return {
       icon: ServerCog,
-      title: 'Server sedang bangun',
+      title: 'Server sedang menyala',
       description:
-        'Railway Free bisa membutuhkan 10–30 detik untuk bangun. Anda tidak perlu menutup halaman ini.',
+        'Biasanya butuh 10 sampai 30 detik. Biarkan halaman ini terbuka.',
       role: 'status',
     }
   }
   return {
     icon: LoaderCircle,
-    title: 'Menghubungkan ke server…',
+    title: 'Menghubungkan ke server',
     description: 'Menyiapkan sesi dan data terakhir Anda.',
     role: 'status',
   }
@@ -146,14 +146,14 @@ const elapsedLabel = computed(() =>
   margin: 0;
   color: var(--color-ink);
   font-size: var(--text-small);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.4;
 }
 
 .ui-wake__description {
   margin: 2px 0 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
@@ -163,8 +163,8 @@ const elapsedLabel = computed(() =>
   gap: 4px;
   margin: 6px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .ui-wake__actions {

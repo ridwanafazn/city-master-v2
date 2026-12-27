@@ -4,22 +4,17 @@
       <div class="page-head__copy">
         <RouterLink to="/app/plans" class="back-link">
           <ArrowLeft :size="15" aria-hidden="true" />
-          Daftar plan
+          Program
         </RouterLink>
-        <h1>Buat plan</h1>
-        <p>
-          Plan dibuat dari profil dan preferensi latihan. Cedera di profil dipakai
-          sebagai batasan oleh rule engine dan GA di server.
-        </p>
+        <h1>Buat program</h1>
       </div>
     </header>
 
     <div v-if="planStore.error" class="inline-error" role="alert">
-      <strong>{{ planStore.errorCode || 'plan_error' }}</strong>
-      <p>{{ planStore.error }}</p>
+      <strong>{{ planStore.error }}</strong>
       <p v-if="planStore.errorCode === 'plan_invalid'">
-        Kombinasi cedera, equipment, dan fokus terlalu ketat untuk diisi dengan aman.
-        Kurangi batasan atau ubah jumlah hari.
+        Latihan yang aman tidak cukup untuk pilihan ini. Tambah alat, kurangi
+        prioritas, atau ubah jumlah hari.
       </p>
     </div>
 
@@ -31,7 +26,7 @@
     <EmptyState
       v-else-if="!profileStore.profile"
       title="Profil belum lengkap"
-      description="JYMZ membutuhkan tinggi, berat, tujuan, dan level latihan sebelum membuat plan."
+      description="Isi tinggi, berat, tujuan, dan level latihan dulu."
     >
       <template #icon><UserRound :size="24" /></template>
       <template #action>
@@ -45,25 +40,23 @@
       <div class="create-form">
         <AppInput
           v-model="draft.title"
-          label="Nama plan"
+          label="Nama program"
           maxlength="120"
-          hint="Nama ini muncul di library dan riwayat sesi."
         />
 
         <section class="form-section" aria-labelledby="days-title">
           <div class="form-section__head">
-            <h2 id="days-title">Hari tersedia</h2>
-            <span class="type-data">{{ draft.available_days }} hari / minggu</span>
+            <h2 id="days-title">Hari latihan per minggu</h2>
           </div>
-          <SegmentedControl v-model="daysModel" label="Hari tersedia" :options="dayOptions" />
+          <SegmentedControl v-model="daysModel" label="Hari latihan per minggu" :options="dayOptions" />
         </section>
 
         <section class="form-section" aria-labelledby="body-title">
           <div class="form-section__head">
-            <h2 id="body-title">Fokus tubuh</h2>
-            <span class="type-data">{{ draft.preferred_body_part.length }} / 5</span>
+            <h2 id="body-title">Prioritas</h2>
+            <span class="type-data">{{ draft.preferred_body_part.length }} dari 5</span>
           </div>
-          <p class="form-hint">Kosong berarti split mengikuti aturan otomatis.</p>
+          <p class="form-hint">Boleh dikosongkan.</p>
           <div class="chip-grid">
             <Chip
               v-for="part in BODY_PART_OPTIONS"
@@ -79,21 +72,21 @@
 
         <section class="form-section" aria-labelledby="equipment-title">
           <div class="form-section__head">
-            <h2 id="equipment-title">Equipment</h2>
+            <h2 id="equipment-title">Alat</h2>
             <div class="form-section__actions">
-              <span class="type-data">{{ draft.preferred_equipment.length }} / 10</span>
+              <span class="type-data">{{ draft.preferred_equipment.length }} dari 10</span>
               <AppButton
                 v-if="draft.preferred_equipment.length"
                 variant="ghost"
                 size="sm"
                 @click="draft.preferred_equipment = []"
               >
-                Gunakan semua
+                Kosongkan
               </AppButton>
             </div>
           </div>
           <p class="form-hint">
-            Kosong berarti semua equipment dianggap tersedia. Pilih maksimal 10.
+            Kosongkan jika semua alat tersedia.
           </p>
           <div class="chip-grid">
             <Chip
@@ -108,42 +101,24 @@
           </div>
         </section>
 
-        <section class="form-section" aria-labelledby="seed-title">
-          <div class="form-section__head">
-            <h2 id="seed-title">Seed</h2>
-            <span class="type-data">opsional</span>
-          </div>
-          <AppInput
-            v-model="seedInput"
-            label="Seed number"
-            type="number"
-            min="0"
-            max="4294967295"
-            hint="Isi seed untuk hasil yang reproducible."
-          />
-        </section>
       </div>
 
       <aside class="create-summary">
         <h2>Ringkasan</h2>
         <dl class="summary-list">
-          <div><dt>Profil</dt><dd>{{ profileStore.profile.height_cm }} cm · {{ profileStore.profile.weight_kg }} kg</dd></div>
+          <div><dt>Profil</dt><dd>{{ profileStore.profile.height_cm }} cm, {{ profileStore.profile.weight_kg }} kg</dd></div>
           <div><dt>Tujuan</dt><dd>{{ goalLabel(profileStore.profile.goal) }}</dd></div>
           <div><dt>Level</dt><dd>{{ experienceLabel(profileStore.profile.experience) }}</dd></div>
           <div><dt>Hari</dt><dd>{{ draft.available_days }}</dd></div>
           <div><dt>Cedera</dt><dd>{{ injuryTerms.length ? injuryTerms.map(injuryLabel).join(', ') : 'Tidak ada' }}</dd></div>
         </dl>
 
-        <p class="summary-note">
-          Split dan exercise dipilih oleh rule engine + GA di server. Hasil bisa
-          di-lock, di-swap, atau di-regenerate per hari setelah plan dibuat.
-        </p>
+        <p class="summary-note">Setiap latihan bisa diganti setelah program jadi.</p>
 
         <AppButton block :loading="planStore.saving" @click="generate">
-          {{ planStore.saving ? 'Membuat plan…' : 'Generate plan' }}
+          {{ planStore.saving ? 'Membuat program' : 'Buat program' }}
         </AppButton>
 
-        <RouterLink to="/app/plans" class="summary-back">Kembali ke library</RouterLink>
       </aside>
     </div>
   </div>
@@ -176,12 +151,11 @@ const planStore = usePlanStore()
 const profileStore = useProfileStore()
 
 const draft = reactive({
-  title: 'My JYMZ Plan',
+  title: 'Program saya',
   available_days: 3,
   preferred_body_part: [] as string[],
   preferred_equipment: [] as string[],
 })
-const seedInput = ref('')
 const idempotencyKey = ref(crypto.randomUUID())
 const injuryTerms = ref<string[]>([])
 
@@ -239,15 +213,11 @@ watch(
   { deep: true },
 )
 
-watch(seedInput, resetKey)
-
 async function generate() {
   if (!profileStore.profile) {
     planStore.error = 'Profil belum lengkap.'
     return
   }
-  const seedValue = seedInput.value.trim()
-  const seed = seedValue ? Number(seedValue) : undefined
   const plan = await planStore.create(
     {
       title: draft.title || undefined,
@@ -259,7 +229,6 @@ async function generate() {
         available_days: draft.available_days,
         preferred_body_part: [...draft.preferred_body_part],
         preferred_equipment: [...draft.preferred_equipment],
-        seed,
       },
     },
     idempotencyKey.value,
@@ -284,8 +253,6 @@ onMounted(async () => {
 }
 
 .page-head {
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
 }
 
 .page-head__copy h1 {
@@ -308,7 +275,7 @@ onMounted(async () => {
   gap: 6px;
   min-height: var(--touch-target);
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
 }
@@ -356,7 +323,7 @@ onMounted(async () => {
 .form-hint {
   margin: 0 0 12px;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.45;
 }
 
@@ -372,7 +339,7 @@ onMounted(async () => {
   display: grid;
   gap: 16px;
   padding: 20px;
-  border: 1px solid var(--color-ink);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-surface-raised);
 }
@@ -398,32 +365,21 @@ onMounted(async () => {
 
 .summary-list dt {
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 
 .summary-list dd {
   margin: 0;
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   text-align: right;
 }
 
 .summary-note {
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
-}
-
-.summary-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--touch-target);
-  color: var(--color-muted);
-  font-size: 0.8125rem;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
 }
 
 .inline-error {
@@ -433,14 +389,14 @@ onMounted(async () => {
   border-radius: var(--radius-control);
   background: var(--color-danger-bg);
   color: var(--color-ink);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
 .inline-error strong {
   color: var(--color-danger);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .inline-error p {
@@ -460,7 +416,6 @@ onMounted(async () => {
 
   .create-summary {
     position: static;
-    order: -1;
   }
 }
 </style>

@@ -3,11 +3,10 @@
     <header class="shared-top">
       <RouterLink to="/" class="shared-brand">
         <span class="shared-brand__mark">JYMZ</span>
-        <span class="shared-brand__sub">Plan dibagikan</span>
+        <span class="shared-brand__sub">Program dari pengguna JYMZ</span>
       </RouterLink>
       <div class="shared-top__actions">
-        <Badge variant="neutral">Hanya baca</Badge>
-        <RouterLink to="/" class="text-link">Coba engine</RouterLink>
+        <RouterLink to="/" class="text-link">Buat program sendiri</RouterLink>
       </div>
     </header>
 
@@ -20,51 +19,29 @@
 
       <ErrorState
         v-else-if="error"
-        title="Share link tidak tersedia"
+        title="Tautan tidak tersedia"
         :message="error"
-        retry-label="Kembali ke engine"
+        retry-label="Ke halaman depan"
         @retry="router.push('/')"
       />
 
       <template v-else-if="plan">
         <header class="plan-head">
-          <div class="plan-head__copy">
-            <Badge variant="outline">Plan dibagikan</Badge>
-            <h1>{{ plan.title }}</h1>
-            <p>
-              {{ splitLabel(plan.split_type) }} · {{ plan.days.length }} hari ·
-              kedaluwarsa {{ formatDate(plan.expires_at) }}
-            </p>
-          </div>
-          <dl class="plan-meta">
-            <div>
-              <dt>Split</dt>
-              <dd>{{ splitLabel(plan.split_type) }}</dd>
-            </div>
-            <div>
-              <dt>Hari</dt>
-              <dd class="type-data">{{ plan.days.length }}</dd>
-            </div>
-            <div>
-              <dt>Kedaluwarsa</dt>
-              <dd class="type-data">{{ formatDate(plan.expires_at) }}</dd>
-            </div>
-          </dl>
+          <h1>{{ plan.title }}</h1>
+          <p>
+            {{ plan.days.length }} hari latihan untuk {{ splitLabel(plan.split_type) }}. Tautan ini
+            berlaku sampai {{ formatDate(plan.expires_at) }}.
+          </p>
         </header>
 
         <section v-if="plan.warnings.length" class="warnings" aria-labelledby="warnings-title">
-          <h2 id="warnings-title">Catatan plan</h2>
+          <h2 id="warnings-title">Catatan program</h2>
           <ul>
-            <li v-for="warning in plan.warnings" :key="warning">{{ warning }}</li>
+            <li v-for="warning in plan.warnings" :key="warning">{{ warningLabel(warning) }}</li>
           </ul>
         </section>
 
-        <section class="plan-body" aria-labelledby="days-title">
-          <div class="section-head">
-            <h2 id="days-title">Rencana mingguan</h2>
-            <span class="type-data">{{ plan.days.length }} hari</span>
-          </div>
-
+        <section class="plan-body" aria-label="Latihan per hari">
           <div class="day-tabs" role="tablist" aria-label="Pilih hari latihan">
             <button
               v-for="day in plan.days"
@@ -79,7 +56,7 @@
               @click="activeDayNumber = day.day"
             >
               <span class="type-data">Hari {{ day.day }}</span>
-              <strong>{{ day.day_focus }}</strong>
+              <strong>{{ focusLabel(day.day_focus) }}</strong>
             </button>
           </div>
 
@@ -91,33 +68,33 @@
             :aria-labelledby="`shared-day-tab-${activeDay.day}`"
           >
             <div class="section-head">
-              <h3>{{ activeDay.day_focus }}</h3>
-              <span class="type-data">{{ activeDay.exercises.length }} exercise</span>
+              <h2>{{ focusLabel(activeDay.day_focus) }}</h2>
+              <span class="type-data">{{ activeDay.exercises.length }} latihan</span>
             </div>
 
             <div class="exercise-table-wrap">
               <table class="exercise-table">
                 <caption class="sr-only">
                   Latihan untuk hari {{ activeDay.day }}, fokus
-                  {{ activeDay.day_focus }}
+                  {{ focusLabel(activeDay.day_focus) }}
                 </caption>
                 <thead>
                   <tr>
                     <th scope="col">Latihan</th>
-                    <th scope="col">Target</th>
-                    <th scope="col">Peralatan</th>
-                    <th scope="col" class="exercise-table__preview">Pratinjau</th>
+                    <th scope="col">Bagian tubuh</th>
+                    <th scope="col">Alat</th>
+                    <th scope="col" class="exercise-table__preview">Gambar</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="exercise in activeDay.exercises" :key="exercise.id">
-                    <th scope="row">{{ exercise.exercise_name }}</th>
+                    <th scope="row">{{ capitalize(exercise.exercise_name) }}</th>
                     <td>
-                      <span class="target-tag">{{ bodyPartLabel(exercise.body_part) }}</span>
+                      {{ bodyPartLabel(exercise.body_part) }}
                     </td>
                     <td>
                       <span class="equipment-list">
-                        {{ exercise.equipment.length ? exercise.equipment.map(equipmentLabel).join(', ') : '—' }}
+                        {{ exercise.equipment.length ? exercise.equipment.map(equipmentLabel).join(', ') : 'Tanpa alat' }}
                       </span>
                     </td>
                     <td class="exercise-table__preview">
@@ -143,11 +120,10 @@
 
         <footer class="shared-foot">
           <p>
-            Dibagikan oleh pengguna JYMZ tanpa identitas pemilik. Plan ini bukan
-            diagnosis medis.
+            Program ini bukan saran medis. Hentikan latihan yang terasa nyeri.
           </p>
           <AppButton variant="secondary" size="sm" @click="router.push('/')">
-            Buat plan sendiri
+            Buat program sendiri
           </AppButton>
         </footer>
       </template>
@@ -159,13 +135,11 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppButton from '../../components/ui-v2/AppButton.vue'
-import Badge from '../../components/ui-v2/Badge.vue'
 import ErrorState from '../../components/ui-v2/ErrorState.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import { plansService } from '../../api/plansService'
-import { bodyPartLabel, splitLabel } from '../../lib/planOptions'
+import { bodyPartLabel, capitalize, focusLabel, splitLabel, warningLabel } from '../../lib/planOptions'
 import { equipmentLabel } from '../../lib/profileOptions'
-import { preloadUiFonts } from '../../lib/preloadFonts'
 import type { PublicPlan } from '../../types/plans'
 
 const route = useRoute()
@@ -175,7 +149,6 @@ const loading = ref(true)
 const error = ref<string | null>(null)
 const activeDayNumber = ref(1)
 
-preloadUiFonts()
 
 const activeDay = computed(() => {
   if (!plan.value) return null
@@ -226,7 +199,7 @@ onMounted(async () => {
   max-width: var(--content-max);
   margin: 0 auto;
   padding: 16px var(--gutter-mobile);
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .shared-brand {
@@ -239,18 +212,15 @@ onMounted(async () => {
 }
 
 .shared-brand__mark {
-  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .shared-brand__sub {
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .shared-top__actions {
@@ -266,8 +236,8 @@ onMounted(async () => {
   min-width: var(--touch-target);
   min-height: var(--touch-target);
   color: var(--color-signal-strong);
-  font-size: 0.8125rem;
-  font-weight: 650;
+  font-size: var(--text-small);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -285,53 +255,15 @@ onMounted(async () => {
   gap: 18px;
 }
 
-.plan-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-ink);
-}
-
-.plan-head__copy h1 {
-  max-width: 24ch;
-  margin: 10px 0 0;
-  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
-  letter-spacing: -0.035em;
-  line-height: 0.98;
-}
-
-.plan-head__copy p {
-  margin: 12px 0 0;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  line-height: 1.55;
-}
-
-.plan-meta {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 22px;
+.plan-head h1 {
   margin: 0;
+  font-size: var(--text-h1);
 }
 
-.plan-meta > div {
-  display: grid;
-  gap: 4px;
-}
-
-.plan-meta dt {
+.plan-head p {
+  max-width: 62ch;
+  margin: 8px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.5625rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.plan-meta dd {
-  margin: 0;
-  font-size: 0.75rem;
 }
 
 .warnings {
@@ -343,7 +275,7 @@ onMounted(async () => {
 
 .warnings h2 {
   margin: 0 0 6px;
-  font-size: 0.875rem;
+  font-size: var(--text-small);
 }
 
 .warnings ul {
@@ -352,7 +284,7 @@ onMounted(async () => {
   margin: 0;
   padding-left: 18px;
   color: var(--color-ink);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
@@ -360,7 +292,7 @@ onMounted(async () => {
   display: grid;
   gap: 16px;
   padding-top: 20px;
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 
 .section-head {
@@ -382,7 +314,7 @@ onMounted(async () => {
 
 .section-head .type-data {
   color: var(--color-muted);
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
 }
 
 .day-tabs {
@@ -412,18 +344,16 @@ onMounted(async () => {
 
 .day-tab:hover {
   border-color: #b9c0ae;
-  transform: translateY(-1px);
 }
 
 .day-tab .type-data {
   color: var(--color-muted);
-  font-size: 0.5625rem;
-  text-transform: uppercase;
+  font-size: var(--text-label);
 }
 
 .day-tab strong {
-  font-size: 0.875rem;
-  font-weight: 650;
+  font-size: var(--text-small);
+  font-weight: 600;
 }
 
 .day-tab.is-active {
@@ -460,7 +390,7 @@ onMounted(async () => {
 .exercise-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: var(--text-small);
 }
 
 .exercise-table th,
@@ -472,36 +402,21 @@ onMounted(async () => {
 }
 
 .exercise-table thead th {
-  border-top: 1px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .exercise-table tbody th {
   font-weight: 600;
 }
 
-.target-tag {
-  display: inline-flex;
-  min-height: 26px;
-  align-items: center;
-  padding: 0 8px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-family: var(--font-data);
-  font-size: 0.625rem;
-  text-transform: uppercase;
-}
-
 .equipment-list {
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .exercise-table__preview {
@@ -527,8 +442,8 @@ onMounted(async () => {
 .thumb-fallback {
   place-items: center;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 
 .shared-foot {
@@ -545,7 +460,7 @@ onMounted(async () => {
   max-width: 58ch;
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   line-height: 1.55;
 }
 
@@ -557,22 +472,15 @@ onMounted(async () => {
   }
 }
 
-@media (max-width: 900px) {
-  .plan-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
 @media (max-width: 620px) {
+  .day-tab {
+    flex: 1 1 96px;
+    min-width: 0;
+  }
+
   .shared-brand__sub,
   .shared-top__actions .ui-badge {
     display: none;
-  }
-
-  .plan-meta {
-    flex-wrap: wrap;
-    gap: 16px;
   }
 
   .exercise-table thead th:nth-child(3),

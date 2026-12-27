@@ -13,7 +13,6 @@ const props = withDefaults(
     loading?: boolean
     disabled?: boolean
     block?: boolean
-    hero?: boolean
   }>(),
   {
     variant: 'primary',
@@ -22,7 +21,6 @@ const props = withDefaults(
     loading: false,
     disabled: false,
     block: false,
-    hero: false,
   },
 )
 
@@ -32,7 +30,6 @@ const classes = computed(() => [
   `ui-btn--${props.size}`,
   {
     'ui-btn--block': props.block,
-    'ui-btn--hero': props.hero,
     'ui-btn--loading': props.loading,
   },
 ])
@@ -60,15 +57,14 @@ const classes = computed(() => [
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   font-family: var(--font-body);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
   transition:
     background-color var(--motion-fast) var(--ease-exit),
     border-color var(--motion-fast) var(--ease-exit),
-    color var(--motion-fast) var(--ease-exit),
-    transform var(--motion-fast) var(--ease-exit);
+    color var(--motion-fast) var(--ease-exit);
 }
 
 .ui-btn:focus-visible {
@@ -76,34 +72,24 @@ const classes = computed(() => [
   outline-offset: 2px;
 }
 
-.ui-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.ui-btn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
 .ui-btn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
-  transform: none;
-  box-shadow: none;
 }
 
 .ui-btn--sm {
   padding: 0 12px;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .ui-btn--md {
   padding: 0 18px;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 
 .ui-btn--lg {
   padding: 0 24px;
-  font-size: 1rem;
+  font-size: var(--text-body);
 }
 
 .ui-btn--block {
@@ -153,21 +139,6 @@ const classes = computed(() => [
 .ui-btn--danger:hover:not(:disabled) {
   background: #8f1c13;
   border-color: #8f1c13;
-}
-
-.ui-btn--hero {
-  border-radius: var(--radius-control);
-  box-shadow: var(--shadow-cta);
-}
-
-.ui-btn--hero:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-cta);
-}
-
-.ui-btn--hero:active:not(:disabled) {
-  transform: translate(0, 0);
-  box-shadow: none;
 }
 
 .ui-btn__spinner {
