@@ -254,7 +254,9 @@ Released 2026-12-27. Railway `b6c12bf0`, rollback `2c1461f9`. Cloudflare
 - [x] One readable typeface, Hanken Grotesk. No monospace, no text below 14 px.
 - [x] Plain Indonesian copy without engine jargon.
 - [x] No fake optimisation log, stat strips, offset shadows or gradients.
-- [x] Every screen checked at 390, 820, 1024 and 1440 px.
+- [x] Main screens checked at 390, 820, 1024 and 1440 px, dialogs and the shared
+      page at 390 and 1024 px. The admin page is covered by E2E only.
+- [ ] The shared-plan API still returns injury warnings; the page hides them.
 - [ ] Merged and deployed.
 - [ ] Backend PDF and calendar exports still use the old English labels.
 
