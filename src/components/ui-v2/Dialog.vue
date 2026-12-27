@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
-import { X } from '@lucide/vue'
+import { PhX } from '@phosphor-icons/vue'
 import AppButton from './AppButton.vue'
 import IconButton from './IconButton.vue'
 import { useNativeDialog } from './useNativeDialog'
@@ -60,7 +60,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
         <header class="ui-dialog__header">
           <h2 :id="titleId" class="ui-dialog__title">{{ title }}</h2>
           <IconButton label="Tutup" variant="ghost" @click="close">
-            <X :size="18" />
+            <PhX :size="22" />
           </IconButton>
         </header>
 
@@ -103,7 +103,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
 }
 
 .ui-dialog::backdrop {
-  background: rgba(20, 22, 15, 0.5);
+  background: rgba(8, 9, 10, 0.72);
 }
 
 .ui-dialog__panel {
@@ -111,10 +111,9 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
   gap: var(--space-4);
   max-height: calc(100dvh - 32px);
   padding: var(--space-5);
-  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: var(--color-paper);
-  box-shadow: var(--shadow-raised);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-high);
   overflow-y: auto;
 }
 
@@ -131,14 +130,15 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
 
 .ui-dialog__title {
   margin: 0;
-  font-size: var(--text-h3);
+  font-weight: 700;
+  font-size: var(--text-h2);
   line-height: var(--leading-snug);
 }
 
 .ui-dialog__description {
   margin: 0;
   color: var(--color-muted);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   line-height: var(--leading-relaxed);
 }
 

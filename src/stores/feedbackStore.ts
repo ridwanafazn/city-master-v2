@@ -45,10 +45,10 @@ export const useFeedbackStore = defineStore('feedback', {
       this.clear()
       try {
         this.feedback = await feedbackService.submitFeedback(payload)
-        this.notice = 'Feedback terkirim.'
+        this.notice = 'Masukan terkirim.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengirim feedback.')
+        this.error = messageFor(error, 'Gagal mengirim masukan.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -61,10 +61,10 @@ export const useFeedbackStore = defineStore('feedback', {
       this.clear()
       try {
         this.safetyReport = await feedbackService.submitSafetyReport(payload)
-        this.notice = 'Safety report terkirim. Tim akan meninjau.'
+        this.notice = 'Laporan terkirim.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengirim safety report.')
+        this.error = messageFor(error, 'Gagal mengirim laporan.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {

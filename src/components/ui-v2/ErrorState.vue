@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RefreshCw, TriangleAlert } from '@lucide/vue'
+import { PhArrowsClockwise, PhWarning } from '@phosphor-icons/vue'
 import AppButton from './AppButton.vue'
 
 withDefaults(
@@ -26,18 +26,18 @@ const emit = defineEmits<{
 <template>
   <section class="ui-error" :class="{ 'ui-error--compact': compact }" role="alert">
     <div class="ui-error__icon" aria-hidden="true">
-      <TriangleAlert :size="22" />
+      <PhWarning :size="28" />
     </div>
     <div class="ui-error__copy">
       <h3 class="ui-error__title">{{ title }}</h3>
       <p class="ui-error__message">{{ message }}</p>
       <p v-if="requestId" class="ui-error__request">
-        Request ID: <code>{{ requestId }}</code>
+        Kode permintaan <code>{{ requestId }}</code>
       </p>
     </div>
     <div class="ui-error__action">
       <AppButton variant="secondary" @click="emit('retry')">
-        <RefreshCw :size="16" aria-hidden="true" />
+        <PhArrowsClockwise :size="20" aria-hidden="true" />
         {{ retryLabel }}
       </AppButton>
     </div>
@@ -50,7 +50,6 @@ const emit = defineEmits<{
   align-items: flex-start;
   gap: var(--space-4);
   padding: var(--space-5);
-  border: 1px solid #f0c9c4;
   border-radius: var(--radius-card);
   background: var(--color-danger-bg);
 }
@@ -87,8 +86,8 @@ const emit = defineEmits<{
 .ui-error__request {
   margin: 8px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   overflow-wrap: anywhere;
 }
 

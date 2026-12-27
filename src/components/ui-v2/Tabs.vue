@@ -98,12 +98,12 @@ async function onKeydown(event: KeyboardEvent, index: number) {
   min-height: var(--touch-target);
   padding: 0 12px;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
   background: transparent;
   color: var(--color-muted);
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -116,12 +116,12 @@ async function onKeydown(event: KeyboardEvent, index: number) {
 }
 
 .ui-tabs__tab--active {
-  border-bottom-color: var(--color-signal-strong);
+  border-bottom-color: var(--color-ink);
   color: var(--color-ink);
 }
 
 .ui-tabs__tab:focus-visible {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: -2px;
 }
 
@@ -132,21 +132,21 @@ async function onKeydown(event: KeyboardEvent, index: number) {
   align-items: center;
   justify-content: center;
   padding: 0 5px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
   font-weight: 600;
 }
 
 .ui-tabs__tab--active .ui-tabs__count {
-  background: var(--color-signal-strong);
-  color: var(--color-signal-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
 .ui-tabs__panel:focus-visible {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 </style>

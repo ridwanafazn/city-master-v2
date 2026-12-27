@@ -1,7 +1,7 @@
 # JYMZ project status
 
 Last updated: **2026-12-27**  
-Branch: `feat/m5-3-convenience`  
+Branch: `feat/m5-4-ui-refresh`  
 Scope decision: **M5.1 → M5.2 → M5.3 → M5.4; M6 is closed and M7 is dropped**.
 
 ## 1. Status summary
@@ -11,8 +11,8 @@ Scope decision: **M5.1 → M5.2 → M5.3 → M5.4; M6 is closed and M7 is droppe
 | Product milestones M0–M5 | ✅ Complete |
 | M5.1 — Stabilization | ✅ Merged & deployed; three follow-ups open |
 | M5.2 — Account completeness & training safety | ✅ Merged & deployed; permanent deletion still off |
-| M5.3 — Convenience | ✅ Code ready |
-| M5.4 — UI/UX refresh | 🔄 In progress |
+| M5.3 — Convenience | ✅ Merged & deployed |
+| M5.4 — UI/UX refresh | ✅ Code ready |
 | M6 — Collaboration | ✅ Closed; trainer input is already in the product |
 | M7 — Release hardening | ❌ Dropped |
 | Frontend production | ✅ Cloudflare Pages |
@@ -238,7 +238,10 @@ Goal: what already exists works reliably and stays that way.
 - [ ] Have the trainer review `app/domain/movement_limits.py`. It was written
       after the trainer's input.
 
-### M5.3 — Convenience
+### M5.3 — Convenience (deployed)
+
+Released 2026-12-27. Railway `b6c12bf0`, rollback `2c1461f9`. Cloudflare
+`8e6b8c5b`, rollback `fdc9c876`.
 
 - [x] Installable app. `public/sw.js` opens the app offline and never caches API
       responses or page addresses.
@@ -248,9 +251,17 @@ Goal: what already exists works reliably and stays that way.
 
 ### M5.4 — UI/UX refresh
 
-- [ ] One readable typeface, no monospace labels, no text below 12 px.
-- [ ] Plain Indonesian copy without engine jargon.
-- [ ] Every screen checked on phone, tablet and desktop.
+- [x] New look: light Flat 2.0, one strong matte colour per training day, IBM Plex,
+      Phosphor icons, top navigation on desktop. No text below 14 px.
+- [x] New launcher icons. The app installs on Android from Chrome; not yet tried on
+      a physical phone.
+- [x] Plain Indonesian copy without engine jargon.
+- [x] No fake optimisation log, stat strips, offset shadows or gradients.
+- [x] Main screens checked at 390, 820, 1024 and 1440 px, also with the picture
+      server blocked. The reset and admin pages are covered by E2E only.
+- [ ] The shared-plan API still returns injury warnings; the page hides them.
+- [ ] Merged and deployed.
+- [ ] Backend PDF and calendar exports still use the old English labels.
 
 Spesifikasi implementasi terkini: [`implementation-spec.md`](implementation-spec.md).  
 Handover dan deploy runbook: [`handover.md`](handover.md).

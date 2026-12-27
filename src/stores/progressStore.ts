@@ -110,7 +110,7 @@ export const useProgressStore = defineStore('progress', {
         this.historyCursor = history.next_cursor ?? null
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal memuat progress.')
+        this.error = messageFor(error, 'Gagal memuat progres.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {

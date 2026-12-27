@@ -29,7 +29,7 @@ JYMZ adalah aplikasi rekomendasi program latihan:
 - Public flow: form parameter → process console → weekly plan, tanpa login.
 - App flow: auth → onboarding/profile → plan → workout → progress.
 
-UI/UX v2 memakai arah **Signal Editorial** (field manual), bukan dashboard SaaS.
+Tampilan memakai Flat 2.0 dengan dasar terang dan satu warna doff untuk tiap hari latihan, dengan IBM Plex dan ikon Phosphor.
 Aturan desain yang mengikat ada di [`../DESIGN.md`](../DESIGN.md).
 
 ---
@@ -197,7 +197,7 @@ menambah migration baru.
 |---|---|
 | `https://jymz.pages.dev/` | 200 |
 | Judul halaman public | `Parameter latihan \| JYMZ` |
-| Font preload | Bricolage + Public Sans loaded |
+| Font preload | Hanken Grotesk loaded |
 | Public config request auth/Neon | 0 |
 | Sign-in | tampil normal |
 | `/app` dan `/shared/test` SPA fallback | 200 |

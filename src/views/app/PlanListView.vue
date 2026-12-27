@@ -1,20 +1,14 @@
 <template>
-  <div class="plan-page">
+  <div class="page">
     <header class="page-head">
-      <div class="page-head__copy">
-        <h1>Daftar plan</h1>
-        <p>
-          Program tersimpan, versi immutable, dan akses cepat ke hari latihan
-          berikutnya.
-        </p>
-      </div>
-      <div class="page-head__actions">
+      <h1>Program</h1>
+      <div class="page-actions">
+        <AppButton @click="router.push('/app/plans/new')">
+          <PhPlus :size="20" aria-hidden="true" />
+          Buat program
+        </AppButton>
         <AppButton variant="secondary" :loading="planStore.loadingList" @click="refresh">
           Muat ulang
-        </AppButton>
-        <AppButton @click="router.push('/app/plans/new')">
-          <Plus :size="17" aria-hidden="true" />
-          Buat plan
         </AppButton>
       </div>
     </header>
@@ -23,84 +17,73 @@
 
     <ErrorState
       v-if="planStore.error && !planStore.plans.length"
-      title="Plan tidak bisa dimuat"
+      title="Program tidak bisa dimuat"
       :message="planStore.error"
       @retry="refresh"
     />
-    <p v-else-if="planStore.error" class="inline-error" role="alert">
-      {{ planStore.error }}
-    </p>
+    <p v-else-if="planStore.error" class="note note--error" role="alert">{{ planStore.error }}</p>
 
-    <div v-if="planStore.loadingList && !planStore.plans.length" class="plan-loading" aria-busy="true">
-      <div v-for="n in 3" :key="n" class="plan-loading__row">
-        <Skeleton width="34%" height="1.25rem" />
-        <Skeleton width="18%" height="0.75rem" />
-      </div>
+    <div v-if="planStore.loadingList && !planStore.plans.length" class="plans" aria-busy="true">
+      <Skeleton v-for="n in 3" :key="n" height="120px" />
     </div>
 
     <EmptyState
-      v-else-if="!planStore.plans.length"
-      title="Belum ada plan tersimpan"
-      description="Buat plan pertama dari profil, equipment, dan cedera Anda. Plan akan muncul di sini setelah dibuat."
+      v-else-if="!planStore.plans.length && !planStore.error"
+      title="Belum ada program tersimpan"
+      description="Program disusun dari profil, alat, dan cedera Anda."
     >
-      <template #icon><ClipboardList :size="24" /></template>
+      <template #icon><PhCalendarDots :size="40" /></template>
       <template #action>
         <AppButton @click="router.push('/app/plans/new')">
-          <Plus :size="17" aria-hidden="true" />
-          Buat plan
+          <PhPlus :size="20" aria-hidden="true" />
+          Buat program
         </AppButton>
       </template>
     </EmptyState>
 
-    <section v-else class="plan-ledger" aria-labelledby="plan-ledger-title">
-      <div class="plan-ledger__head">
-        <h2 id="plan-ledger-title">Plan tersimpan</h2>
-        <span class="type-data">{{ planStore.plans.length }} plan</span>
-      </div>
-
+    <section v-else class="plans" aria-label="Program tersimpan">
       <RouterLink
         v-for="plan in planStore.plans"
         :key="plan.id"
         :to="`/app/plans/${plan.id}`"
-        class="plan-row"
+        class="plan"
       >
-        <div class="plan-row__title">
-          <h3>{{ plan.title }}</h3>
-          <p>{{ splitLabel(plan.split_type) }} · {{ plan.day_count }} hari</p>
+        <div class="plan__copy">
+          <h2>{{ plan.title }}</h2>
+          <p>
+            {{ capitalize(splitLabel(plan.split_type)) }}, diubah {{ formatDate(plan.updated_at) }}<template v-if="plan.status === 'archived'">, diarsipkan</template>
+          </p>
         </div>
-        <div class="plan-row__meta">
-          <span>v{{ plan.current_version }}</span>
-          <span>{{ formatDate(plan.updated_at) }}</span>
+        <div class="plan__days">
+          <span class="sr-only">{{ plan.day_count }} hari</span>
+          <span v-for="day in plan.day_count" :key="day" :class="dayTone(day)" aria-hidden="true">{{ day }}</span>
         </div>
-        <Badge :variant="statusVariant(plan.status)" :dot="plan.status === 'active'">
-          {{ statusLabel(plan.status) }}
-        </Badge>
-        <span class="plan-row__open">
-          Buka
-          <ArrowRight :size="15" aria-hidden="true" />
-        </span>
       </RouterLink>
     </section>
 
-    <div v-if="planStore.nextCursor" class="load-more">
-      <AppButton variant="secondary" :loading="planStore.loadingList" @click="loadMore">
-        Muat lagi
-      </AppButton>
-    </div>
+    <AppButton
+      v-if="planStore.nextCursor"
+      variant="secondary"
+      class="more"
+      :loading="planStore.loadingList"
+      @click="loadMore"
+    >
+      Muat lagi
+    </AppButton>
   </div>
 </template>
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowRight, ClipboardList, Plus } from '@lucide/vue'
+import { PhCalendarDots, PhPlus } from '@phosphor-icons/vue'
 import GuestPlanOffer from '../../components/plans/GuestPlanOffer.vue'
 import AppButton from '../../components/ui-v2/AppButton.vue'
-import Badge from '../../components/ui-v2/Badge.vue'
 import EmptyState from '../../components/ui-v2/EmptyState.vue'
 import ErrorState from '../../components/ui-v2/ErrorState.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
-import { splitLabel } from '../../lib/planOptions'
+import { dayTone } from '../../lib/dayTone'
+import { capitalize, splitLabel } from '../../lib/planOptions'
 import { usePlanStore } from '../../stores/planStore'
 
 const planStore = usePlanStore()
@@ -112,18 +95,6 @@ function formatDate(value: string): string {
     month: 'short',
     year: 'numeric',
   }).format(new Date(value))
-}
-
-function statusLabel(status: string): string {
-  if (status === 'active') return 'Aktif'
-  if (status === 'archived') return 'Arsip'
-  return status
-}
-
-function statusVariant(status: string): 'success' | 'neutral' | 'outline' {
-  if (status === 'active') return 'success'
-  if (status === 'archived') return 'neutral'
-  return 'outline'
 }
 
 function refresh() {
@@ -140,165 +111,84 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.plan-page {
+.plans {
   display: grid;
-  gap: var(--space-5);
-}
-
-.page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-5);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
-}
-
-.page-head__copy h1 {
-  margin: 0;
-  font-size: var(--text-h1);
-  line-height: var(--leading-tight);
-}
-
-.page-head__copy p {
-  max-width: 62ch;
-  margin: 10px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-}
-
-.page-head__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.plan-loading {
-  border-top: 1px solid var(--color-ink);
-}
-
-.plan-loading__row {
-  display: grid;
-  gap: 10px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.plan-ledger {
-  border-top: 1px solid var(--color-ink);
-}
-
-.plan-ledger__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  padding: 12px 0;
 }
 
-.plan-ledger__head h2 {
-  margin: 0;
-  font-size: var(--text-h3);
-}
-
-.plan-ledger__head span {
-  color: var(--color-muted);
-  font-size: 0.6875rem;
-}
-
-.plan-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
-  gap: 24px;
+.plan {
+  display: flex;
   align-items: center;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--color-line);
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: 24px 28px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
   color: var(--color-ink);
   text-decoration: none;
+  transition: background-color var(--motion-fast) var(--ease-exit);
+  box-shadow: var(--shadow-mid);
 }
 
-.plan-row:hover {
-  background: var(--color-surface);
+.plan:hover {
+  background: var(--color-raised);
 }
 
-.plan-row__title h3 {
+.plan__copy {
+  min-width: 0;
+}
+
+.plan h2 {
   margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.2;
+  font-size: 2.5rem;
+  overflow-wrap: anywhere;
 }
 
-.plan-row__title p {
-  margin: 4px 0 0;
+.plan p {
+  margin: 8px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
 }
 
-.plan-row__meta {
-  display: grid;
-  gap: 2px;
-  color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-align: right;
-}
-
-.plan-row__open {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-signal-strong);
-  font-size: 0.8125rem;
-  font-weight: 650;
-}
-
-.load-more {
+.plan__days {
   display: flex;
-  justify-content: center;
-  padding-top: var(--space-4);
+  gap: 6px;
 }
 
-.inline-error {
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #f7d1cd;
+.plan__days span:not(.sr-only) {
+  display: grid;
+  width: 64px;
+  height: 80px;
+  place-items: center;
   border-radius: var(--radius-control);
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-  font-size: 0.8125rem;
+  background: var(--tone);
+  color: var(--on-tone);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-@media (max-width: 780px) {
-  .page-head {
+.more {
+  justify-self: start;
+}
+
+@media (max-width: 767px) {
+  .plan {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    padding: 20px;
   }
 
-  .plan-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 16px;
+  .plan h2 {
+    font-size: 2.125rem;
   }
 
-  .plan-row__meta {
-    grid-column: 1;
-    grid-row: 2;
-    grid-auto-flow: column;
-    justify-content: start;
-    text-align: left;
-  }
-
-  .plan-row > :deep(.ui-badge) {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .plan-row__open {
-    grid-column: 2;
-    grid-row: 2;
-    justify-self: end;
+  .plan__days span:not(.sr-only) {
+    min-width: 0;
+    flex: 1 1 0;
+    height: 60px;
+    border-radius: var(--radius-control);
   }
 }
 </style>

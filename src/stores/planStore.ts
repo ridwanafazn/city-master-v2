@@ -71,7 +71,7 @@ export const usePlanStore = defineStore('plan', {
         this.nextCursor = response.next_cursor ?? null
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal memuat daftar plan.')
+        this.error = messageFor(error, 'Gagal memuat daftar program.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -87,7 +87,7 @@ export const usePlanStore = defineStore('plan', {
         return true
       } catch (error) {
         this.plan = null
-        this.error = messageFor(error, 'Gagal memuat plan.')
+        this.error = messageFor(error, 'Gagal memuat program.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -104,10 +104,10 @@ export const usePlanStore = defineStore('plan', {
       try {
         const plan = await plansService.create(payload, idempotencyKey)
         this.plan = plan
-        this.notice = 'Plan dibuat.'
+        this.notice = 'Program dibuat.'
         return plan
       } catch (error) {
-        this.error = messageFor(error, 'Gagal membuat plan.')
+        this.error = messageFor(error, 'Gagal membuat program.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return null
       } finally {
@@ -137,14 +137,14 @@ export const usePlanStore = defineStore('plan', {
       this.clearNotice()
       try {
         this.plan = await plansService.update(planId, payload)
-        this.notice = 'Plan diperbarui.'
+        this.notice = 'Program diperbarui.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal memperbarui plan.')
+        this.error = messageFor(error, 'Gagal memperbarui program.')
         this.errorCode = error instanceof ApiError ? error.code : null
         if (this.errorCode === 'plan_revision_conflict') {
           await this.load(planId)
-          this.error = 'Plan sudah berubah. Data terbaru dimuat; silakan ulangi aksi.'
+          this.error = 'Program sudah berubah di perangkat lain. Data terbaru sudah dimuat, silakan ulangi.'
           this.errorCode = 'plan_revision_conflict'
         }
         return false
@@ -162,7 +162,7 @@ export const usePlanStore = defineStore('plan', {
         this.plans = this.plans.filter((item) => item.id !== planId)
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal menghapus plan.')
+        this.error = messageFor(error, 'Gagal menghapus program.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -177,7 +177,7 @@ export const usePlanStore = defineStore('plan', {
         this.versions = response.items
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal memuat versi plan.')
+        this.error = messageFor(error, 'Gagal memuat riwayat versi.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       }
@@ -188,10 +188,10 @@ export const usePlanStore = defineStore('plan', {
       this.clearError()
       try {
         this.share = await plansService.createShare(planId, expiresInDays)
-        this.notice = 'Share link dibuat. Token hanya ditampilkan sekali.'
+        this.notice = 'Tautan dibuat. Salin sekarang karena hanya tampil sekali.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal membuat share link.')
+        this.error = messageFor(error, 'Gagal membuat tautan.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -205,10 +205,10 @@ export const usePlanStore = defineStore('plan', {
       try {
         await plansService.revokeShare(planId)
         this.share = null
-        this.notice = 'Share link dicabut.'
+        this.notice = 'Tautan dicabut.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mencabut share link.')
+        this.error = messageFor(error, 'Gagal mencabut tautan.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -223,7 +223,7 @@ export const usePlanStore = defineStore('plan', {
         await plansService.downloadPdf(planId, `${this.plan?.title || 'jymz-plan'}.pdf`)
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengekspor PDF.')
+        this.error = messageFor(error, 'Gagal mengunduh PDF.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -238,7 +238,7 @@ export const usePlanStore = defineStore('plan', {
         await plansService.downloadIcs(planId, `${this.plan?.title || 'jymz-plan'}.ics`)
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengekspor ICS.')
+        this.error = messageFor(error, 'Gagal mengunduh kalender.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {

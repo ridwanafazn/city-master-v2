@@ -7,12 +7,12 @@
         : 'Kami kirim tautan untuk membuat password baru ke email Anda.'
     "
   >
-    <p v-if="sent" class="auth-notice" role="status">
+    <p v-if="sent" class="note note--ok" role="status">
       Jika {{ email.trim() }} terdaftar, tautan reset sudah dikirim. Periksa juga folder spam.
     </p>
 
     <form v-else class="auth-form" novalidate @submit.prevent="submit">
-      <p v-if="linkInvalid" class="auth-alert" role="alert">
+      <p v-if="linkInvalid" class="note note--error" role="alert">
         Tautan reset tidak valid atau sudah kedaluwarsa. Minta tautan baru.
       </p>
 
@@ -46,17 +46,17 @@
         :error="fieldError"
       />
 
-      <p v-if="formError" class="auth-alert" role="alert">{{ formError }}</p>
-      <AppButton type="submit" block :loading="submitting">
+      <p v-if="formError" class="note note--error" role="alert">{{ formError }}</p>
+      <AppButton type="submit" block size="lg" :loading="submitting">
         {{ token ? 'Simpan password' : 'Kirim tautan' }}
       </AppButton>
     </form>
 
     <p v-if="token" class="auth-switch">
-      <RouterLink :to="{ name: 'reset-password' }">Minta tautan baru</RouterLink>
+      <RouterLink class="text-link" :to="{ name: 'reset-password' }">Minta tautan baru</RouterLink>
     </p>
     <p class="auth-switch">
-      <RouterLink :to="{ name: 'sign-in' }">Kembali ke halaman masuk</RouterLink>
+      <RouterLink class="text-link" :to="{ name: 'sign-in' }">Kembali ke halaman masuk</RouterLink>
     </p>
   </AuthShell>
 </template>
@@ -126,40 +126,10 @@ async function submit() {
 <style scoped>
 .auth-form {
   display: grid;
-  gap: var(--space-4);
-}
-
-.auth-notice,
-.auth-alert {
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #cfe6bf;
-  border-radius: var(--radius-control);
-  background: var(--color-success-bg);
-  color: var(--color-success-ink);
-  font-size: var(--text-small);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.auth-alert {
-  border-color: #f7d1cd;
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
+  gap: 18px;
 }
 
 .auth-switch {
-  margin: var(--space-4) 0 0;
-  font-size: var(--text-small);
-}
-
-.auth-switch a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  color: var(--color-signal-strong);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  margin: 14px 0 0;
 }
 </style>

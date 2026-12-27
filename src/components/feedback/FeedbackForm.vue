@@ -1,9 +1,9 @@
 <template>
-  <section class="feedback-form" :aria-labelledby="titleId">
+  <section class="block feedback-form" :aria-labelledby="titleId">
     <h3 :id="titleId">{{ title }}</h3>
 
     <div class="feedback-grid">
-      <AppSelect v-model="ratingModel" label="Rating" :options="ratingOptions" />
+      <AppSelect v-model="ratingModel" label="Nilai" :options="ratingOptions" />
       <AppSelect v-model="difficultyModel" label="Kesulitan" :options="difficultyOptions" />
     </div>
 
@@ -18,7 +18,7 @@
       v-model="painArea"
       label="Area nyeri"
       maxlength="60"
-      placeholder="Contoh: lutut kanan"
+      placeholder="Contoh lutut kanan"
     />
 
     <AppTextarea
@@ -26,18 +26,17 @@
       label="Komentar"
       :rows="3"
       maxlength="2000"
-      placeholder="Apa yang berhasil atau tidak berhasil?"
       hint="Maksimal 2.000 karakter."
     />
 
-    <p v-if="feedbackStore.error" class="feedback-alert" role="alert">
+    <p v-if="feedbackStore.error" class="note note--error" role="alert">
       {{ feedbackStore.error }}
     </p>
-    <p v-else-if="sent" class="feedback-notice" role="status">Feedback terkirim.</p>
+    <p v-else-if="sent" class="note note--ok" role="status">Masukan terkirim.</p>
 
     <div class="feedback-actions">
       <AppButton :disabled="!hasValue" :loading="feedbackStore.submitting" @click="submit">
-        Kirim feedback
+        Kirim masukan
       </AppButton>
     </div>
   </section>
@@ -60,7 +59,7 @@ const props = withDefaults(
     workoutId?: string | null
     title?: string
   }>(),
-  { planId: null, workoutId: null, title: 'Feedback plan' },
+  { planId: null, workoutId: null, title: 'Masukan program' },
 )
 
 const feedbackStore = useFeedbackStore()
@@ -73,11 +72,11 @@ const comment = ref('')
 const sent = ref(false)
 
 const ratingOptions: UiOption[] = [
-  { value: '0', label: 'Tanpa rating' },
-  ...[1, 2, 3, 4, 5].map((value) => ({ value: String(value), label: `${value} / 5` })),
+  { value: '0', label: 'Belum dinilai' },
+  ...[1, 2, 3, 4, 5].map((value) => ({ value: String(value), label: `${value} dari 5` })),
 ]
 const difficultyOptions: UiOption[] = [
-  { value: '', label: 'Tanpa pilihan' },
+  { value: '', label: 'Belum dipilih' },
   { value: 'too_easy', label: 'Terlalu mudah' },
   { value: 'just_right', label: 'Pas' },
   { value: 'too_hard', label: 'Terlalu berat' },
@@ -125,16 +124,12 @@ async function submit() {
 <style scoped>
 .feedback-form {
   display: grid;
-  gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  align-content: start;
+  gap: 16px;
 }
 
 .feedback-form h3 {
   margin: 0;
-  font-size: var(--text-h3);
 }
 
 .feedback-grid {
@@ -143,35 +138,9 @@ async function submit() {
   gap: 12px;
 }
 
-.feedback-alert,
-.feedback-notice {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius-control);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-
-.feedback-alert {
-  border: 1px solid #f7d1cd;
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-}
-
-.feedback-notice {
-  border: 1px solid #cfe6bf;
-  background: var(--color-success-bg);
-  color: var(--color-success-ink);
-}
-
-.feedback-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
 @media (max-width: 640px) {
   .feedback-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

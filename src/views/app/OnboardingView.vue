@@ -1,14 +1,13 @@
 <template>
-  <div class="onboarding-page">
+  <div class="page onboarding">
     <header class="page-head">
-      <div class="page-head__copy">
+      <div>
         <h1>Siapkan profil</h1>
         <p>
-          Lengkapi profil, equipment, cedera, dan consent. Data ini dipakai untuk
-          membuat plan yang aman dan relevan.
+          Program disusun dari data ini. Semuanya bisa diubah lagi nanti.
         </p>
       </div>
-      <span class="step-count type-data">Langkah {{ step + 1 }} / {{ steps.length }}</span>
+      <span class="muted">Langkah {{ step + 1 }} dari {{ steps.length }}</span>
     </header>
 
     <nav class="step-nav" aria-label="Langkah onboarding">
@@ -16,10 +15,7 @@
         <li
           v-for="(item, index) in steps"
           :key="item.key"
-          :class="{
-            'is-active': index === step,
-            'is-done': index < step,
-          }"
+          :class="[dayTone(index + 1), { 'is-on': index <= step, 'is-active': index === step }]"
         >
           <button
             type="button"
@@ -34,12 +30,12 @@
       </ol>
     </nav>
 
-    <p v-if="localError" class="inline-error" role="alert">{{ localError }}</p>
-    <p v-if="profileStore.error" class="inline-error" role="alert">
+    <p v-if="localError" class="note note--error" role="alert">{{ localError }}</p>
+    <p v-if="profileStore.error" class="note note--error" role="alert">
       {{ profileStore.error }}
     </p>
 
-    <div v-if="profileStore.loading" class="onboarding-loading" aria-busy="true">
+    <div v-if="profileStore.loading" class="stack" aria-busy="true">
       <Skeleton width="38%" height="1.5rem" />
       <Skeleton :lines="4" height="0.75rem" />
     </div>
@@ -47,10 +43,6 @@
     <template v-else>
       <section v-if="step === 0" class="step-panel" aria-labelledby="step-profile-title">
         <h2 id="step-profile-title">Profil</h2>
-        <p class="step-lede">
-          Data dasar untuk menghitung volume dan menyusun split. Semua bisa diubah
-          lagi nanti.
-        </p>
         <ProfileFields
           v-model:profile="draft.profile"
           v-model:display-name="draft.displayName"
@@ -58,17 +50,13 @@
       </section>
 
       <section v-else-if="step === 1" class="step-panel" aria-labelledby="step-equipment-title">
-        <h2 id="step-equipment-title">Equipment</h2>
-        <p class="step-lede">
-          Pilih alat yang benar-benar tersedia. Kosong berarti semua equipment
-          dianggap tersedia.
-        </p>
+        <h2 id="step-equipment-title">Alat</h2>
         <EquipmentPicker v-model="draft.equipment" />
       </section>
 
       <section v-else-if="step === 2" class="step-panel" aria-labelledby="step-injuries-title">
         <h2 id="step-injuries-title">Cedera</h2>
-        <p class="step-lede">
+        <p class="hint">
           Pilih area yang cedera atau harus dihindari. Ini bukan diagnosis medis.
         </p>
         <InjuryPicker
@@ -78,10 +66,9 @@
       </section>
 
       <section v-else-if="step === 3" class="step-panel" aria-labelledby="step-consent-title">
-        <h2 id="step-consent-title">Consent</h2>
-        <p class="step-lede">
-          Consent menentukan data mana yang boleh diproses. Health data wajib
-          aktif jika Anda mencatat cedera.
+        <h2 id="step-consent-title">Izin data</h2>
+        <p class="hint">
+          Pilih data yang boleh dipakai JYMZ.
         </p>
         <ConsentPanel
           v-model="draft.consents"
@@ -89,43 +76,40 @@
         />
         <p
           v-if="draft.injuries.length && !draft.consents.health_data_processing"
-          class="inline-warning"
+          class="note note--warn"
           role="status"
         >
-          Kamu memilih cedera. Consent health data processing wajib aktif sebelum
-          melanjutkan.
+          Anda mencatat cedera. Aktifkan izin data kesehatan untuk melanjutkan.
         </p>
       </section>
 
       <section v-else class="step-panel" aria-labelledby="step-review-title">
-        <h2 id="step-review-title">Review</h2>
-        <p class="step-lede">
-          Periksa sekali lagi. Setelah disimpan, data ini dipakai untuk plan dan
-          workout.
+        <h2 id="step-review-title">Tinjau</h2>
+        <p class="hint">
+          Periksa sekali lagi sebelum disimpan.
         </p>
         <div class="review-grid">
           <section>
             <h3>Profil</h3>
-            <dl class="review-list">
-              <div><dt>Nama</dt><dd>{{ draft.displayName || '—' }}</dd></div>
-              <div><dt>Gender</dt><dd>{{ genderLabel(draft.profile.gender) }}</dd></div>
-              <div><dt>Tinggi / berat</dt><dd>{{ draft.profile.height_cm }} cm / {{ draft.profile.weight_kg }} kg</dd></div>
+            <dl class="facts">
+              <div><dt>Nama</dt><dd>{{ draft.displayName || 'Belum diisi' }}</dd></div>
+              <div><dt>Jenis kelamin</dt><dd>{{ genderLabel(draft.profile.gender) }}</dd></div>
+              <div><dt>Tinggi dan berat</dt><dd>{{ draft.profile.height_cm }} cm, {{ draft.profile.weight_kg }} kg</dd></div>
               <div><dt>Tujuan</dt><dd>{{ goalLabel(draft.profile.goal) }}</dd></div>
               <div><dt>Level</dt><dd>{{ experienceLabel(draft.profile.experience) }}</dd></div>
               <div><dt>Durasi sesi</dt><dd>{{ draft.profile.session_minutes }} menit</dd></div>
-              <div><dt>Timezone</dt><dd>{{ draft.profile.timezone }}</dd></div>
-              <div><dt>Locale / unit</dt><dd>{{ draft.profile.locale }} / {{ draft.profile.unit_system }}</dd></div>
+              <div><dt>Zona waktu</dt><dd>{{ draft.profile.timezone }}</dd></div>
             </dl>
           </section>
           <section>
-            <h3>Constraint</h3>
-            <dl class="review-list">
-              <div><dt>Equipment</dt><dd>{{ draft.equipment.length ? draft.equipment.map(equipmentLabel).join(', ') : 'Semua' }}</dd></div>
+            <h3>Alat, cedera, dan izin</h3>
+            <dl class="facts">
+              <div><dt>Alat</dt><dd>{{ draft.equipment.length ? draft.equipment.map(equipmentLabel).join(', ') : 'Semua' }}</dd></div>
               <div><dt>Cedera</dt><dd>{{ draft.injuries.length ? draft.injuries.map(injuryLabel).join(', ') : 'Tidak ada' }}</dd></div>
-              <div><dt>Health consent</dt><dd>{{ draft.consents.health_data_processing ? 'Aktif' : 'Tidak aktif' }}</dd></div>
-              <div><dt>Research</dt><dd>{{ draft.consents.research_analytics ? 'Aktif' : 'Tidak aktif' }}</dd></div>
-              <div><dt>Trainer sharing</dt><dd>{{ draft.consents.trainer_sharing ? 'Aktif' : 'Tidak aktif' }}</dd></div>
-              <div><dt>Marketing</dt><dd>{{ draft.consents.marketing ? 'Aktif' : 'Tidak aktif' }}</dd></div>
+              <div><dt>Data kesehatan</dt><dd>{{ draft.consents.health_data_processing ? 'Aktif' : 'Tidak aktif' }}</dd></div>
+              <div><dt>Riset produk</dt><dd>{{ draft.consents.research_analytics ? 'Aktif' : 'Tidak aktif' }}</dd></div>
+              <div><dt>Berbagi dengan trainer</dt><dd>{{ draft.consents.trainer_sharing ? 'Aktif' : 'Tidak aktif' }}</dd></div>
+              <div><dt>Kabar produk</dt><dd>{{ draft.consents.marketing ? 'Aktif' : 'Tidak aktif' }}</dd></div>
             </dl>
           </section>
         </div>
@@ -145,7 +129,7 @@
           @click="next"
         >
           Lanjut
-          <ArrowRight :size="16" aria-hidden="true" />
+          <PhArrowRight :size="20" aria-hidden="true" />
         </AppButton>
         <AppButton
           v-else
@@ -163,7 +147,8 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowRight } from '@lucide/vue'
+import { PhArrowRight } from '@phosphor-icons/vue'
+import { dayTone } from '../../lib/dayTone'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import ConsentPanel from '../../components/profile/ConsentPanel.vue'
@@ -189,10 +174,10 @@ const router = useRouter()
 
 const steps = [
   { key: 'profile', label: 'Profil' },
-  { key: 'equipment', label: 'Equipment' },
+  { key: 'equipment', label: 'Alat' },
   { key: 'injuries', label: 'Cedera' },
-  { key: 'consent', label: 'Consent' },
-  { key: 'review', label: 'Review' },
+  { key: 'consent', label: 'Izin data' },
+  { key: 'review', label: 'Tinjau' },
 ]
 
 const step = ref(0)
@@ -250,13 +235,13 @@ function next() {
       return
     }
     if (!draft.profile.timezone) {
-      localError.value = 'Timezone wajib diisi (contoh: Asia/Jakarta).'
+      localError.value = 'Zona waktu wajib diisi, contoh Asia/Jakarta.'
       return
     }
   }
   if (step.value === 2 && draft.injuries.length && !draft.consents.health_data_processing) {
     localError.value =
-      'Aktifkan health data consent sebelum menyimpan cedera. Lanjutkan ke langkah Consent.'
+      'Aktifkan izin data kesehatan sebelum menyimpan cedera.'
     step.value = 3
     return
   }
@@ -266,7 +251,7 @@ function next() {
 async function submit() {
   localError.value = null
   if (!canSubmit.value) {
-    localError.value = 'Lengkapi profil dan consent yang diperlukan.'
+    localError.value = 'Lengkapi profil dan izin yang diperlukan.'
     return
   }
   const ok = await profileStore.saveOnboarding({
@@ -314,105 +299,53 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.onboarding-page {
-  display: grid;
-  gap: var(--space-5);
+.onboarding {
   max-width: 980px;
 }
 
-.page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-ink);
-}
-
-.page-head__copy h1 {
-  margin: 0;
-  font-size: var(--text-h1);
-  line-height: var(--leading-tight);
-}
-
-.page-head__copy p {
-  max-width: 62ch;
-  margin: 10px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-}
-
-.step-count {
-  flex: 0 0 auto;
-  color: var(--color-muted);
-}
-
-.step-nav {
-  min-width: 0;
-  max-width: 100%;
-}
-
 .step-nav ol {
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  flex-wrap: wrap;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.step-nav li {
-  flex: 1 1 auto;
-}
-
 .step-nav button {
   display: flex;
-  align-items: center;
-  gap: 6px;
   width: 100%;
-  min-height: var(--touch-target);
-  padding: 0 10px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-raised);
+  min-height: 64px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-well);
   color: var(--color-muted);
   cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .step-nav button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+  cursor: default;
 }
 
-.step-nav li.is-done button {
-  border-color: #cfe6bf;
-  background: var(--color-success-bg);
-  color: var(--color-success-ink);
-}
-
-.step-nav li.is-active button {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
+.step-nav li.is-on button {
+  background: var(--tone);
+  color: var(--on-tone);
 }
 
 .step-nav__index {
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1;
 }
 
 .step-panel {
   display: grid;
-  gap: 16px;
-  padding-top: 18px;
-  border-top: 1px solid var(--color-ink);
+  gap: 18px;
 }
 
 .step-panel h2 {
@@ -420,18 +353,10 @@ onMounted(async () => {
   font-size: var(--text-h2);
 }
 
-.step-lede {
-  max-width: 62ch;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  line-height: var(--leading-relaxed);
-}
-
 .review-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 48px;
 }
 
 .review-grid h3 {
@@ -439,85 +364,43 @@ onMounted(async () => {
   font-size: var(--text-h3);
 }
 
-.review-list {
-  margin: 0;
-}
-
-.review-list div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.review-list dt {
-  color: var(--color-muted);
-  font-size: 0.75rem;
-}
-
-.review-list dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
-  text-align: right;
-}
-
 .step-actions {
-  position: sticky;
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-  z-index: 10;
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--color-ink);
-  background: var(--color-paper);
+  gap: 8px;
 }
 
-.inline-error,
-.inline-warning {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius-control);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-
-.inline-error {
-  border: 1px solid #f7d1cd;
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-}
-
-.inline-warning {
-  border: 1px solid #f2d9b2;
-  background: var(--color-warning-bg);
-  color: var(--color-ink);
-}
-
-.onboarding-loading {
-  display: grid;
-  gap: 12px;
-}
-
-@media (min-width: 1024px) {
+@media (max-width: 1023px) {
   .step-actions {
-    position: static;
+    position: sticky;
+    bottom: calc(71px + env(safe-area-inset-bottom, 0px));
+    z-index: 10;
+    padding: 12px 0;
+    background: var(--color-paper);
+  }
+
+  .step-actions > :last-child {
+    flex: 1 1 auto;
   }
 }
 
-@media (max-width: 760px) {
-  .page-head {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 767px) {
+  .step-nav button {
+    min-height: 56px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .step-nav__index + span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
 
   .review-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 }
 </style>

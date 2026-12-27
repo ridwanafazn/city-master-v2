@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Inbox } from '@lucide/vue'
+import { PhTray } from '@phosphor-icons/vue'
 
 withDefaults(
   defineProps<{
@@ -16,7 +16,7 @@ withDefaults(
   <section class="ui-empty">
     <div class="ui-empty__icon" aria-hidden="true">
       <slot name="icon">
-        <Inbox :size="24" />
+        <PhTray :size="40" />
       </slot>
     </div>
     <h3 class="ui-empty__title">{{ title }}</h3>
@@ -31,32 +31,21 @@ withDefaults(
 .ui-empty {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: var(--space-6) var(--space-5);
-  border: 1px dashed var(--color-line);
+  align-items: flex-start;
+  gap: 10px;
+  padding: 32px 28px;
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  text-align: center;
+  box-shadow: var(--shadow-mid);
 }
 
 .ui-empty__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 4px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-raised);
-  color: var(--color-signal-strong);
+  color: var(--color-ink);
 }
 
 .ui-empty__title {
   margin: 0;
-  font-size: var(--text-h3);
+  font-size: var(--text-h2);
   line-height: var(--leading-snug);
 }
 
@@ -64,7 +53,7 @@ withDefaults(
   max-width: 52ch;
   margin: 0;
   color: var(--color-muted);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   line-height: var(--leading-relaxed);
 }
 

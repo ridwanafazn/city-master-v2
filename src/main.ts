@@ -14,6 +14,8 @@ app.use(pinia)
 installAuthBridge(router)
 
 app.use(router)
+// Phosphor reads its default weight from here.
+app.provide('weight', 'bold')
 app.mount('#app')
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

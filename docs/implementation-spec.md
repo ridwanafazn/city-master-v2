@@ -52,7 +52,7 @@ Stack yang dipakai:
 | Layer | Implementasi |
 |---|---|
 | Frontend | Vue 3.5, Vite 8, TypeScript, Pinia, Vue Router, Axios |
-| UI | CSS tokens + 21 primitives; Lucide; tanpa chart/animasi library |
+| UI | CSS tokens + 21 primitives; Phosphor; tanpa chart/animasi library |
 | Backend | FastAPI, SQLAlchemy, Alembic, Neon Postgres |
 | Auth | Neon Auth / Better Auth session + short-lived JWT |
 | Hosting | Cloudflare Pages + Railway Free |
@@ -116,8 +116,7 @@ POST /api/v1/recommendation/by-focus
 GET /api/v1/shared/{token}
 ```
 
-Batasan: satu CTA utama per layar, tanpa progress bar palsu, log memakai mono
-karena data. Bukti: [`ui-ux-v2-phase-5.md`](ui-ux-v2-phase-5.md).
+Batasan: satu CTA utama per layar, tanpa progress bar atau log palsu. Bukti: [`ui-ux-v2-phase-5.md`](ui-ux-v2-phase-5.md).
 
 ### 3.2 Auth dan account
 
@@ -391,17 +390,13 @@ perlakukan browser profile sebagai data sensitif.
 
 ### Arah visual
 
-**Signal Editorial / field manual**, bukan dashboard SaaS:
+Flat 2.0 dengan dasar terang. Tiap hari latihan punya satu warna doff yang sama di semua layar:
 
-- paper `#F8F7F4`, ink `#14160F`, muted `#5A5E4E`;
-- signal `#D9480F` sebagai accent; teks/CTA `#C2410C`;
-- biru hanya metrik/data; hijau hanya success/readiness; merah hanya danger;
-- tanpa dark mode;
-- Lucide satu-satunya ikon;
-- tanpa chart/animasi library besar;
-- tabel/rule untuk data berulang; kartu hanya unit mandiri;
-- tanpa eyebrow, nomor section dekoratif, border kiri berwarna, kartu dalam
-  kartu, empat kartu statistik seragam, mono untuk paragraf, gradient text.
+- oranye `#E2673A`, biru `#2B57BD`, hijau `#86AD45`, kuning `#E3AC30`, biru muda `#74ABC9`;
+- dasar `#F6F6F3`, teks `#0F1113`, teks kedua `#45484B`;
+- hanya tema terang;
+- Phosphor satu-satunya ikon;
+- tanpa chart/animasi library besar.
 
 Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
 
@@ -409,18 +404,15 @@ Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
 
 | Item | Nilai |
 |---|---|
-| Display | Bricolage Grotesque, 40,4 KB |
-| Body | Public Sans, 26,2 KB |
-| Data | JetBrains Mono, 39,5 KB |
-| Total font | 106,1 KiB di disk; 109,5 KB transfer |
-| Radius | 10 px control, 12 px card, 999 px pill |
+| Font | IBM Plex Sans variable 46 KB, IBM Plex Sans Condensed 700 19 KB |
+| Radius | 4 px control, 6 px card |
 | Touch target | minimal 44×44 px |
-| Max width | 1240 px |
+| Max width | 1312 px |
 | Measure | 68 ch |
 | Motion | 160/200/240 ms, entrance `cubic-bezier(.2,.8,.2,1)` |
 | Reduced motion | guard global |
 
-Font display/body di-preload statis dari `index.html`. JetBrains Mono on-demand.
+Font di-preload statis dari `index.html`.
 
 ### Primitives
 
@@ -460,8 +452,8 @@ Toast, Skeleton, EmptyState, ErrorState, ServerWakeBanner
 
 ### Responsive dan aksesibilitas
 
-- ≥1024 px: sidebar 232 px; <1024 px: bottom nav 5 item.
-- Workout set-editor berubah ke dua kolom ≤900 px.
+- ≥1024 px: menu di atas; <1024 px: bottom nav 5 item.
+- Di ponsel, layar sesi memakai seluruh layar tanpa menu.
 - Semua form control punya label terlihat; placeholder bukan label.
 - Status selalu punya teks/ikon, bukan warna saja.
 - Focus ring 2 px signal terlihat.

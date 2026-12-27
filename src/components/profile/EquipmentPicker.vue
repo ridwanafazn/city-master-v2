@@ -1,6 +1,6 @@
 <template>
   <div class="equipment-picker">
-    <div class="chip-grid" role="group" aria-label="Equipment tersedia">
+    <div class="chip-grid" role="group" aria-label="Alat yang tersedia">
       <Chip
         v-for="item in EQUIPMENT_OPTIONS"
         :key="item"
@@ -11,9 +11,8 @@
         {{ equipmentLabel(item) }}
       </Chip>
     </div>
-    <p class="picker-hint">
-      {{ selected.length }}<span v-if="max"> / {{ max }}</span> dipilih.
-      Kosong berarti semua equipment dianggap tersedia.
+    <p class="hint">
+      Kosongkan jika semua alat tersedia.<template v-if="max"> Pilih paling banyak {{ max }}.</template>
     </p>
   </div>
 </template>
@@ -47,19 +46,6 @@ function toggle(value: string) {
 <style scoped>
 .equipment-picker {
   display: grid;
-  gap: 10px;
-}
-
-.chip-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.picker-hint {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 0.75rem;
-  line-height: 1.45;
+  gap: 14px;
 }
 </style>

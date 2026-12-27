@@ -57,10 +57,10 @@ const groupName = useId()
 .ui-segmented__track {
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background: var(--color-well);
+  box-shadow: inset 0 0 0 1px var(--color-edge);
 }
 
 .ui-segmented__item {
@@ -70,11 +70,11 @@ const groupName = useId()
   align-items: center;
   justify-content: center;
   padding: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   color: var(--color-muted);
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   font-weight: 600;
   transition:
     background-color var(--motion-fast) var(--ease-exit),
@@ -107,14 +107,14 @@ const groupName = useId()
   align-items: center;
   padding: 0 14px;
   margin: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   transition:
     background-color var(--motion-fast) var(--ease-exit),
     color var(--motion-fast) var(--ease-exit);
 }
 
 .ui-segmented__input:focus-visible + .ui-segmented__label {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -125,7 +125,7 @@ const groupName = useId()
 
 @media (max-width: 420px) {
   .ui-segmented__item {
-    font-size: 0.8125rem;
+    font-size: var(--text-small);
   }
 
   .ui-segmented__label {

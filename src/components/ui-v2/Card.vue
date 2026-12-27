@@ -40,27 +40,23 @@ const classes = computed(() => [
 
 <style scoped>
 .ui-card {
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-line);
+  background: var(--color-surface);
   border-radius: var(--radius-card);
   color: var(--color-ink);
   overflow: hidden;
 }
 
 .ui-card--interactive {
-  transition:
-    border-color var(--motion-fast) var(--ease-exit),
-    transform var(--motion-fast) var(--ease-exit);
+  transition: background-color var(--motion-fast) var(--ease-exit);
 }
 
 .ui-card--interactive:hover {
-  border-color: #b9c0ae;
-  transform: translateY(-2px);
+  background: var(--color-line);
 }
 
 .ui-card--elevated {
-  border-color: var(--color-line);
-  box-shadow: var(--shadow-raised);
+  background: var(--color-raised);
+  box-shadow: var(--shadow-high);
 }
 
 .ui-card--pad-none .ui-card__body {
@@ -82,13 +78,11 @@ const classes = computed(() => [
 .ui-card__header {
   padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--color-line);
-  background: var(--color-surface);
 }
 
 .ui-card__footer {
   padding: var(--space-4) var(--space-5);
   border-top: 1px solid var(--color-line);
-  background: var(--color-surface);
 }
 
 @media (max-width: 640px) {

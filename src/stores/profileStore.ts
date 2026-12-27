@@ -96,7 +96,7 @@ export const useProfileStore = defineStore('profile', {
         await this.load(true)
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal menyimpan onboarding.')
+        this.error = messageFor(error, 'Gagal menyimpan profil.')
         this.errorCode = error instanceof ApiError ? error.code : null
         this.errorDetails = error instanceof ApiError ? error.details : null
         return false
@@ -134,7 +134,7 @@ export const useProfileStore = defineStore('profile', {
         this.equipment = response.equipment
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal menyimpan equipment.')
+        this.error = messageFor(error, 'Gagal menyimpan alat.')
         this.errorCode = error instanceof ApiError ? error.code : null
         this.errorDetails = error instanceof ApiError ? error.details : null
         return false
@@ -147,7 +147,7 @@ export const useProfileStore = defineStore('profile', {
       this.clearError()
       if (injuries.length && !this.hasHealthConsent) {
         this.error =
-          'Aktifkan consent health data processing sebelum menyimpan cedera.'
+          'Aktifkan izin data kesehatan sebelum menyimpan cedera.'
         this.errorCode = 'consent_required'
         return false
       }
@@ -182,7 +182,7 @@ export const useProfileStore = defineStore('profile', {
         }
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal menyimpan consent.')
+        this.error = messageFor(error, 'Gagal menyimpan izin.')
         this.errorCode = error instanceof ApiError ? error.code : null
         this.errorDetails = error instanceof ApiError ? error.details : null
         return false
@@ -208,7 +208,7 @@ export const useProfileStore = defineStore('profile', {
         URL.revokeObjectURL(url)
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengekspor data.')
+        this.error = messageFor(error, 'Gagal mengunduh data.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       }

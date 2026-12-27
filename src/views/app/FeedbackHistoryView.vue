@@ -1,8 +1,10 @@
 <template>
-  <div class="feedback-page">
+  <div class="page">
     <header class="page-head">
-      <h1>Riwayat masukan</h1>
-      <p>Masukan yang Anda kirim tentang program dan sesi latihan.</p>
+      <div>
+        <h1>Riwayat masukan</h1>
+        <p>Masukan yang Anda kirim tentang program dan sesi latihan.</p>
+      </div>
     </header>
 
     <ErrorState
@@ -38,7 +40,7 @@
       </li>
     </ul>
 
-    <AppButton v-if="nextCursor" variant="secondary" :loading="loading" @click="load(nextCursor)">
+    <AppButton v-if="nextCursor" class="more" variant="secondary" :loading="loading" @click="load(nextCursor)">
       Muat lagi
     </AppButton>
   </div>
@@ -86,23 +88,6 @@ onMounted(() => void load())
 </script>
 
 <style scoped>
-.feedback-page {
-  display: grid;
-  justify-items: start;
-  gap: 24px;
-}
-
-.page-head h1 {
-  margin: 0;
-  font-size: var(--text-h1);
-}
-
-.page-head p,
-.muted {
-  margin: 8px 0 0;
-  color: var(--color-muted);
-}
-
 .feedback-list,
 .feedback-list__facts {
   margin: 0;
@@ -119,7 +104,7 @@ onMounted(() => void load())
   display: grid;
   gap: 8px;
   padding: 16px 0;
-  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .feedback-list__head {
@@ -139,12 +124,13 @@ onMounted(() => void load())
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  color: var(--color-signal-strong);
+  color: var(--color-ink);
   font-weight: 600;
 }
 
 .feedback-list__comment {
   margin: 0;
+  font-size: var(--text-body-lg);
   overflow-wrap: anywhere;
 }
 
@@ -152,5 +138,9 @@ onMounted(() => void load())
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
+}
+
+.more {
+  justify-self: start;
 }
 </style>

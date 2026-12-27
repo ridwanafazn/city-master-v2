@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Minus, TrendingDown, TrendingUp } from '@lucide/vue'
+import { PhMinus, PhTrendDown, PhTrendUp } from '@phosphor-icons/vue'
 import Skeleton from './Skeleton.vue'
 import type { StatTrend } from './types'
 
@@ -27,9 +27,9 @@ const displayValue = computed(() => {
 })
 
 const trendIcon = computed(() => {
-  if (props.trend?.direction === 'up') return TrendingUp
-  if (props.trend?.direction === 'down') return TrendingDown
-  return Minus
+  if (props.trend?.direction === 'up') return PhTrendUp
+  if (props.trend?.direction === 'down') return PhTrendDown
+  return PhMinus
 })
 
 const trendTone = computed(() => props.trend?.tone ?? 'neutral')
@@ -38,7 +38,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
 <template>
   <div class="ui-stat">
     <div class="ui-stat__head">
-      <span class="type-label ui-stat__label">{{ label }}</span>
+      <span class="ui-stat__label">{{ label }}</span>
       <span v-if="$slots.icon" class="ui-stat__icon" aria-hidden="true">
         <slot name="icon" />
       </span>
@@ -54,7 +54,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
         <span v-if="unit" class="type-data ui-stat__unit">{{ unit }}</span>
       </div>
       <p v-if="trend" class="ui-stat__trend" :class="`ui-stat__trend--${trendTone}`">
-        <component :is="trendIcon" :size="14" aria-hidden="true" />
+        <component :is="trendIcon" :size="18" aria-hidden="true" />
         {{ trend.label }}
       </p>
     </template>
@@ -67,9 +67,8 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
   gap: 8px;
   min-width: 0;
   padding: var(--space-5);
-  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
 }
 
 .ui-stat__head {
@@ -85,7 +84,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
 
 .ui-stat__icon {
   display: inline-flex;
-  color: var(--color-signal-strong);
+  color: var(--color-ink);
 }
 
 .ui-stat__value-row {
@@ -97,15 +96,15 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
 
 .ui-stat__value {
   color: var(--color-ink);
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: var(--text-h1);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .ui-stat__unit {
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .ui-stat__trend {
@@ -113,7 +112,7 @@ const trendTone = computed(() => props.trend?.tone ?? 'neutral')
   align-items: center;
   gap: 4px;
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
 }
 

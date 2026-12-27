@@ -4,11 +4,11 @@
       v-for="option in CONSENT_OPTIONS"
       :key="option.value"
       :model-value="Boolean(active[option.value])"
-      :label="option.requiredForInjuries ? `${option.label} (wajib untuk cedera)` : option.label"
+      :label="option.requiredForInjuries ? `${option.label}, wajib untuk cedera` : option.label"
       :description="option.description"
       @update:model-value="toggle(option.value, $event)"
     />
-    <p class="consent-panel__version">Policy version: {{ policyVersion }}</p>
+    <p class="consent-panel__version">Versi kebijakan {{ policyVersion }}</p>
   </div>
 </template>
 
@@ -42,7 +42,7 @@ function toggle(kind: ConsentKind, granted: boolean) {
 .consent-panel__version {
   margin: 8px 0 0;
   color: var(--color-muted);
-  font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
 }
 </style>

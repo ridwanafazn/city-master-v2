@@ -46,9 +46,9 @@ test('an expired reset link asks for a new one', async ({ page }) => {
 test('an admin can handle a safety report, other users cannot', async ({ page }) => {
   await signUp(page, 'admin')
   await createPlan(page, 'Plan laporan')
-  const form = page.getByRole('region', { name: 'Laporkan exercise tidak aman' })
+  const form = page.getByRole('region', { name: 'Laporkan latihan tidak aman' })
   await form.getByLabel('Alasan').fill('Siku terasa nyeri tajam.')
-  await form.getByRole('button', { name: 'Kirim safety report' }).click()
+  await form.getByRole('button', { name: 'Kirim laporan' }).click()
   await expect(form.getByRole('status')).toContainText('terkirim')
 
   await page.goto('/app/admin/safety')
@@ -56,8 +56,8 @@ test('an admin can handle a safety report, other users cannot', async ({ page })
 
   await page.goto('/app/account')
   await expect(page.getByRole('link', { name: 'Laporan keamanan' })).toHaveCount(0)
-  await page.getByText('Advanced').click()
-  const userRow = page.locator('.identity-list div').filter({ hasText: 'User ID' })
+  await page.getByText('Detail teknis').click()
+  const userRow = page.locator('.identity-list div').filter({ hasText: 'ID pengguna' })
   const userId = await userRow.locator('dd').innerText()
   execFileSync(process.env.E2E_PYTHON!, ['scripts/grant_admin.py', userId], {
     cwd: process.env.E2E_BACKEND_DIR,
@@ -73,12 +73,21 @@ test('an admin can handle a safety report, other users cannot', async ({ page })
   await page.getByRole('button', { name: 'Selesaikan' }).click()
   await expect(page.getByText('Tidak ada laporan')).toBeVisible()
   await page.getByText('Selesai', { exact: true }).click()
-  await expect(page.getByText('Catatan admin: Latihan sudah dicek.')).toBeVisible()
+  await expect(page.getByText('Catatan admin. Latihan sudah dicek.')).toBeVisible()
 })
 
 test('a plan for a knee injury has no running or jumping', async ({ page }) => {
-  await signUp(page, 'lutut', 'Knee')
+  await signUp(page, 'lutut', 'Lutut')
   await createPlan(page, 'Plan lutut')
+  await expect(page.getByText(/^Hari \d diganti dari .+ karena cedera\.$/)).toBeVisible()
+
+  // The shared page must not reveal the injury.
+  await page.getByRole('button', { name: 'Buat tautan' }).click()
+  const shared = await page.context().newPage()
+  await shared.goto(await page.getByLabel('Tautan', { exact: true }).inputValue())
+  await expect(shared.getByRole('heading', { name: 'Plan lutut' })).toBeVisible()
+  await expect(shared.getByText(/cedera/)).toHaveCount(0)
+  await shared.close()
   // "stationary bike run" is cycling, which is fine for a knee injury.
   await expect(page.getByText(/(?<!bike )\brun\b|\b(jump|jumping|burpee|skips|butt kicks)\b/i)).toHaveCount(0)
 })

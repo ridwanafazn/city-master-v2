@@ -5,12 +5,12 @@ async function makeGuestPlan(page: Page): Promise<void> {
   await page.goto('/')
   await page.locator('form button[type="submit"]').click()
   await expect(page).toHaveURL(/dashboard/, { timeout: 15_000 })
-  await expect(page.locator('.exercise-table tbody th').first()).toBeVisible()
+  await expect(page.locator('.week-plan h3').first()).toBeVisible()
 }
 
 test('a program made before signing up can be saved to the account', async ({ page }) => {
   await makeGuestPlan(page)
-  const names = await page.locator('.exercise-table tbody th').allInnerTexts()
+  const names = await page.locator('.week-plan h3').allInnerTexts()
 
   await signUp(page, 'tamu')
   await expect(page).toHaveURL(/\/app$/)
@@ -24,7 +24,7 @@ test('a program made before signing up can be saved to the account', async ({ pa
 
 test('a guest program is not offered when the profile has a new injury', async ({ page }) => {
   await makeGuestPlan(page)
-  await signUp(page, 'tamu-lutut', 'Knee')
+  await signUp(page, 'tamu-lutut', 'Lutut')
   await expect(page.getByRole('button', { name: 'Buat program baru' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Simpan program' })).toHaveCount(0)
 })
@@ -33,8 +33,8 @@ test('sent feedback shows up in the history', async ({ page }) => {
   await signUp(page, 'masukan')
   await createPlan(page, 'Plan masukan')
   await page.getByLabel('Komentar').fill('Istirahatnya kurang lama')
-  await page.getByRole('button', { name: 'Kirim feedback' }).click()
-  await expect(page.getByText('Feedback terkirim.')).toBeVisible()
+  await page.getByRole('button', { name: 'Kirim masukan' }).click()
+  await expect(page.getByText('Masukan terkirim.')).toBeVisible()
 
   await page.goto('/app/account')
   await page.getByRole('link', { name: 'Riwayat masukan' }).click()
@@ -52,7 +52,7 @@ test.describe('installed app', () => {
     await expect(page.locator('main h1')).toBeVisible()
 
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('jymz-v1')
+      const cache = await caches.open('jymz-v2')
       return (await cache.keys()).map((request) => new URL(request.url).pathname + new URL(request.url).search)
     })
     expect(cached).toContain('/')
