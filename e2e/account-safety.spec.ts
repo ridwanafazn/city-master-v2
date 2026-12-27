@@ -79,5 +79,6 @@ test('an admin can handle a safety report, other users cannot', async ({ page })
 test('a plan for a knee injury has no running or jumping', async ({ page }) => {
   await signUp(page, 'lutut', 'Knee')
   await createPlan(page, 'Plan lutut')
-  await expect(page.getByText(/\b(run|jump|burpee|skips|butt kicks)\b/i)).toHaveCount(0)
+  // "stationary bike run" is cycling, which is fine for a knee injury.
+  await expect(page.getByText(/(?<!bike )\brun\b|\b(jump|jumping|burpee|skips|butt kicks)\b/i)).toHaveCount(0)
 })
