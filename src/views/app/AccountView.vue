@@ -81,6 +81,15 @@
       </div>
 
       <aside class="account-rail">
+        <section
+          v-if="auth.roles.includes('platform_admin')"
+          class="rail-block"
+          aria-labelledby="admin-title"
+        >
+          <h2 id="admin-title">Admin</h2>
+          <RouterLink to="/app/admin/safety" class="text-link">Laporan keamanan</RouterLink>
+        </section>
+
         <section class="rail-block" aria-labelledby="data-title">
           <h2 id="data-title">Data</h2>
           <p class="rail-copy">
@@ -92,8 +101,8 @@
         <section class="rail-block rail-danger" aria-labelledby="danger-title">
           <h2 id="danger-title">Hapus akun</h2>
           <p class="rail-copy">
-            Ajukan penghapusan akun. Backend menonaktifkan autentikasi dan
-            menjalankan retention job.
+            Akun langsung nonaktif. Semua data dan login Anda dihapus permanen
+            setelah 30 hari.
           </p>
           <p v-if="auth.deletion" class="deletion-note" role="status">
             Request {{ auth.deletion.status }} · dijadwalkan
@@ -109,7 +118,7 @@
     <Dialog
       v-model:open="deleteDialogOpen"
       title="Hapus akun ini?"
-      description="Akun akan dinonaktifkan dan data mengikuti masa tenggang penghapusan. Anda akan keluar dari sesi ini."
+      description="Akun langsung nonaktif dan tidak bisa diaktifkan lagi dari aplikasi. Data dan login dihapus permanen setelah 30 hari."
       tone="danger"
       confirm-label="Ajukan penghapusan"
       :loading="deleting"

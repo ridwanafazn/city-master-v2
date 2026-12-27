@@ -1,7 +1,7 @@
 # JYMZ project status
 
 Last updated: **2026-12-27**  
-Branch: `feat/m5-1-stabilization`  
+Branch: `feat/m5-2-account-safety`  
 Scope decision: **M5.1 → M5.2 → M5.3 (optional); M6 and M7 stay deferred**.
 
 ## 1. Status summary
@@ -9,8 +9,8 @@ Scope decision: **M5.1 → M5.2 → M5.3 (optional); M6 and M7 stay deferred**.
 | Area | Status |
 |---|---|
 | Product milestones M0–M5 | ✅ Complete |
-| M5.1 — Stabilization | 🔄 In progress: code ready, not merged or deployed |
-| M5.2 — Account completeness & training safety | 📋 Planned |
+| M5.1 — Stabilization | ✅ Merged & deployed; three follow-ups open |
+| M5.2 — Account completeness & training safety | 🔄 In progress: code ready, not merged or deployed |
 | M5.3 — Convenience | 📋 Optional |
 | M6 — Collaboration | ⏸ Deferred indefinitely |
 | M7 — Release hardening | ⏸ Deferred indefinitely |
@@ -25,7 +25,7 @@ Scope decision: **M5.1 → M5.2 → M5.3 (optional); M6 and M7 stay deferred**.
 | Handover | ✅ Documented in [`handover.md`](handover.md) |
 
 M6 and M7 are intentionally deferred until further notice. They are not
-required for the current product scope. The active workstream is M5.1; see
+required for the current product scope. The active workstream is M5.2; see
 [section 7](#7-next-workstream).
 
 ## 2. Completed milestones
@@ -71,7 +71,12 @@ Deployment targets:
   `knee` injuries. Fixed in backend PR `ridwanafazn/fitness-rs-api#9`, together
   with the CI that had been red on `main`.
 - Started M5.1 on `feat/m5-1-stabilization` branches in both repositories.
-  Nothing from M5.1 is merged or deployed yet.
+  Merged through backend PRs `#9` and `#10` and frontend PR `#1`.
+- Deployed M5.1: Railway deployment `3641b3bd` (commit `aa60f2a`) and Cloudflare
+  Pages deployment `787192c6` (commit `0c72d6d`). Roll back to `110567c8` and
+  `82be0184`. The public flow, sign-in guard and `/metrics` were checked live.
+- Built M5.2 on `feat/m5-2-account-safety` branches in both repositories.
+  Nothing from M5.2 is merged or deployed yet.
 - The first E2E run found that between about 1024 and 1400 px the "Catat set"
   button was covered by the session notes panel. Fixed in `WorkoutDetailView.vue`.
 
@@ -160,15 +165,13 @@ Deployment targets:
 
 1. Railway Free sleeps after idle. First request may be slow; this is accepted
    for now and must be handled in the UI as a wake/loading state.
-2. Until backend PR `#9` is deployed, plans with a cardio day (`knee` injury or
-   BMI ≥ 25) can return `422 plan_invalid`. The frontend surfaces an actionable
-   message.
-3. Progress aggregates rebuild on read. Until M5.1 is deployed, parallel
-   progress/insights requests can hit a unique constraint, so the frontend
-   serializes them.
+2. Injury limits per movement are a conservative heuristic and have not been
+   reviewed by a trainer. Plans saved before M5.2 keep their exercises until the
+   user swaps them or creates a new plan.
+3. Progress aggregates rebuild on read, one request at a time per user.
 4. M5 test data is small (two completed sessions), so charts and pagination are
    lightly exercised.
-5. No admin triage UI for safety reports.
+5. An account deletion request cannot be cancelled from the app.
 6. No user-facing feedback history.
 7. The banner source and final assets are currently documentation files, not
    part of the app bundle.
@@ -195,11 +198,11 @@ production deploy, not full M7 hardening.
 UI/UX v2 is complete and deployed. The order from here is M5.1, M5.2, then
 M5.3 if it is still wanted.
 
-### M5.1 — Stabilization (in progress)
+### M5.1 — Stabilization (deployed)
 
 Goal: what already exists works reliably and stays that way.
 
-- [x] Plans with cardio days can be saved; backend CI repaired (PR `#9`, open).
+- [x] Plans with cardio days can be saved; backend CI repaired (PR `#9`).
 - [x] `/metrics` needs `METRICS_TOKEN` in production, otherwise `404`.
 - [x] Parallel progress requests no longer conflict; tested on real Postgres.
 - [x] Local development uses the Neon branch `dev`, separate from production.
@@ -207,19 +210,26 @@ Goal: what already exists works reliably and stays that way.
       and the public flow, against the real backend.
 - [x] "Catat set" is clickable at every tested width from 390 to 1600 px.
 - [x] Vulnerable frontend packages updated; stale backend docs corrected.
-- [ ] Merge the M5.1 branches and confirm CI is green on GitHub.
-- [ ] Deploy backend and frontend, then verify saving a cardio plan in production.
+- [x] M5.1 branches merged with green CI on GitHub.
+- [x] Backend and frontend deployed.
+- [ ] Save a cardio plan and log a set in production with a real account.
 - [ ] Retire the old Render service, which is still live.
 - [ ] Review the four open Dependabot PRs after the CI fix is on `main`.
 
-### M5.2 — Account completeness & training safety (planned)
+### M5.2 — Account completeness & training safety (code ready)
 
-- [ ] Password reset.
-- [ ] A job that really deletes accounts after the 30-day grace period. Today
-      only the request is recorded.
-- [ ] Injury limits per movement, for example no running or jumping with a
-      `knee` injury. Today injuries only exclude body parts.
-- [ ] A simple admin page for safety reports.
+- [x] Password reset at `/auth/reset-password`, linked from the sign-in page.
+- [x] Accounts are really deleted after the 30-day grace period, including the
+      Neon Auth login. Off until `ACCOUNT_PURGE_ENABLED=true`.
+- [x] Injury limits per movement, for example no running or jumping with a
+      `knee` injury.
+- [x] Admin page for safety reports at `/app/admin/safety`.
+- [ ] Merge the backend first, then the frontend: its E2E suite uses backend `main`.
+- [ ] Deploy both. Run `scripts/purge_accounts.py --dry-run` against production
+      before setting `ACCOUNT_PURGE_ENABLED=true`.
+- [ ] Reset a real password once in production to confirm the email arrives.
+- [ ] Grant the first admin with `scripts/grant_admin.py <user-id>`.
+- [ ] Have a qualified trainer review `app/domain/movement_limits.py`.
 
 ### M5.3 — Convenience (optional)
 

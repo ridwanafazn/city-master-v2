@@ -11,7 +11,10 @@ const API_URL = 'http://127.0.0.1:8099'
 const backendDir = resolve(process.env.E2E_BACKEND_DIR ?? '../jymz-hardening')
 const venvPython = join(backendDir, '.venv/Scripts/python.exe')
 const python = process.env.E2E_PYTHON ?? (existsSync(venvPython) ? venvPython : 'python')
-const database = join(mkdtempSync(join(tmpdir(), 'jymz-e2e-')), 'e2e.db').replaceAll('\\', '/')
+// Workers load this file again, so share one path through the environment.
+process.env.E2E_DATABASE_URL ??= `sqlite+pysqlite:///${join(mkdtempSync(join(tmpdir(), 'jymz-e2e-')), 'e2e.db').replaceAll('\\', '/')}`
+process.env.E2E_BACKEND_DIR = backendDir
+process.env.E2E_PYTHON = python
 
 export default defineConfig({
   testDir: './e2e',
@@ -29,7 +32,7 @@ export default defineConfig({
       env: {
         ENVIRONMENT: 'test',
         // A throwaway SQLite file. Never the DATABASE_URL of the shell.
-        DATABASE_URL: `sqlite+pysqlite:///${database}`,
+        DATABASE_URL: process.env.E2E_DATABASE_URL,
         DB_AUTO_CREATE: 'true',
         CORS_ORIGINS: WEB_URL,
         RATE_LIMIT_ENABLED: 'false',

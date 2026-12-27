@@ -1,27 +1,10 @@
 import { expect, test } from '@playwright/test'
 import { fakeNeonAuth } from './auth'
+import { createPlan, signUp } from './steps'
 
 test('a new user signs up, creates a plan, trains and sees progress', async ({ page }) => {
-  await fakeNeonAuth(page)
-
-  await page.goto('/auth/sign-up')
-  await page.getByLabel('Nama tampilan').fill('Budi')
-  await page.getByLabel('Email').fill('budi@example.com')
-  await page.getByLabel('Password').fill('rahasia-123')
-  await page.getByRole('button', { name: 'Buat akun' }).click()
-
-  await expect(page.getByRole('heading', { name: 'Siapkan profil' })).toBeVisible()
-  for (const step of ['Equipment', 'Cedera', 'Consent', 'Review']) {
-    await page.getByRole('button', { name: 'Lanjut' }).click()
-    await expect(page.getByRole('heading', { name: step, exact: true, level: 2 })).toBeVisible()
-  }
-  await page.getByRole('button', { name: 'Simpan profil' }).click()
-  await expect(page).toHaveURL(/\/app\/account/)
-
-  await page.goto('/app/plans/new')
-  await page.getByLabel('Nama plan').fill('Plan E2E')
-  await page.getByRole('button', { name: 'Generate plan' }).click()
-  await expect(page.getByRole('heading', { name: 'Plan E2E', level: 1 })).toBeVisible()
+  await signUp(page, 'budi')
+  await createPlan(page, 'Plan E2E')
 
   await page.getByRole('button', { name: 'Mulai sesi' }).first().click()
   await expect(page).toHaveURL(/\/app\/workouts\/.+/)

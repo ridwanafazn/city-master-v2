@@ -260,6 +260,49 @@ const useAuthStoreInternal = defineStore('auth', {
       }
     },
 
+    /** Succeeds for unknown emails too, so it never reveals who has an account. */
+    async requestPasswordReset(email: string): Promise<boolean> {
+      return this.runPasswordAction(
+        () =>
+          authClient.requestPasswordReset({
+            email,
+            redirectTo: `${window.location.origin}/auth/reset-password`,
+          }),
+        'Gagal mengirim tautan reset. Coba lagi.',
+      )
+    },
+
+    async resetPassword(token: string, newPassword: string): Promise<boolean> {
+      const ok = await this.runPasswordAction(
+        () => authClient.resetPassword({ token, newPassword }),
+        'Gagal menyimpan password. Coba lagi.',
+      )
+      // The Neon client reports a used or expired link as a "session token" error.
+      if (this.error?.toLowerCase().includes('token')) {
+        this.error = 'Tautan reset tidak valid atau sudah kedaluwarsa. Minta tautan baru.'
+      }
+      return ok
+    },
+
+    async runPasswordAction(
+      action: () => Promise<{ error: unknown }>,
+      fallback: string,
+    ): Promise<boolean> {
+      if (!isAuthConfigured) {
+        this.error = 'VITE_NEON_AUTH_URL belum dikonfigurasi.'
+        return false
+      }
+      this.error = null
+      try {
+        const { error } = await action()
+        if (error) this.error = mapAuthError(error, fallback)
+        return !error
+      } catch (error) {
+        this.error = mapAuthError(error, fallback)
+        return false
+      }
+    },
+
     async signOut(): Promise<void> {
       try {
         await authClient.signOut()
