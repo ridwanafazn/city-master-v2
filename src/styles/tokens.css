@@ -1,44 +1,41 @@
 /* JYMZ design tokens. The rules behind them are in DESIGN.md. */
 
 @font-face {
-  font-family: 'Hanken Grotesk';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 100 700;
   font-display: swap;
-  src: url('/fonts/hanken-grotesk-latin.woff2') format('woff2');
+  src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2');
 }
 
-/* --------------------------------------------------------------------------
-   Palette
-   Signal #D9480F is an accent/fill color, not a body-text color on paper
-   (4.01:1). Signal Strong #C2410C is the AA-safe text/CTA variant (4.83:1 on
-   paper, 5.18:1 on white). Success ink is darkened for text on success bg.
-   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'IBM Plex Sans Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-condensed-700-latin.woff2') format('woff2');
+}
 
 :root {
   color-scheme: light;
 
-  --color-paper: #f8f7f4;
-  --color-ink: #14160f;
-  --color-muted: #5a5e4e;
-  --color-line: #d9ded1;
-  --color-surface: #f1f2ec;
+  --color-paper: #ffffff;
+  --color-ink: #15171a;
+  --color-muted: #5b5e60;
+  --color-line: #e3e3df;
+  --color-surface: #f3f3f0;
   --color-surface-raised: #ffffff;
-  --color-signal: #d9480f;
-  --color-signal-strong: #c2410c;
-  --color-signal-hover: #9a3412;
-  --color-signal-wash: #fdf0e8;
-  --color-signal-ink: #ffffff;
-  --color-data: #2563eb;
-  --color-data-wash: #eaf1fe;
-  --color-success: #4d7c0f;
-  --color-success-ink: #3f6212;
-  --color-success-bg: #e8f5e1;
+  --color-signal: #ff6a2b;
+  --color-signal-strong: #c43e0a;
+  --color-ink-hover: #34383d;
+  --color-data: #2f66f0;
+  --color-success-ink: #35600f;
+  --color-success-bg: #e6f4d1;
   --color-danger: #b42318;
-  --color-danger-bg: #fef3f2;
-  --color-warning: #b45309;
-  --color-warning-bg: #fef6e7;
-  --color-focus: rgba(194, 65, 12, 0.38);
+  --color-danger-hover: #8f1c13;
+  --color-danger-bg: #fdeae7;
+  --color-warning: #8a4b00;
+  --color-warning-bg: #ffefc7;
 
   /* Semantic aliases used by components. */
   --bg: var(--color-paper);
@@ -51,24 +48,25 @@
      Typography
      ------------------------------------------------------------------------ */
 
-  --font-body: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system,
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', sans-serif;
+  --font-display: 'IBM Plex Sans Condensed', 'Arial Narrow', var(--font-body);
 
-  --text-display: clamp(2rem, 1.4rem + 2.6vw, 3rem);
-  --text-h1: clamp(1.75rem, 1.55rem + 0.9vw, 2.25rem);
-  --text-h2: 1.375rem;
-  --text-h3: 1.125rem;
+  --text-display: clamp(3.25rem, 2rem + 5.4vw, 6.5rem);
+  --text-h1: clamp(2.625rem, 2.1rem + 2.2vw, 4rem);
+  --text-h2: clamp(1.875rem, 1.7rem + 0.7vw, 2.25rem);
+  --text-h3: 1.5rem;
   --text-body: 1rem;
   --text-body-lg: 1.125rem;
   --text-small: 0.9375rem;
   --text-label: 0.875rem;
 
-  --leading-tight: 1.15;
-  --leading-snug: 1.25;
+  --leading-tight: 0.98;
+  --leading-snug: 1.1;
   --leading-normal: 1.5;
-  --leading-relaxed: 1.65;
+  --leading-relaxed: 1.5;
 
-  --tracking-tight: -0.01em;
+  --tracking-tight: -0.015em;
 
   /* ------------------------------------------------------------------------
      8pt spacing scale
@@ -88,13 +86,11 @@
      Shape, elevation, motion
      ------------------------------------------------------------------------ */
 
-  --radius-card: 12px;
-  --radius-control: 10px;
+  --radius-card: 24px;
+  --radius-control: 14px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 2px rgba(20, 22, 15, 0.06);
-  --shadow-raised: 0 8px 24px rgba(20, 22, 15, 0.08);
-  --shadow-focus: 0 0 0 3px var(--color-focus);
+  --shadow-raised: 0 12px 40px rgba(21, 23, 26, 0.18);
 
   --motion-fast: 160ms;
   --motion-base: 200ms;
@@ -106,10 +102,8 @@
      Layout and layers
      ------------------------------------------------------------------------ */
 
-  --content-max: 1240px;
+  --content-max: 1312px;
   --measure: 68ch;
-  --rule-strong: 1px solid var(--color-ink);
-  --rule: 1px solid var(--color-line);
   --gutter-mobile: 16px;
   --gutter-desktop: 32px;
   --touch-target: 44px;
@@ -119,6 +113,13 @@
   --z-sheet: 50;
   --z-toast: 60;
 }
+
+/* One colour per training day. Days past the fifth start over. */
+.tone-1 { --tone: #ff6a2b; --on-tone: #15171a; }
+.tone-2 { --tone: #2f66f0; --on-tone: #ffffff; }
+.tone-3 { --tone: #a4d65e; --on-tone: #15171a; }
+.tone-4 { --tone: #ffc93c; --on-tone: #15171a; }
+.tone-5 { --tone: #8fd0f5; --on-tone: #15171a; }
 
 .type-data,
 .tabular-nums {
@@ -138,12 +139,12 @@
 }
 
 .ui-v2-scope ::selection {
-  background: var(--color-signal-strong);
-  color: var(--color-signal-ink);
+  background: var(--color-signal);
+  color: var(--color-ink);
 }
 
 .ui-v2-scope :where(input, textarea) {
-  caret-color: var(--color-signal-strong);
+  caret-color: var(--color-ink);
 }
 
 .ui-v2-scope :where(a) {
@@ -166,17 +167,18 @@
 }
 
 .ui-v2-scope ::-webkit-scrollbar-thumb:hover {
-  background: #b9c0ae;
+  background: var(--color-muted);
 }
 
 .ui-v2-scope :where(h1, h2, h3, h4) {
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
 }
 
 .ui-v2-scope :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 

@@ -1,394 +1,278 @@
 <template>
-  <div class="workout-page">
-    <header class="page-head">
-      <div class="page-head__copy">
-        <RouterLink to="/app/workouts" class="back-link">
-          <ArrowLeft :size="15" aria-hidden="true" />
-          Riwayat sesi
-        </RouterLink>
-        <div class="title-row">
-          <h1>{{ workout ? sessionTitle(workout.title) : 'Sesi' }}</h1>
-          <Badge
-            v-if="workout"
-            :variant="workout.status === 'in_progress' ? 'signal' : 'success'"
-          >
-            {{ statusLabel }}
-          </Badge>
-        </div>
-        <p v-if="workout" class="page-meta">
-          {{ focusLabel(workout.focus) }}, {{ workout.exercises.length }} latihan
-        </p>
-      </div>
-
-      <div class="page-actions">
-        <AppButton
-          v-if="workoutStore.pendingCount"
-          variant="secondary"
-          :loading="workoutStore.syncing"
-          @click="syncNow"
-        >
-          Kirim {{ workoutStore.pendingCount }} perubahan
-        </AppButton>
-        <AppButton
-          v-if="workout?.status === 'in_progress'"
-          :disabled="workoutStore.saving"
-          @click="completeSheetOpen = true"
-        >
-          <Check :size="16" aria-hidden="true" />
-          Selesaikan sesi
-        </AppButton>
-      </div>
-    </header>
-
-    <div v-if="workoutStore.offline || workoutStore.pendingCount" class="offline-banner" role="status">
-      <div>
-        <strong>{{ workoutStore.offline ? 'Anda sedang offline' : 'Ada perubahan yang belum terkirim' }}</strong>
-        <p>{{ workoutStore.pendingCount }} perubahan tersimpan di perangkat ini.</p>
-      </div>
-      <AppButton variant="secondary" size="sm" :loading="workoutStore.syncing" @click="syncNow">
-        Kirim sekarang
-      </AppButton>
-    </div>
-
-    <p v-if="workoutStore.error" class="inline-error" role="alert">{{ workoutStore.error }}</p>
-    <p v-if="workoutStore.notice" class="inline-notice" role="status">{{ workoutStore.notice }}</p>
-
-    <div v-if="workoutStore.loadingWorkout && !workout" class="detail-loading" aria-busy="true">
-      <Skeleton width="36%" height="1.5rem" />
-      <Skeleton :lines="4" height="0.75rem" />
+  <div class="page workout">
+    <div v-if="workoutStore.loadingWorkout && !workout" aria-busy="true">
+      <Skeleton height="420px" />
     </div>
 
     <template v-else-if="workout">
-      <div v-if="restRunning" class="rest-bar" role="status" aria-live="polite">
-        <div class="rest-bar__copy">
-          <TimerReset :size="18" aria-hidden="true" />
-          <div>
-            <span class="type-data">Istirahat</span>
-            <strong>{{ restLabel }}</strong>
+      <header class="stage" :class="dayTone(workout.day_number)">
+        <div class="stage__bar">
+          <RouterLink to="/app/workouts" class="stage__back">
+            <PhArrowLeft :size="22" aria-hidden="true" />
+            <span>Riwayat sesi</span>
+          </RouterLink>
+          <h1>{{ sessionTitle(workout.title) }}</h1>
+          <AppButton
+            v-if="isInProgress"
+            size="sm"
+            :disabled="workoutStore.saving"
+            @click="completeSheetOpen = true"
+          >
+            Selesaikan sesi
+          </AppButton>
+          <span v-else class="stage__status">{{ statusLabel }}</span>
+        </div>
+
+        <div v-if="activeExercise" class="stage__body">
+          <ExerciseFigure :key="activeExercise.exercise_id" eager :src="activeExercise.exercise_image" class="stage__figure" />
+          <div class="stage__copy">
+            <h2>{{ exerciseName(activeExercise.exercise_name) }}</h2>
+            <p>{{ [bodyPartLabel(activeExercise.body_part), ...activeExercise.equipment.map(equipmentLabel)].join(', ') }}</p>
+            <AppButton
+              v-if="isInProgress"
+              variant="secondary"
+              size="sm"
+              class="stage__swap"
+              @click="openSubstitute(activeExercise)"
+            >
+              <PhArrowsClockwise :size="18" aria-hidden="true" />
+              <span>Ganti latihan</span>
+            </AppButton>
           </div>
         </div>
-        <div class="rest-bar__track" aria-hidden="true">
-          <span :style="{ width: `${restPercent}%` }" />
+
+        <nav class="stage__moves" aria-label="Latihan dalam sesi">
+          <button
+            v-for="(exercise, index) in workout.exercises"
+            :key="exercise.id"
+            type="button"
+            :aria-label="`${index + 1}, ${exerciseName(exercise.exercise_name)}, ${exercise.sets.length} set`"
+            :aria-current="activeExerciseId === exercise.id ? 'step' : undefined"
+            @click="activeExerciseId = exercise.id"
+          >
+            <PhCheck v-if="exercise.sets.length && activeExerciseId !== exercise.id" :size="20" aria-hidden="true" />
+            <template v-else>{{ index + 1 }}</template>
+          </button>
+        </nav>
+      </header>
+
+      <div v-if="workoutStore.offline || workoutStore.pendingCount" class="note note--warn pending" role="status">
+        <div>
+          <strong>{{ workoutStore.offline ? 'Anda sedang offline' : 'Ada perubahan yang belum terkirim' }}</strong>
+          <p>{{ workoutStore.pendingCount }} perubahan tersimpan di perangkat ini.</p>
         </div>
-        <div class="rest-bar__actions">
-          <AppButton variant="ghost" size="sm" @click="addRest(30)">Tambah 30 detik</AppButton>
-          <AppButton variant="secondary" size="sm" @click="stopRest">Lewati</AppButton>
-        </div>
+        <AppButton size="sm" :loading="workoutStore.syncing" @click="syncNow">Kirim sekarang</AppButton>
       </div>
+      <p v-if="workoutStore.error" class="note note--error" role="alert">{{ workoutStore.error }}</p>
+      <p v-if="workoutStore.notice" class="note note--ok" role="status">{{ workoutStore.notice }}</p>
 
-      <div class="workout-layout" :class="{ 'is-done': workout.status === 'completed' }">
-        <div class="workout-main">
-          <section class="exercise-stack" aria-label="Latihan dalam sesi">
-            <article
-              v-for="(exercise, index) in workout.exercises"
-              :key="exercise.id"
-              class="exercise-block"
-            >
-              <button
-                type="button"
-                class="exercise-head"
-                :aria-expanded="activeExerciseId === exercise.id"
-                :aria-controls="`exercise-body-${exercise.id}`"
-                @click="toggleExercise(exercise.id)"
-              >
-                <span class="exercise-index type-data">{{ index + 1 }}</span>
-                <span class="exercise-head__copy">
-                  <strong>{{ exerciseName(exercise.exercise_name) }}</strong>
-                  <small>
-                    {{ bodyPartLabel(exercise.body_part) }}, {{ exercise.sets.length }} set
-                  </small>
-                </span>
-                <ChevronUp v-if="activeExerciseId === exercise.id" :size="18" aria-hidden="true" />
-                <ChevronDown v-else :size="18" aria-hidden="true" />
-              </button>
+      <div class="split">
+        <div v-if="activeExercise" class="log">
+          <div v-if="restRunning" class="rest" role="timer" aria-label="Istirahat">
+            <PhTimer :size="28" aria-hidden="true" />
+            <strong>{{ restLabel }}</strong>
+            <span class="rest__copy">Istirahat</span>
+            <AppButton variant="ghost" size="sm" aria-label="Tambah 30 detik" @click="addRest(30)">
+              <PhPlus :size="16" aria-hidden="true" />
+              30 detik
+            </AppButton>
+            <AppButton variant="ghost" size="sm" @click="stopRest">Lewati</AppButton>
+            <span class="rest__track" aria-hidden="true"><span :style="{ transform: `scaleX(${restPercent / 100})` }" /></span>
+          </div>
 
-              <div
-                v-if="activeExerciseId === exercise.id"
-                :id="`exercise-body-${exercise.id}`"
-                class="exercise-body"
-              >
-                <div class="exercise-tools">
-                  <span class="type-data">
-                    {{ exercise.sets.length }} set tercatat
-                  </span>
-                  <AppButton
-                    v-if="workout.status === 'in_progress'"
-                    variant="ghost"
-                    size="sm"
-                    @click="openSubstitute(exercise)"
-                  >
-                    <RefreshCw :size="15" aria-hidden="true" />
-                    Ganti latihan
-                  </AppButton>
-                </div>
+          <form v-if="isInProgress" class="editor" @submit.prevent="addSet(activeExercise)">
+            <p class="editor__title">
+              Set {{ nextSetNumber(activeExercise) }}<template v-if="lastSet">, sebelumnya {{ setLabel(lastSet) }}</template>
+            </p>
 
-                <div class="set-table-scroll">
-                  <table class="set-table">
-                    <caption class="sr-only">
-                      Set untuk {{ exerciseName(exercise.exercise_name) }}
-                    </caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Set</th>
-                        <th scope="col">Repetisi</th>
-                        <th scope="col">Beban</th>
-                        <th scope="col">RPE</th>
-                        <th scope="col">Catatan</th>
-                        <th scope="col">Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr v-for="set in exercise.sets" :key="set.id">
-                        <td>{{ set.set_number }}</td>
-                        <template v-if="editingSetId === set.id">
-                          <td>
-                            <input
-                              v-model.number="editDraft.reps"
-                              type="number"
-                              min="0"
-                              class="set-cell-input"
-                              :aria-label="`Repetisi set ${set.set_number}`"
-                            />
-                          </td>
-                          <td>
-                            <input
-                              v-model.number="editDraft.weight_kg"
-                              type="number"
-                              min="0"
-                              step="0.5"
-                              class="set-cell-input"
-                              :aria-label="`Beban set ${set.set_number}`"
-                            />
-                          </td>
-                          <td>
-                            <input
-                              v-model.number="editDraft.rpe"
-                              type="number"
-                              min="1"
-                              max="10"
-                              step="0.5"
-                              class="set-cell-input"
-                              :aria-label="`RPE set ${set.set_number}`"
-                            />
-                          </td>
-                          <td>
-                            <input
-                              v-model.trim="editDraft.notes"
-                              type="text"
-                              class="set-cell-input"
-                              :aria-label="`Catatan set ${set.set_number}`"
-                            />
-                          </td>
-                          <td>
-                            <div class="row-actions">
-                              <AppButton size="sm" @click="saveEdit(set)">Simpan</AppButton>
-                              <AppButton size="sm" variant="ghost" @click="editingSetId = null">
-                                Batal
-                              </AppButton>
-                            </div>
-                          </td>
-                        </template>
-                        <template v-else>
-                          <td>{{ set.reps ?? '-' }}</td>
-                          <td>{{ set.weight_kg != null ? `${set.weight_kg} kg` : '-' }}</td>
-                          <td>{{ set.rpe ?? '-' }}</td>
-                          <td class="set-notes">{{ set.notes || '-' }}</td>
-                          <td>
-                            <div v-if="workout.status === 'in_progress'" class="row-actions">
-                              <template v-if="confirmingSetId === set.id">
-                                <AppButton size="sm" variant="danger" @click="deleteSet(set)">
-                                  Hapus?
-                                </AppButton>
-                                <AppButton size="sm" variant="ghost" @click="confirmingSetId = null">
-                                  Batal
-                                </AppButton>
-                              </template>
-                              <template v-else>
-                                <IconButton label="Edit set" variant="secondary" size="sm" @click="startEdit(set)">
-                                  <Pencil :size="15" />
-                                </IconButton>
-                                <IconButton
-                                  label="Hapus set"
-                                  variant="danger"
-                                  size="sm"
-                                  @click="confirmingSetId = set.id"
-                                >
-                                  <Trash2 :size="15" />
-                                </IconButton>
-                              </template>
-                            </div>
-                            <span v-else class="type-data muted">-</span>
-                          </td>
-                        </template>
-                      </tr>
-                      <tr v-if="!exercise.sets.length">
-                        <td colspan="6" class="empty-sets">Belum ada set.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <form
-                  v-if="workout.status === 'in_progress'"
-                  class="set-editor"
-                  @submit.prevent="addSet(exercise)"
-                >
-                  <div class="stepper-field">
-                    <label :for="`reps-${exercise.id}`">Repetisi</label>
-                    <div class="stepper">
-                      <IconButton label="Kurangi repetisi" variant="secondary" size="sm" @click="adjustDraft('reps', -1)">
-                        <Minus :size="15" />
-                      </IconButton>
-                      <input
-                        :id="`reps-${exercise.id}`"
-                        v-model.number="draftFor(exercise.id).reps"
-                        type="number"
-                        min="0"
-                        inputmode="numeric"
-                      />
-                      <IconButton label="Tambah repetisi" variant="secondary" size="sm" @click="adjustDraft('reps', 1)">
-                        <Plus :size="15" />
-                      </IconButton>
-                    </div>
-                  </div>
-
-                  <div class="stepper-field">
-                    <label :for="`weight-${exercise.id}`">Beban dalam kg</label>
-                    <div class="stepper">
-                      <IconButton label="Kurangi beban" variant="secondary" size="sm" @click="adjustDraft('weight_kg', -2.5, 0)">
-                        <Minus :size="15" />
-                      </IconButton>
-                      <input
-                        :id="`weight-${exercise.id}`"
-                        v-model.number="draftFor(exercise.id).weight_kg"
-                        type="number"
-                        min="0"
-                        step="0.5"
-                        inputmode="decimal"
-                      />
-                      <IconButton label="Tambah beban" variant="secondary" size="sm" @click="adjustDraft('weight_kg', 2.5, 0)">
-                        <Plus :size="15" />
-                      </IconButton>
-                    </div>
-                  </div>
-
-                  <div class="rpe-field" role="group" aria-label="Tingkat usaha RPE">
-                    <span>Tingkat usaha RPE, 10 paling berat</span>
-                    <div class="rpe-options">
-                      <Chip
-                        v-for="value in [6, 7, 8, 9, 10]"
-                        :key="value"
-                        :selected="draftFor(exercise.id).rpe === value"
-                        @toggle="toggleRpe(exercise.id, value)"
-                      >
-                        {{ value }}
-                      </Chip>
-                    </div>
-                  </div>
-
-                  <div class="set-editor__actions">
-                    <button
-                      type="button"
-                      class="notes-toggle"
-                      @click="notesVisible = !notesVisible"
-                    >
-                      {{ notesVisible ? 'Sembunyikan catatan' : 'Tambah catatan' }}
-                    </button>
-                    <AppButton type="submit" :loading="workoutStore.saving">
-                      Catat set
-                      <Plus :size="16" aria-hidden="true" />
-                    </AppButton>
-                  </div>
-
-                  <textarea
-                    v-if="notesVisible"
-                    v-model.trim="draftFor(exercise.id).notes"
-                    class="ui-v2-control set-notes-input"
-                    rows="2"
-                    :aria-label="`Catatan set untuk ${exerciseName(exercise.exercise_name)}`"
-                    placeholder="Contoh repetisi terakhir terasa berat"
+            <div class="steppers">
+              <div class="stepper">
+                <label :for="`weight-${activeExercise.id}`">Beban dalam kg</label>
+                <div>
+                  <IconButton label="Kurangi beban" variant="solid" size="lg" @click="adjustDraft('weight_kg', -2.5, 0)">
+                    <PhMinus :size="24" />
+                  </IconButton>
+                  <input
+                    :id="`weight-${activeExercise.id}`"
+                    v-model.number="draftFor(activeExercise.id).weight_kg"
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    inputmode="decimal"
                   />
-                </form>
+                  <IconButton label="Tambah beban" variant="solid" size="lg" @click="adjustDraft('weight_kg', 2.5, 0)">
+                    <PhPlus :size="24" />
+                  </IconButton>
+                </div>
               </div>
-            </article>
-          </section>
 
-          <section v-if="workout.status === 'completed'" class="feedback-section" aria-labelledby="feedback-title">
-            <h2 id="feedback-title">Masukan dan keamanan</h2>
-            <div class="feedback-grid">
-              <FeedbackForm
-                :plan-id="workout.plan_id"
-                :workout-id="workout.id"
-                title="Masukan sesi"
-              />
-              <SafetyReportForm
-                v-if="safetyExercises.length"
-                :plan-id="workout.plan_id"
-                :workout-id="workout.id"
-                :exercises="safetyExercises"
-              />
+              <div class="stepper">
+                <label :for="`reps-${activeExercise.id}`">Repetisi</label>
+                <div>
+                  <IconButton label="Kurangi repetisi" variant="solid" size="lg" @click="adjustDraft('reps', -1)">
+                    <PhMinus :size="24" />
+                  </IconButton>
+                  <input
+                    :id="`reps-${activeExercise.id}`"
+                    v-model.number="draftFor(activeExercise.id).reps"
+                    type="number"
+                    min="0"
+                    inputmode="numeric"
+                  />
+                  <IconButton label="Tambah repetisi" variant="solid" size="lg" @click="adjustDraft('reps', 1)">
+                    <PhPlus :size="24" />
+                  </IconButton>
+                </div>
+              </div>
             </div>
+
+            <div class="effort" role="group" aria-label="Tingkat usaha RPE">
+              <span>Tingkat usaha RPE, 10 paling berat</span>
+              <div class="effort__row">
+                <Chip
+                  v-for="value in [6, 7, 8, 9, 10]"
+                  :key="value"
+                  :selected="draftFor(activeExercise.id).rpe === value"
+                  @toggle="toggleRpe(activeExercise.id, value)"
+                >
+                  {{ value }}
+                </Chip>
+              </div>
+            </div>
+
+            <textarea
+              v-if="notesVisible"
+              v-model.trim="draftFor(activeExercise.id).notes"
+              class="ui-v2-control"
+              rows="2"
+              :aria-label="`Catatan set untuk ${exerciseName(activeExercise.exercise_name)}`"
+              placeholder="Contoh repetisi terakhir terasa berat"
+            />
+
+            <div class="editor__actions">
+              <AppButton type="submit" size="lg" :loading="workoutStore.saving">
+                <PhCheck v-if="!workoutStore.saving" :size="22" aria-hidden="true" />
+                Catat set
+              </AppButton>
+              <AppButton variant="ghost" size="lg" @click="notesVisible = !notesVisible">
+                {{ notesVisible ? 'Sembunyikan catatan' : 'Tambah catatan' }}
+              </AppButton>
+            </div>
+          </form>
+
+          <section :aria-label="`Set untuk ${exerciseName(activeExercise.exercise_name)}`">
+            <p class="sets__count">
+              {{ activeExercise.sets.length ? `${activeExercise.sets.length} set tercatat` : 'Belum ada set tercatat' }}
+            </p>
+            <ol class="sets">
+              <li v-for="set in activeExercise.sets" :key="set.id">
+                <form v-if="editingSetId === set.id" class="set-edit" @submit.prevent="saveEdit(set)">
+                  <label>
+                    Beban
+                    <input v-model.number="editDraft.weight_kg" type="number" min="0" step="0.5" class="ui-v2-control" :aria-label="`Beban set ${set.set_number}`" />
+                  </label>
+                  <label>
+                    Kali
+                    <input v-model.number="editDraft.reps" type="number" min="0" class="ui-v2-control" :aria-label="`Repetisi set ${set.set_number}`" />
+                  </label>
+                  <label>
+                    RPE
+                    <input v-model.number="editDraft.rpe" type="number" min="1" max="10" step="0.5" class="ui-v2-control" :aria-label="`RPE set ${set.set_number}`" />
+                  </label>
+                  <label class="set-edit__notes">
+                    Catatan
+                    <input v-model.trim="editDraft.notes" type="text" class="ui-v2-control" :aria-label="`Catatan set ${set.set_number}`" />
+                  </label>
+                  <div class="set-edit__actions">
+                    <AppButton type="submit" size="sm">Simpan</AppButton>
+                    <AppButton size="sm" variant="ghost" @click="editingSetId = null">Batal</AppButton>
+                  </div>
+                </form>
+                <template v-else>
+                  <span class="sets__number" aria-hidden="true">{{ set.set_number }}</span>
+                  <span class="sets__copy">
+                    <strong>{{ setLabel(set) }}</strong>
+                    <span v-if="set.rpe || set.notes">{{ [set.rpe ? `RPE ${set.rpe}` : '', set.notes].filter(Boolean).join(', ') }}</span>
+                  </span>
+                  <span v-if="isInProgress" class="sets__actions">
+                    <template v-if="confirmingSetId === set.id">
+                      <AppButton size="sm" variant="danger" @click="deleteSet(set)">Hapus</AppButton>
+                      <AppButton size="sm" variant="ghost" @click="confirmingSetId = null">Batal</AppButton>
+                    </template>
+                    <template v-else>
+                      <IconButton :label="`Ubah set ${set.set_number}`" @click="startEdit(set)">
+                        <PhPencilSimple :size="20" />
+                      </IconButton>
+                      <IconButton :label="`Hapus set ${set.set_number}`" @click="confirmingSetId = set.id">
+                        <PhTrash :size="20" />
+                      </IconButton>
+                    </template>
+                  </span>
+                </template>
+              </li>
+            </ol>
           </section>
         </div>
 
-        <aside class="workout-rail">
-          <section class="rail-block" aria-labelledby="session-summary-title">
-            <h2 id="session-summary-title">Ringkasan</h2>
-            <dl class="rail-list">
+        <aside class="stack stack--tight">
+          <section aria-labelledby="session-summary-title">
+            <div class="section-head"><h2 id="session-summary-title">Ringkasan</h2></div>
+            <dl class="facts">
               <div><dt>Durasi</dt><dd>{{ elapsedLabel }}</dd></div>
               <div><dt>Set</dt><dd>{{ workout.total_sets }}</dd></div>
-              <div><dt>Repetisi</dt><dd>{{ workout.total_reps }}</dd></div>
+              <div><dt>Total repetisi</dt><dd>{{ workout.total_reps }}</dd></div>
               <div><dt>Total beban</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
             </dl>
           </section>
-
-          <details class="rail-block" open>
-            <summary>Catatan sesi</summary>
+          <div v-if="isInProgress" class="session-notes">
             <AppTextarea
               v-model="notes"
               label="Catatan sesi"
-              :rows="4"
+              :rows="3"
               placeholder="Catatan untuk sesi berikutnya"
             />
-            <AppButton
-              v-if="workout.status === 'in_progress'"
-              variant="secondary"
-              size="sm"
-              class="notes-save"
-              :disabled="workoutStore.saving"
-              @click="saveNotes"
-            >
+            <AppButton variant="secondary" size="sm" :disabled="workoutStore.saving" @click="saveNotes">
               Simpan catatan
             </AppButton>
-          </details>
+          </div>
+          <p v-else-if="workout.notes" class="note">{{ workout.notes }}</p>
         </aside>
       </div>
+
+      <section v-if="workout.status === 'completed'" aria-labelledby="feedback-title">
+        <div class="section-head"><h2 id="feedback-title">Masukan dan keamanan</h2></div>
+        <div class="feedback-grid">
+          <FeedbackForm :plan-id="workout.plan_id" :workout-id="workout.id" title="Masukan sesi" />
+          <SafetyReportForm
+            v-if="safetyExercises.length"
+            :plan-id="workout.plan_id"
+            :workout-id="workout.id"
+            :exercises="safetyExercises"
+          />
+        </div>
+      </section>
     </template>
 
-    <Sheet
-      v-model:open="completeSheetOpen"
-      title="Selesaikan sesi"
-    >
+    <ErrorState
+      v-else
+      title="Sesi tidak bisa dimuat"
+      :message="workoutStore.error || 'Sesi ini tidak ditemukan.'"
+      @retry="workoutStore.load(workoutId)"
+    />
+
+    <Sheet v-model:open="completeSheetOpen" title="Selesaikan sesi">
       <template v-if="workout">
-        <dl class="sheet-summary">
+        <dl class="facts">
           <div><dt>Set</dt><dd>{{ workout.total_sets }}</dd></div>
-          <div><dt>Repetisi</dt><dd>{{ workout.total_reps }}</dd></div>
+          <div><dt>Total repetisi</dt><dd>{{ workout.total_reps }}</dd></div>
           <div><dt>Total beban</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
           <div><dt>Durasi</dt><dd>{{ elapsedLabel }}</dd></div>
         </dl>
-        <AppTextarea
-          v-model="notes"
-          label="Catatan sesi"
-          :rows="3"
-        />
+        <AppTextarea v-model="notes" label="Catatan sesi" :rows="3" />
       </template>
       <template #footer>
-        <AppButton block :loading="workoutStore.saving" @click="confirmComplete">
-          Simpan sesi
-        </AppButton>
-        <AppButton variant="ghost" block @click="completeSheetOpen = false">
-          Kembali
-        </AppButton>
+        <AppButton block size="lg" :loading="workoutStore.saving" @click="confirmComplete">Simpan sesi</AppButton>
+        <AppButton variant="ghost" block @click="completeSheetOpen = false">Kembali</AppButton>
       </template>
     </Sheet>
 
@@ -397,17 +281,16 @@
       title="Ganti latihan"
       description="Pilihan ini sesuai dengan fokus sesi dan cedera di profil Anda."
     >
-      <div v-if="loadingCandidates" class="candidate-loading" aria-busy="true">
-        <Skeleton :lines="3" height="0.75rem" />
-      </div>
-      <p v-else-if="!candidates.length" class="rail-copy">
-        Tidak ada pengganti yang aman untuk alat Anda.
-      </p>
-      <ul v-else class="candidate-list">
+      <div v-if="loadingCandidates" aria-busy="true"><Skeleton :lines="3" height="72px" /></div>
+      <p v-else-if="!candidates.length" class="hint">Tidak ada pengganti yang aman untuk alat Anda.</p>
+      <ul v-else class="candidates">
         <li v-for="candidate in candidates" :key="String(candidate.exercise_id)">
-          <button type="button" class="candidate-row" @click="chooseSubstitute(String(candidate.exercise_id))">
-            <span>{{ exerciseName(candidate.exercise_name) }}</span>
-            <small>{{ [bodyPartLabel(candidate.body_part), ...candidate.equipment.map(equipmentLabel)].join(', ') }}</small>
+          <button type="button" @click="chooseSubstitute(String(candidate.exercise_id))">
+            <ExerciseFigure :src="candidate.exercise_image" class="candidates__figure" />
+            <span>
+              <strong>{{ exerciseName(candidate.exercise_name) }}</strong>
+              <span>{{ [bodyPartLabel(candidate.body_part), ...candidate.equipment.map(equipmentLabel)].join(', ') }}</span>
+            </span>
           </button>
         </li>
       </ul>
@@ -419,27 +302,27 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
-  ArrowLeft,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Minus,
-  Pencil,
-  Plus,
-  RefreshCw,
-  TimerReset,
-  Trash2,
-} from '@lucide/vue'
+  PhArrowLeft,
+  PhCheck,
+  PhMinus,
+  PhPencilSimple,
+  PhPlus,
+  PhArrowsClockwise,
+  PhTimer,
+  PhTrash,
+} from '@phosphor-icons/vue'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import AppTextarea from '../../components/ui-v2/AppTextarea.vue'
-import Badge from '../../components/ui-v2/Badge.vue'
+import ErrorState from '../../components/ui-v2/ErrorState.vue'
+import ExerciseFigure from '../../components/plans/ExerciseFigure.vue'
 import Chip from '../../components/ui-v2/Chip.vue'
 import IconButton from '../../components/ui-v2/IconButton.vue'
 import Sheet from '../../components/ui-v2/Sheet.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import FeedbackForm from '../../components/feedback/FeedbackForm.vue'
 import SafetyReportForm from '../../components/feedback/SafetyReportForm.vue'
-import { bodyPartLabel, exerciseName, focusLabel, sessionTitle } from '../../lib/planOptions'
+import { dayTone } from '../../lib/dayTone'
+import { bodyPartLabel, exerciseName, sessionTitle } from '../../lib/planOptions'
 import { equipmentLabel } from '../../lib/profileOptions'
 import { fitnessService } from '../../api/fitnessService'
 import { useProfileStore } from '../../stores/profileStore'
@@ -563,8 +446,11 @@ function toggleRpe(exerciseId: string, value: number) {
   draft.rpe = draft.rpe === value ? null : value
 }
 
-function toggleExercise(exerciseId: string) {
-  activeExerciseId.value = activeExerciseId.value === exerciseId ? null : exerciseId
+const lastSet = computed(() => activeExercise.value?.sets.filter((set) => !set.deleted_at).at(-1))
+
+function setLabel(set: SetLog): string {
+  const reps = `${set.reps ?? 0} kali`
+  return set.weight_kg ? `${reps} ${set.weight_kg.toLocaleString('id-ID')} kg` : reps
 }
 
 function nextSetNumber(exercise: WorkoutExercise): number {
@@ -727,7 +613,9 @@ onMounted(async () => {
   notes.value = workoutStore.workout?.notes ?? ''
   ensureDrafts()
   activeExerciseId.value =
-    workoutStore.workout?.exercises.find((exercise) => !exercise.sets.length)?.id ??
+    (isInProgress.value
+      ? workout.value?.exercises.find((exercise) => !exercise.sets.length)?.id
+      : undefined) ??
     workoutStore.workout?.exercises[0]?.id ??
     null
   workoutStore.refreshPending(workoutId.value)
@@ -746,582 +634,469 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.workout-page {
+.stage {
+  padding: 18px 28px 24px;
+  border-radius: var(--radius-card);
+  background: var(--tone);
+  color: var(--on-tone);
+}
+
+.stage__bar {
   display: grid;
-  gap: var(--space-5);
-}
-
-.page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-5);
-}
-
-.page-head__copy h1 {
-  max-width: 20ch;
-  margin: 6px 0 0;
-  font-size: var(--text-h1);
-  line-height: var(--leading-tight);
-}
-
-.title-row {
-  display: flex;
-  flex-wrap: wrap;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
 }
 
-.page-meta {
-  margin: 8px 0 0;
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
+.stage__bar > :last-child {
+  justify-self: end;
 }
 
-.back-link {
+.stage__bar h1 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.stage__back {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  min-width: var(--touch-target);
   min-height: var(--touch-target);
-  color: var(--color-muted);
-  font-size: var(--text-small);
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  color: inherit;
   font-weight: 600;
   text-decoration: none;
 }
 
-.back-link:hover {
-  color: var(--color-ink);
+.stage__status {
+  font-weight: 600;
 }
 
-.page-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.offline-banner {
-  display: flex;
+.stage__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 16px;
-  border: 1px solid #f2d9b2;
-  border-radius: var(--radius-card);
-  background: var(--color-warning-bg);
+  gap: 32px;
+  padding: 8px 0 20px;
 }
 
-.offline-banner strong {
-  font-size: var(--text-small);
+.stage__figure {
+  height: 320px;
+  order: 2;
 }
 
-.offline-banner p {
-  margin: 3px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-}
-
-.inline-error,
-.inline-notice {
+.stage__copy h2 {
   margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius-control);
-  font-size: var(--text-small);
-  line-height: 1.45;
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
 }
 
-.inline-error {
-  border: 1px solid #f7d1cd;
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
+.stage__copy p {
+  margin: 12px 0 0;
+  font-weight: 500;
 }
 
-.inline-notice {
-  border: 1px solid #cfe6bf;
-  background: var(--color-success-bg);
-  color: var(--color-success-ink);
+.stage__swap {
+  margin-top: 20px;
 }
 
-.detail-loading {
-  display: grid;
-  gap: 12px;
-}
-
-.rest-bar {
-  position: sticky;
-  top: 12px;
-  z-index: 15;
-  display: grid;
-  grid-template-columns: auto minmax(80px, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-paper);
-  box-shadow: var(--shadow-card);
-}
-
-.rest-bar__copy {
+.stage__moves {
   display: flex;
-  align-items: center;
   gap: 8px;
 }
 
-.rest-bar__copy div {
+.stage__moves button {
   display: grid;
-  gap: 1px;
-}
-
-.rest-bar__copy span {
-  color: var(--color-muted);
-  font-size: var(--text-label);
-}
-
-.rest-bar__copy strong {
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.rest-bar__track {
-  height: 6px;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-}
-
-.rest-bar__track span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--color-signal-strong);
-  transition: width 1s linear;
-}
-
-.rest-bar__actions {
-  display: flex;
-  gap: 6px;
-}
-
-.workout-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.55fr);
-  gap: 40px;
-  align-items: start;
-}
-
-.workout-main {
   min-width: 0;
-}
-
-.exercise-stack {
-  border-top: 1px solid var(--color-line);
-}
-
-.exercise-block {
-  border-bottom: 1px solid var(--color-line);
-}
-
-.exercise-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 14px 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-ink);
-  cursor: pointer;
-  text-align: left;
-}
-
-.exercise-head:focus-visible {
-  outline: 2px solid var(--color-signal-strong);
-  outline-offset: 2px;
-}
-
-.exercise-index {
-  display: inline-grid;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 auto;
+  max-width: 72px;
+  height: 48px;
+  flex: 1 1 0;
   place-items: center;
-  border: 1px solid var(--color-line);
-  border-radius: 50%;
-  color: var(--color-muted);
-  font-size: var(--text-label);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--text-body-lg);
+  font-weight: 600;
 }
 
-.exercise-head__copy {
-  display: grid;
-  min-width: 0;
-  flex: 1 1 auto;
-  gap: 3px;
+.stage__moves button[aria-current] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: #ffffff;
 }
 
-.exercise-head__copy strong {
-  font-size: 1.0625rem;
-}
-
-.exercise-head__copy small {
-  overflow: hidden;
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.exercise-body {
-  padding: 0 0 18px 40px;
-}
-
-.exercise-tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 0 6px;
-}
-
-.set-table-scroll {
-  overflow-x: auto;
-}
-
-.set-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.set-table th {
-  padding: 8px 10px 8px 0;
-  border-bottom: 1px solid var(--color-line);
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-  font-weight: 500;
-  text-align: left;
-}
-
-.set-table td {
-  padding: 10px 10px 10px 0;
-  border-bottom: 1px solid var(--color-line);
-  font-size: var(--text-small);
-  font-variant-numeric: tabular-nums;
-}
-
-.set-table td:last-child,
-.set-table th:last-child {
-  padding-right: 0;
-  text-align: right;
-}
-
-.set-notes {
-  max-width: 180px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.set-cell-input {
-  width: 100%;
-  min-width: 56px;
-  min-height: var(--touch-target);
-  padding: 6px 8px;
-  border: 1px solid var(--color-line);
-  border-radius: 8px;
-  background: var(--color-surface-raised);
-  color: var(--color-ink);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-small);
-}
-
-.row-actions {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.empty-sets {
-  color: var(--color-muted);
-  text-align: center;
-}
-
-.set-editor {
+.pending {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  align-items: end;
-  margin-top: 16px;
-}
-
-.stepper-field {
-  display: grid;
-  flex: 0 0 160px;
-  gap: 5px;
-}
-
-.stepper-field label,
-.rpe-field > span {
-  color: var(--color-muted);
-  font-size: var(--text-label);
-}
-
-.stepper {
-  display: grid;
-  grid-template-columns: 44px minmax(48px, 1fr) 44px;
-  gap: 4px;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
 }
 
-.stepper input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 4px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-raised);
-  color: var(--color-ink);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-body);
-  text-align: center;
-}
-
-.rpe-field {
+.log {
   display: grid;
-  gap: 5px;
+  min-width: 0;
+  gap: 28px;
 }
 
-.rpe-options {
+.rest {
+  position: relative;
   display: flex;
-  flex-wrap: nowrap;
-  gap: 4px;
-}
-
-.rpe-options :deep(.ui-chip) {
-  min-width: 44px;
-  padding: 0 8px;
-}
-
-.set-editor__actions {
-  display: flex;
-  margin-left: auto;
   align-items: center;
   gap: 10px;
+  overflow: hidden;
+  padding: 14px 14px 18px 20px;
+  border-radius: 20px;
+  background: var(--color-ink);
+  color: #ffffff;
 }
 
-.notes-toggle {
+.rest strong {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.rest :deep(.ui-btn) {
   white-space: nowrap;
-  min-height: var(--touch-target);
-  border: 0;
-  background: transparent;
-  color: var(--color-muted);
-  cursor: pointer;
-  font-size: var(--text-label);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
 }
 
-.set-notes-input {
-  grid-column: 1 / -1;
-  min-height: 80px;
+.rest__copy {
+  margin-right: auto;
 }
 
-.workout-rail {
+.rest__track {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+}
+
+.rest__track span {
+  display: block;
+  height: 100%;
+  background: var(--color-signal);
+  transform-origin: left;
+  transition: transform 1s linear;
+}
+
+.editor {
   display: grid;
   gap: 24px;
 }
 
-.rail-block {
-  border-top: 1px solid var(--color-line);
-  padding-top: 10px;
-}
-
-.rail-block h2,
-.rail-block summary {
-  margin: 0 0 8px;
-  font-size: var(--text-h3);
-  font-weight: 700;
-}
-
-.rail-block summary {
-  cursor: pointer;
-}
-
-.rail-list {
+.editor__title {
   margin: 0;
+  font-size: var(--text-body-lg);
+  font-weight: 600;
 }
 
-.rail-list div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.rail-list dt {
-  color: var(--color-muted);
-  font-size: var(--text-label);
-}
-
-.rail-list dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-  text-align: right;
-}
-
-.rail-copy {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  line-height: 1.5;
-}
-
-.notes-save {
-  margin-top: 8px;
-}
-
-.feedback-section {
+.steppers {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 48px;
+}
+
+.stepper label {
+  display: block;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.stepper > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stepper input {
+  width: 100%;
+  min-width: 0;
+  height: 84px;
+  border: 0;
+  border-radius: var(--radius-control);
+  appearance: textfield;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+  text-align: center;
+}
+
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.effort {
+  display: grid;
+  gap: 10px;
+}
+
+.effort > span,
+.sets__count {
+  color: var(--color-muted);
+}
+
+.effort__row {
+  display: flex;
+  gap: 8px;
+}
+
+.effort__row > * {
+  flex: 1 1 0;
+  justify-content: center;
+  padding: 8px 4px;
+}
+
+.editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editor__actions > :first-child {
+  flex: 1 1 260px;
+}
+
+.sets__count {
+  margin: 0;
+}
+
+.sets {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sets li {
+  display: flex;
+  align-items: center;
   gap: 16px;
-  margin-top: 40px;
-  padding-top: 20px;
+  padding: 10px 0;
   border-top: 1px solid var(--color-line);
 }
 
-.feedback-section h2 {
-  margin: 0;
-  font-size: var(--text-h3);
+.sets__number {
+  width: 28px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sets__copy {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sets__copy strong {
+  font-size: var(--text-body-lg);
+  font-weight: 600;
+}
+
+.sets__copy span {
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.sets__actions {
+  display: flex;
+}
+
+.set-edit {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.set-edit label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.set-edit__notes,
+.set-edit__actions {
+  grid-column: 1 / -1;
+}
+
+.set-edit__actions,
+.session-notes {
+  display: flex;
+  gap: 8px;
+}
+
+.session-notes {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stack--tight {
+  gap: 28px;
 }
 
 .feedback-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 16px;
-}
-
-.candidate-loading {
-  display: grid;
   gap: 12px;
 }
 
-.candidate-list {
+.candidates {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.candidate-row {
-  display: grid;
-  gap: 3px;
+.candidates button {
+  display: flex;
   width: 100%;
-  min-height: var(--touch-target);
-  padding: 10px 0;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
   border: 0;
-  border-bottom: 1px solid var(--color-line);
   background: transparent;
   color: var(--color-ink);
   cursor: pointer;
   text-align: left;
 }
 
-.candidate-row:hover {
+.candidates__figure {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 auto;
+  padding: 6px;
+  border-radius: 18px;
   background: var(--color-surface);
 }
 
-.candidate-row span {
+.candidates button:hover .candidates__figure {
+  background: var(--color-line);
+}
+
+.candidates button > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.candidates strong {
   font-weight: 600;
 }
 
-.candidate-row small {
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-}
-
-.sheet-summary {
-  margin: 0 0 16px;
-}
-
-.sheet-summary div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.sheet-summary dt {
+.candidates span span {
   color: var(--color-muted);
 }
 
-.sheet-summary dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.muted {
-  color: var(--color-muted);
-}
-
-@media (max-width: 1023px) {
-  .rest-bar {
-    top: 68px;
+@media (max-width: 767px) {
+  /* The stage runs to the edges of the phone. */
+  .stage {
+    margin: 0 calc(var(--gutter-mobile) * -1);
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 20px 20px;
+    border-radius: 0 0 32px 32px;
   }
 
-  .workout-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .stage__back span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
 
-  .is-done .workout-rail {
-    order: -1;
+  .stage__bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
-  .feedback-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 900px) {
-  .page-head {
-    flex-direction: column;
-    align-items: flex-start;
+  .stage__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 4px 0 18px;
   }
 
-  .exercise-body {
-    padding-left: 0;
+  .stage__figure {
+    height: 172px;
+    order: 0;
   }
 
-  .set-editor {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .stage__copy {
+    position: relative;
+    padding-right: 60px;
   }
 
-  .rpe-field,
-  .set-editor__actions {
-    grid-column: 1 / -1;
+  .stage__copy h2 {
+    font-size: 2.25rem;
   }
 
-  .set-editor__actions {
-    margin-left: 0;
+  .stage__copy p {
+    margin-top: 6px;
   }
 
-  .rpe-options {
-    flex-wrap: wrap;
+  /* Icon only here. The label stays for screen readers. */
+  .stage__swap {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
   }
 
-  .rest-bar {
-    grid-template-columns: 1fr auto;
+  .stage__swap span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
 
-  .rest-bar__track {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .workout {
+    gap: 18px;
+  }
+
+  .log {
+    gap: 18px;
+  }
+
+  .editor {
+    gap: 16px;
+  }
+
+  .steppers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .stepper input {
+    height: 64px;
+    font-size: 3.75rem;
+  }
+
+  .rest__copy {
+    font-size: 0;
+  }
+
+  .rest {
+    gap: 6px;
   }
 }
 </style>

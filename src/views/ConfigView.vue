@@ -1,27 +1,30 @@
 <template>
   <div class="ui-v2-scope public-page">
     <header class="public-top">
-      <RouterLink to="/" class="public-brand">JYMZ</RouterLink>
-      <div class="public-top__actions">
-        <RouterLink to="/auth/sign-in" class="text-link">Masuk</RouterLink>
-      </div>
+      <RouterLink to="/" class="brand">JYMZ</RouterLink>
+      <RouterLink to="/auth/sign-in" class="text-link">Masuk</RouterLink>
     </header>
 
-    <main class="config-main">
-      <header class="config-head">
-        <h1>Buat program latihan mingguan</h1>
-        <p>
-          Isi data tubuh, hari latihan, dan bagian yang cedera. Program langsung
-          jadi dan Anda belum perlu membuat akun.
-        </p>
+    <main class="public-main">
+      <header class="opening tone-1">
+        <div>
+          <h1>Buat program latihan mingguan</h1>
+          <p>
+            Isi data tubuh, hari latihan, dan bagian yang cedera. Program langsung
+            jadi dan Anda belum perlu membuat akun.
+          </p>
+        </div>
+        <ExerciseFigure eager :fallback="false" :src="OPENING_FIGURE" class="opening__figure" />
       </header>
 
-      <p v-if="localError" class="inline-error" role="alert">{{ localError }}</p>
+      <p v-if="localError" class="note note--error" role="alert">{{ localError }}</p>
 
-      <form class="config-layout" novalidate @submit.prevent="startEngine">
-        <div class="config-form">
-          <section class="form-block" aria-labelledby="biometrics-title">
-            <h2 id="biometrics-title">Data tubuh</h2>
+      <form class="split config" novalidate @submit.prevent="startEngine">
+        <div class="stack">
+          <DaysPicker v-model="store.userProfile.available_days" />
+
+          <section aria-labelledby="biometrics-title">
+            <div class="section-head"><h2 id="biometrics-title">Data tubuh</h2></div>
             <div class="form-grid">
               <AppSelect
                 v-model="store.userProfile.gender"
@@ -51,58 +54,41 @@
                 :error="weightError"
               />
             </div>
+          </section>
 
-            <div class="days-row">
-              <span class="field-title">Hari latihan per minggu</span>
-              <SegmentedControl v-model="daysModel" label="Hari latihan per minggu" :options="dayOptions" />
+          <section aria-labelledby="injury-title">
+            <div class="section-head"><h2 id="injury-title">Cedera</h2></div>
+            <p class="hint">Latihan untuk bagian ini tidak akan dipilih.</p>
+            <div class="chip-grid">
+              <Chip
+                v-for="part in BODY_PART_OPTIONS"
+                :key="`injury-${part}`"
+                :selected="store.userProfile.injuries.includes(part)"
+                @toggle="toggle(store.userProfile.injuries, part)"
+              >
+                {{ bodyPartLabel(part) }}
+              </Chip>
             </div>
           </section>
 
-          <section class="form-block" aria-labelledby="constraints-title">
-            <h2 id="constraints-title">Bagian tubuh</h2>
-
-            <div class="chip-section">
-              <div class="chip-section__head">
-                <h3>Cedera</h3>
-              </div>
-              <p class="form-hint">Latihan untuk bagian ini tidak akan dipilih.</p>
-              <div class="chip-grid">
-                <Chip
-                  v-for="part in BODY_PART_OPTIONS"
-                  :key="`injury-${part}`"
-                  :selected="store.userProfile.injuries.includes(part)"
-                  @toggle="toggle(store.userProfile.injuries, part)"
-                >
-                  {{ bodyPartLabel(part) }}
-                </Chip>
-              </div>
-            </div>
-
-            <div class="chip-section">
-              <div class="chip-section__head">
-                <h3>Prioritas</h3>
-              </div>
-              <p class="form-hint">Boleh dikosongkan.</p>
-              <div class="chip-grid">
-                <Chip
-                  v-for="part in BODY_PART_OPTIONS"
-                  :key="`focus-${part}`"
-                  :selected="store.userProfile.preferred_body_part.includes(part)"
-                  @toggle="toggle(store.userProfile.preferred_body_part, part)"
-                >
-                  {{ bodyPartLabel(part) }}
-                </Chip>
-              </div>
+          <section aria-labelledby="focus-title">
+            <div class="section-head"><h2 id="focus-title">Prioritas</h2></div>
+            <p class="hint">Boleh dikosongkan.</p>
+            <div class="chip-grid">
+              <Chip
+                v-for="part in BODY_PART_OPTIONS"
+                :key="`focus-${part}`"
+                :selected="store.userProfile.preferred_body_part.includes(part)"
+                @toggle="toggle(store.userProfile.preferred_body_part, part)"
+              >
+                {{ bodyPartLabel(part) }}
+              </Chip>
             </div>
           </section>
 
-          <section class="form-block" aria-labelledby="equipment-title">
-            <div class="chip-section__head">
-              <h2 id="equipment-title">Alat</h2>
-            </div>
-            <p class="form-lede">
-              Kosongkan jika semua alat tersedia.
-            </p>
+          <section aria-labelledby="equipment-title">
+            <div class="section-head"><h2 id="equipment-title">Alat</h2></div>
+            <p class="hint">Kosongkan jika semua alat tersedia.</p>
             <div class="chip-grid">
               <Chip
                 v-for="item in EQUIPMENT_OPTIONS"
@@ -116,21 +102,19 @@
           </section>
         </div>
 
-        <aside class="config-rail">
-          <div class="run-panel">
-            <h2>Ringkasan</h2>
-            <dl class="rail-list">
-              <div><dt>BMI</dt><dd>{{ bmiText }}</dd></div>
-              <div><dt>Hari</dt><dd>{{ store.userProfile.available_days }}</dd></div>
-              <div><dt>Cedera</dt><dd>{{ listText(store.userProfile.injuries, 'Tidak ada') }}</dd></div>
-              <div><dt>Prioritas</dt><dd>{{ listText(store.userProfile.preferred_body_part, 'Otomatis') }}</dd></div>
-              <div><dt>Alat</dt><dd>{{ store.userProfile.preferred_equipment.length ? `${store.userProfile.preferred_equipment.length} dipilih` : 'Semua' }}</dd></div>
-            </dl>
-            <AppButton type="submit" block size="lg" :loading="store.isProcessing">
-              Buat program
-              <ArrowRight :size="18" aria-hidden="true" />
-            </AppButton>
-          </div>
+        <aside class="block config__summary">
+          <h2>Ringkasan</h2>
+          <dl class="facts">
+            <div><dt>BMI</dt><dd>{{ bmiText }}</dd></div>
+            <div><dt>Hari</dt><dd>{{ store.userProfile.available_days }}</dd></div>
+            <div><dt>Cedera</dt><dd>{{ listText(store.userProfile.injuries, 'Tidak ada') }}</dd></div>
+            <div><dt>Prioritas</dt><dd>{{ listText(store.userProfile.preferred_body_part, 'Otomatis') }}</dd></div>
+            <div><dt>Alat</dt><dd>{{ store.userProfile.preferred_equipment.length ? `${store.userProfile.preferred_equipment.length} dipilih` : 'Semua' }}</dd></div>
+          </dl>
+          <AppButton type="submit" block size="lg" :loading="store.isProcessing">
+            Buat program
+            <PhArrowRight :size="20" aria-hidden="true" />
+          </AppButton>
         </aside>
       </form>
     </main>
@@ -140,28 +124,23 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowRight } from '@lucide/vue'
+import { PhArrowRight } from '@phosphor-icons/vue'
 import AppButton from '../components/ui-v2/AppButton.vue'
 import AppInput from '../components/ui-v2/AppInput.vue'
 import AppSelect from '../components/ui-v2/AppSelect.vue'
 import Chip from '../components/ui-v2/Chip.vue'
-import SegmentedControl from '../components/ui-v2/SegmentedControl.vue'
+import DaysPicker from '../components/plans/DaysPicker.vue'
+import ExerciseFigure from '../components/plans/ExerciseFigure.vue'
+import { OPENING_FIGURE } from '../lib/figures'
 import { bmiLabel, BODY_PART_OPTIONS, bodyPartLabel } from '../lib/planOptions'
 import { EQUIPMENT_OPTIONS, equipmentLabel, GENDER_OPTIONS } from '../lib/profileOptions'
 import { useFitnessStore } from '../stores/fitnessStore'
-import type { UiOption } from '../components/ui-v2'
 
 const router = useRouter()
 const store = useFitnessStore()
 const localError = ref('')
 const heightError = ref('')
 const weightError = ref('')
-
-
-const dayOptions: UiOption[] = [1, 2, 3, 4, 5].map((days) => ({
-  value: String(days),
-  label: `${days} hari`,
-}))
 
 const heightModel = computed({
   get: () => String(store.userProfile.height_cm),
@@ -173,12 +152,6 @@ const weightModel = computed({
   get: () => String(store.userProfile.weight_kg),
   set: (value: string) => {
     store.userProfile.weight_kg = Number(value)
-  },
-})
-const daysModel = computed({
-  get: () => String(store.userProfile.available_days),
-  set: (value: string) => {
-    store.userProfile.available_days = Number(value)
   },
 })
 
@@ -234,249 +207,98 @@ function startEngine() {
 </script>
 
 <style scoped>
-.public-page {
-  min-height: 100vh;
-  background: var(--color-paper);
-  color: var(--color-ink);
+.opening {
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+  padding: 40px 44px;
+  border-radius: var(--radius-card);
+  background: var(--tone);
+  color: var(--on-tone);
 }
 
-.public-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: 20px var(--gutter-mobile);
-  border-bottom: 1px solid var(--color-line);
+.opening > div {
+  max-width: 62%;
 }
 
-.public-brand {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  color: var(--color-ink);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-
-.public-top__actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.public-top__actions .type-data {
-  color: var(--color-muted);
-  font-size: var(--text-label);
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--touch-target);
-  min-height: var(--touch-target);
-  color: var(--color-signal-strong);
-  font-size: var(--text-small);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.config-main {
-  display: grid;
-  gap: 32px;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: 40px var(--gutter-mobile) 64px;
-}
-
-.config-head h1 {
-  max-width: 18ch;
+.opening h1 {
+  max-width: 11ch;
   margin: 0;
   font-size: var(--text-display);
-  text-wrap: balance;
+  line-height: 0.92;
 }
 
-.config-head p {
-  max-width: 58ch;
-  margin: 12px 0 0;
-  color: var(--color-muted);
+.opening p {
+  max-width: 44ch;
+  margin: 24px 0 0;
   font-size: var(--text-body-lg);
 }
 
-.config-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
-  gap: 48px;
-  align-items: start;
+.opening__figure {
+  position: absolute;
+  right: 40px;
+  bottom: 24px;
+  width: 38%;
+  height: calc(100% - 48px);
 }
 
-.config-form {
-  display: grid;
-  gap: 32px;
+.config {
+  margin-top: 40px;
 }
 
-.form-block {
-  display: grid;
-  gap: 14px;
-  padding-top: 18px;
-  border-top: 1px solid var(--color-line);
+.config__summary {
+  position: sticky;
+  top: 20px;
 }
 
-.form-block h2 {
-  margin: 0;
-  font-size: var(--text-h2);
-}
-
-.form-lede {
-  max-width: 62ch;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  line-height: var(--leading-relaxed);
+.config__summary .facts {
+  margin-bottom: 20px;
 }
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-.days-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 8px;
-}
-
-.field-title {
-  font-size: var(--text-small);
-  font-weight: 600;
-}
-
-.form-hint {
-  margin: 3px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-label);
-  line-height: 1.45;
-}
-
-.chip-section {
-  display: grid;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.chip-section__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.chip-section h3,
-.chip-section__head h2 {
-  margin: 0;
-  font-size: var(--text-h3);
-}
-
-.chip-section__head span {
-  color: var(--color-muted);
-  font-size: var(--text-label);
-}
-
-.chip-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.config-rail {
-  position: sticky;
-  top: 24px;
-}
-
-.run-panel {
-  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  padding: 20px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
 }
 
-.run-panel h2 {
-  margin: 0;
-  font-size: var(--text-h3);
+.hint + .chip-grid {
+  margin-top: 14px;
 }
 
-.rail-list {
-  margin: 0;
-}
-
-.rail-list div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.rail-list dt {
-  color: var(--color-muted);
-  font-size: var(--text-label);
-}
-
-.rail-list dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-  text-align: right;
-}
-
-.inline-error {
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #f7d1cd;
-  border-radius: var(--radius-control);
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-  font-size: var(--text-small);
-}
-
-@media (min-width: 641px) {
-  .public-top,
-  .config-main {
-    padding-left: var(--gutter-desktop);
-    padding-right: var(--gutter-desktop);
-  }
-}
-
-@media (max-width: 900px) {
-  .config-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .config-rail {
+@media (max-width: 960px) {
+  .config__summary {
     position: static;
   }
 }
 
-@media (max-width: 620px) {
-  .form-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 767px) {
+  .opening {
+    min-height: 0;
+    padding: 24px 22px 22px;
   }
 
-  .days-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+  .opening > div {
+    max-width: 100%;
+  }
+
+  .opening p {
+    margin-top: 14px;
+    font-size: var(--text-body);
+  }
+
+  .opening__figure {
+    position: static;
+    width: 100%;
+    height: 190px;
+    margin-top: 12px;
+  }
+
+  .config {
+    margin-top: 32px;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

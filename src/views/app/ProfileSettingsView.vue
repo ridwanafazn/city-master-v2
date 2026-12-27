@@ -1,32 +1,32 @@
 <template>
-  <div class="profile-page">
+  <div class="page">
     <header class="page-head">
-      <div class="page-head__copy">
+      <div>
         <h1>Profil latihan</h1>
         <p>
           Program berikutnya disusun dari data ini.
         </p>
       </div>
-      <div class="page-head__actions">
+      <div class="page-actions">
         <AppButton variant="secondary" @click="router.push('/app/account')">
           Akun
         </AppButton>
       </div>
     </header>
 
-    <p v-if="notice" class="inline-notice" role="status">{{ notice }}</p>
-    <p v-if="localError || profileStore.error" class="inline-error" role="alert">
+    <p v-if="notice" class="note note--ok" role="status">{{ notice }}</p>
+    <p v-if="localError || profileStore.error" class="note note--error" role="alert">
       {{ localError || profileStore.error }}
     </p>
 
-    <div v-if="profileStore.loading" class="profile-loading" aria-busy="true">
+    <div v-if="profileStore.loading" class="stack" aria-busy="true">
       <Skeleton width="42%" height="1.5rem" />
       <Skeleton :lines="4" height="0.75rem" />
     </div>
 
-    <div v-else class="profile-layout">
-      <div class="profile-main">
-        <section class="profile-section" aria-labelledby="profile-identity-title">
+    <div v-else class="split">
+      <div class="stack">
+        <section aria-labelledby="profile-identity-title">
           <div class="section-head">
             <h2 id="profile-identity-title">Data tubuh dan tujuan</h2>
           </div>
@@ -36,7 +36,7 @@
           </div>
         </section>
 
-        <section class="profile-section" aria-labelledby="profile-equipment-title">
+        <section aria-labelledby="profile-equipment-title">
           <div class="section-head">
             <h2 id="profile-equipment-title">Alat</h2>
             <span class="type-data">{{ draftEquipment.length }} dipilih</span>
@@ -47,7 +47,7 @@
           </div>
         </section>
 
-        <section class="profile-section" aria-labelledby="profile-injuries-title">
+        <section aria-labelledby="profile-injuries-title">
           <div class="section-head">
             <h2 id="profile-injuries-title">Cedera</h2>
             <span class="type-data">{{ draftInjuries.length }} dipilih</span>
@@ -58,7 +58,7 @@
           />
           <p
             v-if="!consentDraft.health_data_processing && draftInjuries.length"
-            class="inline-warning"
+            class="note note--warn"
             role="status"
           >
             Simpan izin data kesehatan lebih dulu.
@@ -74,12 +74,12 @@
           </div>
         </section>
 
-        <section class="profile-section" aria-labelledby="profile-consent-title">
+        <section aria-labelledby="profile-consent-title">
           <div class="section-head">
             <h2 id="profile-consent-title">Izin data</h2>
           </div>
           <ConsentPanel v-model="consentDraft" :policy-version="profileStore.policyVersion" />
-          <p v-if="revokingHealthWithInjuries" class="inline-warning" role="status">
+          <p v-if="revokingHealthWithInjuries" class="note note--warn" role="status">
             Mencabut izin data kesehatan akan menghapus cedera yang tersimpan.
           </p>
           <div class="section-actions">
@@ -94,17 +94,16 @@
         </section>
       </div>
 
-      <aside class="profile-rail">
-        <section class="rail-block" aria-labelledby="profile-export-title">
+      <aside>
+        <section class="block" aria-labelledby="profile-export-title">
           <h2 id="profile-export-title">Unduh data</h2>
-          <p class="rail-copy">
+          <p class="hint">
             Salinan profil, program, dan catatan latihan Anda dalam format JSON.
           </p>
           <AppButton variant="secondary" :loading="profileStore.saving" @click="exportData">
             Unduh data
           </AppButton>
         </section>
-
       </aside>
     </div>
   </div>
@@ -234,143 +233,20 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.profile-page {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-5);
-}
-
-.page-head__copy h1 {
-  margin: 0;
-  font-size: var(--text-h1);
-  line-height: var(--leading-tight);
-}
-
-.page-head__copy p {
-  max-width: 62ch;
-  margin: 10px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-}
-
-.page-head__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.profile-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
-  gap: 40px;
-  align-items: start;
-}
-
-.profile-main {
-  display: grid;
-  gap: 28px;
-}
-
-.profile-section {
-  padding-top: 16px;
-  border-top: 1px solid var(--color-line);
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.section-head h2 {
-  margin: 0;
-  font-size: var(--text-h3);
-}
-
-.section-head span {
-  color: var(--color-muted);
-}
-
 .section-actions {
-  display: flex;
-  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.block .hint,
+.note {
+  margin: 0 0 16px;
+}
+
+section > .note {
   margin-top: 14px;
 }
 
-.profile-rail {
-  display: grid;
-  gap: 24px;
-}
-
-.rail-block {
-  padding-top: 10px;
-  border-top: 1px solid var(--color-line);
-}
-
-.rail-block h2 {
-  margin: 0 0 8px;
-  font-size: var(--text-h3);
-}
-
-.rail-copy {
-  margin: 0 0 10px;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  line-height: 1.5;
-}
-
-.inline-notice,
-.inline-error,
-.inline-warning {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius-control);
-  font-size: var(--text-small);
-  line-height: 1.45;
-}
-
-.inline-notice {
-  border: 1px solid #cfe6bf;
-  background: var(--color-success-bg);
-  color: var(--color-success-ink);
-}
-
-.inline-error {
-  border: 1px solid #f7d1cd;
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-}
-
-.inline-warning {
-  margin-top: 10px;
-  border: 1px solid #f2d9b2;
-  background: var(--color-warning-bg);
-  color: var(--color-ink);
-}
-
-.profile-loading {
-  display: grid;
-  gap: 12px;
-}
-
-@media (max-width: 960px) {
-  .page-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .profile-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
+.block .ui-btn {
+  background: var(--color-paper);
 }
 </style>

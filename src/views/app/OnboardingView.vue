@@ -1,13 +1,13 @@
 <template>
-  <div class="onboarding-page">
+  <div class="page onboarding">
     <header class="page-head">
-      <div class="page-head__copy">
+      <div>
         <h1>Siapkan profil</h1>
         <p>
           Program disusun dari data ini. Semuanya bisa diubah lagi nanti.
         </p>
       </div>
-      <span class="step-count type-data">Langkah {{ step + 1 }} dari {{ steps.length }}</span>
+      <span class="muted">Langkah {{ step + 1 }} dari {{ steps.length }}</span>
     </header>
 
     <nav class="step-nav" aria-label="Langkah onboarding">
@@ -15,10 +15,7 @@
         <li
           v-for="(item, index) in steps"
           :key="item.key"
-          :class="{
-            'is-active': index === step,
-            'is-done': index < step,
-          }"
+          :class="[dayTone(index + 1), { 'is-on': index <= step, 'is-active': index === step }]"
         >
           <button
             type="button"
@@ -33,12 +30,12 @@
       </ol>
     </nav>
 
-    <p v-if="localError" class="inline-error" role="alert">{{ localError }}</p>
-    <p v-if="profileStore.error" class="inline-error" role="alert">
+    <p v-if="localError" class="note note--error" role="alert">{{ localError }}</p>
+    <p v-if="profileStore.error" class="note note--error" role="alert">
       {{ profileStore.error }}
     </p>
 
-    <div v-if="profileStore.loading" class="onboarding-loading" aria-busy="true">
+    <div v-if="profileStore.loading" class="stack" aria-busy="true">
       <Skeleton width="38%" height="1.5rem" />
       <Skeleton :lines="4" height="0.75rem" />
     </div>
@@ -59,7 +56,7 @@
 
       <section v-else-if="step === 2" class="step-panel" aria-labelledby="step-injuries-title">
         <h2 id="step-injuries-title">Cedera</h2>
-        <p class="step-lede">
+        <p class="hint">
           Pilih area yang cedera atau harus dihindari. Ini bukan diagnosis medis.
         </p>
         <InjuryPicker
@@ -70,7 +67,7 @@
 
       <section v-else-if="step === 3" class="step-panel" aria-labelledby="step-consent-title">
         <h2 id="step-consent-title">Izin data</h2>
-        <p class="step-lede">
+        <p class="hint">
           Pilih data yang boleh dipakai JYMZ.
         </p>
         <ConsentPanel
@@ -79,7 +76,7 @@
         />
         <p
           v-if="draft.injuries.length && !draft.consents.health_data_processing"
-          class="inline-warning"
+          class="note note--warn"
           role="status"
         >
           Anda mencatat cedera. Aktifkan izin data kesehatan untuk melanjutkan.
@@ -88,13 +85,13 @@
 
       <section v-else class="step-panel" aria-labelledby="step-review-title">
         <h2 id="step-review-title">Tinjau</h2>
-        <p class="step-lede">
+        <p class="hint">
           Periksa sekali lagi sebelum disimpan.
         </p>
         <div class="review-grid">
           <section>
             <h3>Profil</h3>
-            <dl class="review-list">
+            <dl class="facts">
               <div><dt>Nama</dt><dd>{{ draft.displayName || 'Belum diisi' }}</dd></div>
               <div><dt>Jenis kelamin</dt><dd>{{ genderLabel(draft.profile.gender) }}</dd></div>
               <div><dt>Tinggi dan berat</dt><dd>{{ draft.profile.height_cm }} cm, {{ draft.profile.weight_kg }} kg</dd></div>
@@ -106,7 +103,7 @@
           </section>
           <section>
             <h3>Alat, cedera, dan izin</h3>
-            <dl class="review-list">
+            <dl class="facts">
               <div><dt>Alat</dt><dd>{{ draft.equipment.length ? draft.equipment.map(equipmentLabel).join(', ') : 'Semua' }}</dd></div>
               <div><dt>Cedera</dt><dd>{{ draft.injuries.length ? draft.injuries.map(injuryLabel).join(', ') : 'Tidak ada' }}</dd></div>
               <div><dt>Data kesehatan</dt><dd>{{ draft.consents.health_data_processing ? 'Aktif' : 'Tidak aktif' }}</dd></div>
@@ -132,7 +129,7 @@
           @click="next"
         >
           Lanjut
-          <ArrowRight :size="16" aria-hidden="true" />
+          <PhArrowRight :size="18" aria-hidden="true" />
         </AppButton>
         <AppButton
           v-else
@@ -150,7 +147,8 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowRight } from '@lucide/vue'
+import { PhArrowRight } from '@phosphor-icons/vue'
+import { dayTone } from '../../lib/dayTone'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import ConsentPanel from '../../components/profile/ConsentPanel.vue'
@@ -301,47 +299,14 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.onboarding-page {
-  display: grid;
-  gap: var(--space-5);
+.onboarding {
   max-width: 980px;
-}
-
-.page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.page-head__copy h1 {
-  margin: 0;
-  font-size: var(--text-h1);
-  line-height: var(--leading-tight);
-}
-
-.page-head__copy p {
-  max-width: 62ch;
-  margin: 10px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-}
-
-.step-count {
-  flex: 0 0 auto;
-  color: var(--color-muted);
-}
-
-.step-nav {
-  min-width: 0;
-  max-width: 100%;
 }
 
 .step-nav ol {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -349,50 +314,38 @@ onMounted(async () => {
 
 .step-nav button {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
   width: 100%;
-  min-height: var(--touch-target);
-  padding: 0 8px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-raised);
+  min-height: 64px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--color-surface);
   color: var(--color-muted);
   cursor: pointer;
-  font-family: var(--font-body);
-  font-size: var(--text-label);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .step-nav button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+  cursor: default;
 }
 
-.step-nav li.is-done button {
-  border-color: #cfe6bf;
-  background: var(--color-success-bg);
-  color: var(--color-success-ink);
-}
-
-.step-nav li.is-active button {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
+.step-nav li.is-on button {
+  background: var(--tone);
+  color: var(--on-tone);
 }
 
 .step-nav__index {
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1;
 }
 
 .step-panel {
   display: grid;
-  gap: 16px;
-  padding-top: 18px;
-  border-top: 1px solid var(--color-line);
+  gap: 18px;
 }
 
 .step-panel h2 {
@@ -400,18 +353,10 @@ onMounted(async () => {
   font-size: var(--text-h2);
 }
 
-.step-lede {
-  max-width: 62ch;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  line-height: var(--leading-relaxed);
-}
-
 .review-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 48px;
 }
 
 .review-grid h3 {
@@ -419,80 +364,30 @@ onMounted(async () => {
   font-size: var(--text-h3);
 }
 
-.review-list {
-  margin: 0;
-}
-
-.review-list div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.review-list dt {
-  color: var(--color-muted);
-  font-size: var(--text-label);
-}
-
-.review-list dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-  text-align: right;
-}
-
 .step-actions {
-  position: sticky;
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-  z-index: 10;
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--color-line);
-  background: var(--color-paper);
+  gap: 8px;
 }
 
-.inline-error,
-.inline-warning {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius-control);
-  font-size: var(--text-small);
-  line-height: 1.45;
-}
-
-.inline-error {
-  border: 1px solid #f7d1cd;
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-}
-
-.inline-warning {
-  border: 1px solid #f2d9b2;
-  background: var(--color-warning-bg);
-  color: var(--color-ink);
-}
-
-.onboarding-loading {
-  display: grid;
-  gap: 12px;
-}
-
-@media (min-width: 1024px) {
+@media (max-width: 1023px) {
   .step-actions {
-    position: static;
+    position: sticky;
+    bottom: calc(71px + env(safe-area-inset-bottom, 0px));
+    z-index: 10;
+    padding: 12px 0;
+    background: var(--color-paper);
+  }
+
+  .step-actions > :last-child {
+    flex: 1 1 auto;
   }
 }
 
-@media (max-width: 760px) {
-  .page-head {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 767px) {
+  .step-nav button {
+    min-height: 56px;
+    justify-content: center;
+    padding: 0;
   }
 
   .step-nav__index + span {
@@ -504,8 +399,8 @@ onMounted(async () => {
   }
 
   .review-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 }
 </style>

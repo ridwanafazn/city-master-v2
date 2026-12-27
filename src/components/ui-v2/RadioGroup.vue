@@ -109,7 +109,7 @@ const describedBy = computed(
   height: 20px;
   flex: 0 0 auto;
   margin-top: 2px;
-  border: 1px solid var(--color-line);
+  border: 2px solid var(--color-muted);
   border-radius: 50%;
   background: var(--color-surface-raised);
   transition:
@@ -118,11 +118,11 @@ const describedBy = computed(
 }
 
 .ui-radio__input:checked + .ui-radio__circle {
-  border: 6px solid var(--color-signal-strong);
+  border: 7px solid var(--color-ink);
 }
 
 .ui-radio__input:focus-visible + .ui-radio__circle {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 

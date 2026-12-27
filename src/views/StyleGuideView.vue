@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import {
-  Activity,
-  ArrowLeft,
-  ArrowRight,
-  CalendarDays,
-  Plus,
-  Search,
-  Settings,
-  SlidersHorizontal,
-  Trash2,
-} from '@lucide/vue'
+  PhPulse,
+  PhArrowLeft,
+  PhArrowRight,
+  PhCalendarDots,
+  PhPlus,
+  PhMagnifyingGlass,
+  PhGear,
+  PhSlidersHorizontal,
+  PhTrash,
+} from '@phosphor-icons/vue'
 import {
   AppButton,
   AppCheckbox,
@@ -87,9 +87,9 @@ const colophon = [
   ['Edisi', '01 · fase 1'],
   ['Status', 'Fondasi / belum di produksi'],
   ['Rute', '/style-guide'],
-  ['Font', 'Hanken Grotesk'],
-  ['Paper', '#F8F7F4'],
-  ['Signal', '#C2410C untuk teks & CTA'],
+  ['Font', 'IBM Plex Sans'],
+  ['Paper', '#FFFFFF'],
+  ['Signal', '#C43E0A untuk teks & CTA'],
   ['Gerak', '160–240 ms'],
 ]
 
@@ -139,22 +139,22 @@ const typeRows = [
 ]
 
 const palette = [
-  { name: 'Paper', token: '--color-paper', hex: '#F8F7F4', use: 'Permukaan utama', rule: 'Bukan untuk teks.' },
-  { name: 'Ink', token: '--color-ink', hex: '#14160F', use: 'Teks dan aturan', rule: 'Kontras 17:1 di paper.' },
-  { name: 'Muted', token: '--color-muted', hex: '#5A5E4E', use: 'Teks sekunder', rule: '6,2:1 di paper.' },
-  { name: 'Line', token: '--color-line', hex: '#D9DED1', use: 'Hairline', rule: 'Bukan pengganti hierarki.' },
-  { name: 'Surface', token: '--color-surface', hex: '#F1F2EC', use: 'Panel sekunder', rule: 'Untuk grouping, bukan dekorasi.' },
-  { name: 'Signal', token: '--color-signal', hex: '#D9480F', use: 'Aksen/live', rule: 'Jangan untuk teks kecil.' },
+  { name: 'Paper', token: '--color-paper', hex: '#FFFFFF', use: 'Permukaan utama', rule: 'Bukan untuk teks.' },
+  { name: 'Ink', token: '--color-ink', hex: '#15171A', use: 'Teks dan aturan', rule: 'Kontras 17:1 di paper.' },
+  { name: 'Muted', token: '--color-muted', hex: '#5B5E60', use: 'Teks sekunder', rule: '6,5:1 di paper.' },
+  { name: 'Line', token: '--color-line', hex: '#E3E3DF', use: 'Hairline', rule: 'Bukan pengganti hierarki.' },
+  { name: 'Surface', token: '--color-surface', hex: '#F3F3F0', use: 'Panel sekunder', rule: 'Untuk grouping, bukan dekorasi.' },
+  { name: 'Signal', token: '--color-signal', hex: '#FF6A2B', use: 'Aksen/live', rule: 'Jangan untuk teks kecil.' },
   {
     name: 'Signal strong',
     token: '--color-signal-strong',
-    hex: '#C2410C',
+    hex: '#C43E0A',
     use: 'CTA dan teks signal',
     rule: '5,18:1 dengan putih.',
   },
-  { name: 'Data blue', token: '--color-data', hex: '#2563EB', use: 'Metrik terukur', rule: 'Bukan untuk CTA.' },
-  { name: 'Success', token: '--color-success', hex: '#4D7C0F', use: 'Readiness/PR', rule: 'Selalu dengan teks.' },
-  { name: 'Warning', token: '--color-warning', hex: '#B45309', use: 'Peringatan', rule: 'Bukan error.' },
+  { name: 'Data blue', token: '--color-data', hex: '#2F66F0', use: 'Metrik terukur', rule: 'Bukan untuk CTA.' },
+  { name: 'Success', token: '--color-success-ink', hex: '#35600F', use: 'Readiness/PR', rule: 'Selalu dengan teks.' },
+  { name: 'Warning', token: '--color-warning', hex: '#8A4B00', use: 'Peringatan', rule: 'Bukan error.' },
   { name: 'Danger', token: '--color-danger', hex: '#B42318', use: 'Error/hapus', rule: 'Tindakan destruktif.' },
 ]
 
@@ -323,7 +323,7 @@ function onSheetSave() {
         <span class="fm-top__edition">Field manual / edisi 01</span>
       </div>
       <RouterLink to="/" class="fm-back">
-        <ArrowLeft :size="16" aria-hidden="true" />
+        <PhArrowLeft :size="16" aria-hidden="true" />
         Kembali ke app
       </RouterLink>
     </header>
@@ -428,7 +428,7 @@ function onSheetSave() {
                 </div>
                 <div class="fm-actions">
                   <AppButton size="sm" :disabled="!canLogSet" @click="logSet">
-                    <Plus :size="16" aria-hidden="true" />
+                    <PhPlus :size="16" aria-hidden="true" />
                     {{ canLogSet ? 'Catat set' : 'Sesi penuh' }}
                   </AppButton>
                   <AppButton size="sm" variant="ghost" @click="resetLog">Reset</AppButton>
@@ -469,7 +469,7 @@ function onSheetSave() {
 
           <div class="fm-type-statement">
             <p>Kalau angkanya salah, latihannya salah.</p>
-            <span>Hanken Grotesk 700</span>
+            <span>IBM Plex Sans Condensed 700</span>
           </div>
 
           <div class="fm-table-scroll">
@@ -529,8 +529,8 @@ function onSheetSave() {
           </div>
 
           <p class="fm-callout">
-            <strong>Ambang kontras:</strong> #D9480F hanya 4,01:1 di paper. Teks
-            dan CTA memakai #C2410C; putih di atasnya 5,18:1.
+            <strong>Ambang kontras:</strong> #FF6A2B dipakai sebagai bidang dengan teks ink. Teks
+            oranye memakai #C43E0A dan CTA memakai ink.
           </p>
         </section>
 
@@ -545,7 +545,7 @@ function onSheetSave() {
               <span class="fm-control-row__label">Aksi utama</span>
               <div class="fm-control-row__items">
                 <AppButton>
-                  <Plus :size="16" aria-hidden="true" />
+                  <PhPlus :size="16" aria-hidden="true" />
                   Catat set
                 </AppButton>
                 <AppButton loading>Menyimpan set…</AppButton>
@@ -564,11 +564,11 @@ function onSheetSave() {
               <span class="fm-control-row__label">Destruktif</span>
               <div class="fm-control-row__items">
                 <AppButton variant="danger">
-                  <Trash2 :size="16" aria-hidden="true" />
+                  <PhTrash :size="16" aria-hidden="true" />
                   Hapus plan
                 </AppButton>
                 <IconButton label="Hapus set" variant="danger">
-                  <Trash2 :size="20" />
+                  <PhTrash :size="20" />
                 </IconButton>
               </div>
             </div>
@@ -576,13 +576,13 @@ function onSheetSave() {
               <span class="fm-control-row__label">Icon-only</span>
               <div class="fm-control-row__items">
                 <IconButton label="Cari latihan">
-                  <Search :size="20" />
+                  <PhMagnifyingGlass :size="20" />
                 </IconButton>
                 <IconButton label="Filter equipment" variant="secondary">
-                  <SlidersHorizontal :size="20" />
+                  <PhSlidersHorizontal :size="20" />
                 </IconButton>
                 <IconButton label="Pengaturan sesi">
-                  <Settings :size="20" />
+                  <PhGear :size="20" />
                 </IconButton>
               </div>
             </div>
@@ -603,7 +603,7 @@ function onSheetSave() {
               <div class="fm-control-row__items">
                 <AppButton>
                   Mulai sesi
-                  <ArrowRight :size="18" aria-hidden="true" />
+                  <PhArrowRight :size="18" aria-hidden="true" />
                 </AppButton>
                 <span class="fm-inline-note">Offset shadow hanya di sini.</span>
               </div>
@@ -702,7 +702,7 @@ function onSheetSave() {
                 unit="kg"
                 :trend="{ direction: 'up', label: '+8,4% vs minggu lalu', tone: 'positive' }"
               >
-                <template #icon><Activity :size="20" /></template>
+                <template #icon><PhPulse :size="20" /></template>
               </StatTile>
 
               <div class="fm-table-scroll">
@@ -812,10 +812,10 @@ function onSheetSave() {
                 title="Belum ada plan tersimpan"
                 description="Buat plan pertama dari profil, equipment, dan cedera Anda."
               >
-                <template #icon><CalendarDays :size="24" /></template>
+                <template #icon><PhCalendarDots :size="24" /></template>
                 <template #action>
                   <AppButton @click="lastAction = 'Buat plan (demo).'">
-                    <Plus :size="16" aria-hidden="true" />
+                    <PhPlus :size="16" aria-hidden="true" />
                     Buat plan
                   </AppButton>
                 </template>
@@ -950,7 +950,7 @@ function onSheetSave() {
             </p>
           </div>
           <RouterLink to="/" class="fm-back">
-            <ArrowLeft :size="16" aria-hidden="true" />
+            <PhArrowLeft :size="16" aria-hidden="true" />
             Kembali ke app
           </RouterLink>
         </footer>

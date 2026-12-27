@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Check } from '@lucide/vue'
+import { PhCheck } from '@phosphor-icons/vue'
 import { useFieldIds } from './useFieldIds'
 
 const props = withDefaults(
@@ -50,7 +50,7 @@ const describedBy = computed(() =>
         @change="emit('update:modelValue', ($event.target as HTMLInputElement).checked)"
       />
       <span class="ui-checkbox__box" aria-hidden="true">
-        <Check v-if="modelValue" :size="14" :stroke-width="3" />
+        <PhCheck v-if="modelValue" :size="16" />
       </span>
       <span class="ui-checkbox__copy">
         <span class="ui-checkbox__label">{{ label }}</span>
@@ -93,12 +93,12 @@ const describedBy = computed(() =>
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex: 0 0 auto;
   margin-top: 1px;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
+  border: 2px solid var(--color-muted);
+  border-radius: 8px;
   background: var(--color-surface-raised);
   color: #ffffff;
   transition:
@@ -107,12 +107,12 @@ const describedBy = computed(() =>
 }
 
 .ui-checkbox__input:checked + .ui-checkbox__box {
-  background: var(--color-signal-strong);
-  border-color: var(--color-signal-strong);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
 .ui-checkbox__input:focus-visible + .ui-checkbox__box {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 

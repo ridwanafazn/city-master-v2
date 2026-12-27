@@ -1,62 +1,24 @@
 <template>
-  <div class="ui-v2-scope auth-shell">
-    <header class="auth-top">
-      <RouterLink to="/" class="auth-brand">JYMZ</RouterLink>
-      <RouterLink to="/" class="auth-back">Kembali ke beranda</RouterLink>
-    </header>
+  <div class="ui-v2-scope auth">
+    <section class="auth__stage tone-1">
+      <RouterLink to="/" class="brand auth__brand">JYMZ</RouterLink>
+      <div class="auth__copy">
+        <h1>{{ title }}</h1>
+        <p v-if="description">{{ description }}</p>
+      </div>
+      <ExerciseFigure eager :fallback="false" :src="SIGN_IN_FIGURE" class="auth__figure" />
+    </section>
 
-    <main class="auth-main">
-      <section class="auth-story" aria-label="Tentang JYMZ">
-        <p class="auth-story__statement">Program dan catatan latihan Anda</p>
-        <p class="auth-story__copy">
-          Masuk untuk membuka program, mencatat set di gym, dan membandingkan
-          beban dari minggu ke minggu.
-        </p>
-
-        <div class="auth-log" aria-hidden="true">
-          <div class="auth-log__head">
-            <span>Contoh catatan</span>
-            <span>Set</span>
-            <span>Beban</span>
-            <span>RPE</span>
-          </div>
-          <div class="auth-log__row">
-            <span>Back squat</span>
-            <span>3 × 5</span>
-            <span>80 kg</span>
-            <span>8</span>
-          </div>
-          <div class="auth-log__row">
-            <span>Romanian deadlift</span>
-            <span>3 × 8</span>
-            <span>70 kg</span>
-            <span>7</span>
-          </div>
-          <div class="auth-log__row">
-            <span>Calf raise</span>
-            <span>3 × 12</span>
-            <span>40 kg</span>
-            <span>8</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="auth-panel">
-        <h1 class="auth-panel__title">{{ title }}</h1>
-        <p v-if="description" class="auth-panel__description">{{ description }}</p>
-        <div class="auth-panel__body">
-          <slot />
-        </div>
-      </section>
+    <main class="auth__form">
+      <slot />
+      <RouterLink to="/" class="text-link">Kembali ke beranda</RouterLink>
     </main>
-
-    <footer class="auth-foot">
-      <span>Program dan catatan latihan pribadi</span>
-    </footer>
   </div>
 </template>
 
 <script setup lang="ts">
+import ExerciseFigure from '../plans/ExerciseFigure.vue'
+import { SIGN_IN_FIGURE } from '../../lib/figures'
 
 withDefaults(
   defineProps<{
@@ -67,199 +29,100 @@ withDefaults(
     description: '',
   },
 )
-
 </script>
 
 <style scoped>
-.auth-shell {
-  display: flex;
+.auth {
+  display: grid;
   min-height: 100dvh;
-  flex-direction: column;
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-
-.auth-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr);
   gap: 16px;
-  max-width: var(--content-max);
-  width: 100%;
-  margin: 0 auto;
-  padding: 20px var(--gutter-mobile);
-  border-bottom: 1px solid var(--color-line);
+  padding: 16px;
 }
 
-.auth-brand {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  color: var(--color-ink);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.auth-back {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.auth-back:hover {
-  color: var(--color-ink);
-}
-
-.auth-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-  gap: 64px;
-  align-items: center;
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 64px var(--gutter-mobile);
-  flex: 1 1 auto;
-}
-
-.auth-story {
-  max-width: 46ch;
-}
-
-.auth-story__statement {
-  margin: 0;
-  font-size: var(--text-display);
-  font-weight: 700;
-  line-height: var(--leading-tight);
-}
-
-.auth-story__copy {
-  max-width: 44ch;
-  margin: 20px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-body-lg);
-  line-height: var(--leading-relaxed);
-}
-
-.auth-log {
-  margin-top: 32px;
+.auth__stage {
+  position: relative;
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  padding: 24px 40px;
+  border-radius: 32px;
+  background: var(--tone);
+  color: var(--on-tone);
 }
 
-.auth-log__head,
-.auth-log__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) 58px 62px 52px;
-  gap: 8px;
-  align-items: center;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--color-line);
+.auth__copy {
+  position: relative;
+  z-index: 1;
+  margin-top: 24px;
 }
 
-.auth-log__head {
-  border-bottom-color: var(--color-ink);
-  background: var(--color-surface);
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-}
-
-.auth-log__row {
-  font-size: var(--text-label);
-  font-variant-numeric: tabular-nums;
-}
-
-.auth-log__row:last-child {
-  border-bottom: 0;
-}
-
-.auth-log__row span:first-child {
-  font-family: var(--font-body);
-  font-size: var(--text-small);
-  font-weight: 600;
-}
-
-.auth-panel {
-  width: 100%;
-  max-width: 420px;
-  justify-self: end;
-  padding: var(--space-5);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
-}
-
-.auth-panel__title {
+.auth__copy h1 {
+  max-width: 9ch;
   margin: 0;
-  font-size: var(--text-h1);
-  line-height: var(--leading-tight);
+  font-size: clamp(3.25rem, 1.6rem + 6vw, 7.5rem);
+  line-height: 0.9;
 }
 
-.auth-panel__description {
-  max-width: 36ch;
-  margin: 8px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  line-height: var(--leading-relaxed);
+.auth__copy p {
+  max-width: 30ch;
+  margin: 18px 0 0;
+  font-size: var(--text-body-lg);
+  font-weight: 500;
 }
 
-.auth-panel__body {
-  margin-top: var(--space-5);
+.auth__figure {
+  position: absolute;
+  right: 32px;
+  bottom: 24px;
+  width: 56%;
+  height: 52%;
 }
 
-.auth-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+.auth__form {
+  align-self: center;
   width: 100%;
-  max-width: var(--content-max);
+  max-width: 440px;
   margin: 0 auto;
-  padding: 16px var(--gutter-mobile) 24px;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
+  padding: 32px 16px;
 }
 
-@media (min-width: 641px) {
-  .auth-top,
-  .auth-main,
-  .auth-foot {
-    padding-left: var(--gutter-desktop);
-    padding-right: var(--gutter-desktop);
-  }
+.auth__form > .text-link {
+  margin-top: 8px;
 }
 
 @media (max-width: 900px) {
-  .auth-main {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    justify-items: center;
-    padding-top: 40px;
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0;
+    padding: 0;
   }
 
-  .auth-story {
-    display: none;
+  .auth__stage {
+    min-height: 268px;
+    padding: 10px 20px 24px;
+    border-radius: 0 0 32px 32px;
   }
 
-  .auth-panel {
-    max-width: 440px;
-    justify-self: center;
+  .auth__copy {
+    max-width: 62%;
+    margin-top: 10px;
   }
 
-  .auth-foot {
-    justify-content: center;
+  .auth__copy p {
+    margin-top: 10px;
+    font-size: var(--text-body);
+    line-height: 1.35;
   }
 
+  .auth__figure {
+    right: 12px;
+    bottom: 12px;
+    width: 38%;
+    height: 72%;
+  }
+
+  .auth__form {
+    padding: 28px var(--gutter-mobile) 40px;
+  }
 }
 </style>

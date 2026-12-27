@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ChevronDown } from '@lucide/vue'
+import { PhCaretDown } from '@phosphor-icons/vue'
 import { useFieldIds } from './useFieldIds'
 import type { UiOption } from './types'
 
@@ -68,7 +68,7 @@ const describedBy = computed(() =>
           {{ option.label }}
         </option>
       </select>
-      <ChevronDown class="ui-select__icon" :size="18" aria-hidden="true" />
+      <PhCaretDown class="ui-select__icon" :size="18" aria-hidden="true" />
     </div>
     <p v-if="hint" :id="ids.hintId" class="ui-v2-hint">{{ hint }}</p>
     <p v-if="error" :id="ids.errorId" class="ui-v2-error" role="alert">{{ error }}</p>
@@ -86,15 +86,15 @@ const describedBy = computed(() =>
 
 .ui-select__control {
   appearance: none;
-  padding-right: 40px;
+  padding-right: 44px;
   cursor: pointer;
 }
 
 .ui-select__icon {
   position: absolute;
   top: 50%;
-  right: 12px;
-  color: var(--color-muted);
+  right: 16px;
+  color: var(--color-ink);
   pointer-events: none;
   transform: translateY(-50%);
 }

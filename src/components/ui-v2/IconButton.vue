@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-type IconButtonVariant = 'ghost' | 'secondary' | 'danger'
-type IconButtonSize = 'sm' | 'md'
+type IconButtonVariant = 'ghost' | 'secondary' | 'solid' | 'danger'
+type IconButtonSize = 'md' | 'lg'
 
 const props = withDefaults(
   defineProps<{
@@ -47,17 +47,16 @@ const classes = computed(() => [
   width: var(--touch-target);
   height: var(--touch-target);
   flex: 0 0 auto;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border: 0;
+  border-radius: 50%;
   cursor: pointer;
   transition:
     background-color var(--motion-fast) var(--ease-exit),
-    border-color var(--motion-fast) var(--ease-exit),
     color var(--motion-fast) var(--ease-exit);
 }
 
 .ui-icon-btn:focus-visible {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -68,22 +67,29 @@ const classes = computed(() => [
 
 .ui-icon-btn--ghost {
   background: transparent;
-  color: var(--color-ink);
+  color: inherit;
 }
 
 .ui-icon-btn--ghost:hover:not(:disabled) {
-  background: var(--color-surface);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .ui-icon-btn--secondary {
-  background: var(--color-surface-raised);
-  border-color: var(--color-line);
+  background: var(--color-surface);
   color: var(--color-ink);
-  box-shadow: var(--shadow-card);
 }
 
 .ui-icon-btn--secondary:hover:not(:disabled) {
-  background: var(--color-surface);
+  background: var(--color-line);
+}
+
+.ui-icon-btn--solid {
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.ui-icon-btn--solid:hover:not(:disabled) {
+  background: var(--color-ink-hover);
 }
 
 .ui-icon-btn--danger {
@@ -92,11 +98,12 @@ const classes = computed(() => [
 }
 
 .ui-icon-btn--danger:hover:not(:disabled) {
-  background: #fde5e2;
+  background: var(--color-danger);
+  color: #ffffff;
 }
 
-.ui-icon-btn--sm {
-  width: var(--touch-target);
-  height: var(--touch-target);
+.ui-icon-btn--lg {
+  width: 56px;
+  height: 56px;
 }
 </style>

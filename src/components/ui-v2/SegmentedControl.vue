@@ -57,8 +57,7 @@ const groupName = useId()
 .ui-segmented__track {
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--color-line);
+  padding: 4px;
   border-radius: var(--radius-pill);
   background: var(--color-surface);
 }
@@ -114,7 +113,7 @@ const groupName = useId()
 }
 
 .ui-segmented__input:focus-visible + .ui-segmented__label {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 

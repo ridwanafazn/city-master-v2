@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RefreshCw, TriangleAlert } from '@lucide/vue'
+import { PhArrowsClockwise, PhWarning } from '@phosphor-icons/vue'
 import AppButton from './AppButton.vue'
 
 withDefaults(
@@ -26,7 +26,7 @@ const emit = defineEmits<{
 <template>
   <section class="ui-error" :class="{ 'ui-error--compact': compact }" role="alert">
     <div class="ui-error__icon" aria-hidden="true">
-      <TriangleAlert :size="22" />
+      <PhWarning :size="28" />
     </div>
     <div class="ui-error__copy">
       <h3 class="ui-error__title">{{ title }}</h3>
@@ -37,7 +37,7 @@ const emit = defineEmits<{
     </div>
     <div class="ui-error__action">
       <AppButton variant="secondary" @click="emit('retry')">
-        <RefreshCw :size="16" aria-hidden="true" />
+        <PhArrowsClockwise :size="16" aria-hidden="true" />
         {{ retryLabel }}
       </AppButton>
     </div>
@@ -50,7 +50,6 @@ const emit = defineEmits<{
   align-items: flex-start;
   gap: var(--space-4);
   padding: var(--space-5);
-  border: 1px solid #f0c9c4;
   border-radius: var(--radius-card);
   background: var(--color-danger-bg);
 }

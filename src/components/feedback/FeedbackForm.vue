@@ -1,5 +1,5 @@
 <template>
-  <section class="feedback-form" :aria-labelledby="titleId">
+  <section class="block feedback-form" :aria-labelledby="titleId">
     <h3 :id="titleId">{{ title }}</h3>
 
     <div class="feedback-grid">
@@ -29,10 +29,10 @@
       hint="Maksimal 2.000 karakter."
     />
 
-    <p v-if="feedbackStore.error" class="feedback-alert" role="alert">
+    <p v-if="feedbackStore.error" class="note note--error" role="alert">
       {{ feedbackStore.error }}
     </p>
-    <p v-else-if="sent" class="feedback-notice" role="status">Masukan terkirim.</p>
+    <p v-else-if="sent" class="note note--ok" role="status">Masukan terkirim.</p>
 
     <div class="feedback-actions">
       <AppButton :disabled="!hasValue" :loading="feedbackStore.submitting" @click="submit">
@@ -124,16 +124,12 @@ async function submit() {
 <style scoped>
 .feedback-form {
   display: grid;
-  gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  align-content: start;
+  gap: 16px;
 }
 
 .feedback-form h3 {
   margin: 0;
-  font-size: var(--text-h3);
 }
 
 .feedback-grid {
@@ -142,35 +138,9 @@ async function submit() {
   gap: 12px;
 }
 
-.feedback-alert,
-.feedback-notice {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius-control);
-  font-size: var(--text-small);
-  line-height: 1.45;
-}
-
-.feedback-alert {
-  border: 1px solid #f7d1cd;
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-}
-
-.feedback-notice {
-  border: 1px solid #cfe6bf;
-  background: var(--color-success-bg);
-  color: var(--color-success-ink);
-}
-
-.feedback-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
 @media (max-width: 640px) {
   .feedback-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

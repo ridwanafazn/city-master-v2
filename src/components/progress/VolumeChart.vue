@@ -22,11 +22,11 @@ const plotWidth = WIDTH - PAD.left - PAD.right
 const plotHeight = HEIGHT - PAD.top - PAD.bottom
 const step = computed(() => (props.days.length > 1 ? plotWidth / (props.days.length - 1) : plotWidth))
 const barWidth = computed(() =>
-  Math.max(1.5, Math.min(18, (plotWidth / Math.max(1, props.days.length)) * 0.62)),
+  Math.max(1.5, Math.min(40, (plotWidth / Math.max(1, props.days.length)) * 0.62)),
 )
 
 function barX(index: number): number {
-  if (props.days.length <= 1) return PAD.left + plotWidth / 2 - barWidth.value / 2
+  if (props.days.length <= 1) return PAD.left
   return PAD.left + index * step.value - barWidth.value / 2
 }
 
@@ -67,7 +67,7 @@ const summary = computed(() => {
         :x2="WIDTH - PAD.right"
         :y1="PAD.top + plotHeight"
         :y2="PAD.top + plotHeight"
-        stroke="var(--color-ink)"
+        stroke="currentColor"
         stroke-width="1"
       />
       <line
@@ -75,7 +75,8 @@ const summary = computed(() => {
         :x2="WIDTH - PAD.right"
         :y1="PAD.top + plotHeight / 2"
         :y2="PAD.top + plotHeight / 2"
-        stroke="var(--color-line)"
+        stroke="currentColor"
+        stroke-opacity="0.45"
         stroke-width="1"
         stroke-dasharray="3 4"
       />
@@ -85,8 +86,8 @@ const summary = computed(() => {
           :y="barY(day.total_volume_kg)"
           :width="barWidth"
           :height="barHeight(day.total_volume_kg)"
-          fill="var(--color-data)"
-          rx="1"
+          fill="currentColor"
+          rx="2"
         >
           <title>{{ shortDate(day.date) }}, {{ day.total_volume_kg }} kg</title>
         </rect>
@@ -110,7 +111,7 @@ const summary = computed(() => {
 .volume-chart svg {
   display: block;
   width: 100%;
-  height: 180px;
+  height: 220px;
 }
 
 .volume-chart__axis {
@@ -118,18 +119,13 @@ const summary = computed(() => {
   justify-content: space-between;
   gap: 12px;
   margin-top: 6px;
-  color: var(--color-muted);
-  font-size: var(--text-label);
+  font-size: var(--text-small);
 }
 
 .volume-chart__empty {
   display: grid;
-  min-height: 180px;
+  min-height: 220px;
   margin: 0;
   place-items: center;
-  border: 1px dashed var(--color-line);
-  border-radius: var(--radius-control);
-  color: var(--color-muted);
-  font-size: var(--text-small);
 }
 </style>

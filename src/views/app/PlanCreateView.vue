@@ -1,16 +1,16 @@
 <template>
-  <div class="create-page">
+  <div class="page">
     <header class="page-head">
-      <div class="page-head__copy">
+      <div>
         <RouterLink to="/app/plans" class="back-link">
-          <ArrowLeft :size="15" aria-hidden="true" />
+          <PhArrowLeft :size="18" aria-hidden="true" />
           Program
         </RouterLink>
         <h1>Buat program</h1>
       </div>
     </header>
 
-    <div v-if="planStore.error" class="inline-error" role="alert">
+    <div v-if="planStore.error" class="note note--error" role="alert">
       <strong>{{ planStore.error }}</strong>
       <p v-if="planStore.errorCode === 'plan_invalid'">
         Latihan yang aman tidak cukup untuk pilihan ini. Tambah alat, kurangi
@@ -18,7 +18,7 @@
       </p>
     </div>
 
-    <div v-if="profileStore.loading" class="create-loading" aria-busy="true">
+    <div v-if="profileStore.loading" class="stack" aria-busy="true">
       <Skeleton width="42%" height="1.5rem" />
       <Skeleton :lines="3" height="0.75rem" />
     </div>
@@ -28,7 +28,7 @@
       title="Profil belum lengkap"
       description="Isi tinggi, berat, tujuan, dan level latihan dulu."
     >
-      <template #icon><UserRound :size="24" /></template>
+      <template #icon><PhUserCircle :size="40" /></template>
       <template #action>
         <AppButton @click="router.push('/app/onboarding')">
           Lengkapi profil
@@ -36,27 +36,22 @@
       </template>
     </EmptyState>
 
-    <div v-else class="create-layout">
-      <div class="create-form">
+    <div v-else class="split">
+      <div class="stack">
         <AppInput
           v-model="draft.title"
           label="Nama program"
           maxlength="120"
         />
 
-        <section class="form-section" aria-labelledby="days-title">
-          <div class="form-section__head">
-            <h2 id="days-title">Hari latihan per minggu</h2>
-          </div>
-          <SegmentedControl v-model="daysModel" label="Hari latihan per minggu" :options="dayOptions" />
-        </section>
+        <DaysPicker v-model="draft.available_days" />
 
-        <section class="form-section" aria-labelledby="body-title">
-          <div class="form-section__head">
+        <section aria-labelledby="body-title">
+          <div class="section-head">
             <h2 id="body-title">Prioritas</h2>
             <span class="type-data">{{ draft.preferred_body_part.length }} dari 5</span>
           </div>
-          <p class="form-hint">Boleh dikosongkan.</p>
+          <p class="hint">Boleh dikosongkan.</p>
           <div class="chip-grid">
             <Chip
               v-for="part in BODY_PART_OPTIONS"
@@ -70,10 +65,10 @@
           </div>
         </section>
 
-        <section class="form-section" aria-labelledby="equipment-title">
-          <div class="form-section__head">
+        <section aria-labelledby="equipment-title">
+          <div class="section-head">
             <h2 id="equipment-title">Alat</h2>
-            <div class="form-section__actions">
+            <div class="page-actions">
               <span class="type-data">{{ draft.preferred_equipment.length }} dari 10</span>
               <AppButton
                 v-if="draft.preferred_equipment.length"
@@ -85,7 +80,7 @@
               </AppButton>
             </div>
           </div>
-          <p class="form-hint">
+          <p class="hint">
             Kosongkan jika semua alat tersedia.
           </p>
           <div class="chip-grid">
@@ -100,12 +95,11 @@
             </Chip>
           </div>
         </section>
-
       </div>
 
-      <aside class="create-summary">
+      <aside class="block create__summary">
         <h2>Ringkasan</h2>
-        <dl class="summary-list">
+        <dl class="facts">
           <div><dt>Profil</dt><dd>{{ profileStore.profile.height_cm }} cm, {{ profileStore.profile.weight_kg }} kg</dd></div>
           <div><dt>Tujuan</dt><dd>{{ goalLabel(profileStore.profile.goal) }}</dd></div>
           <div><dt>Level</dt><dd>{{ experienceLabel(profileStore.profile.experience) }}</dd></div>
@@ -113,28 +107,27 @@
           <div><dt>Cedera</dt><dd>{{ injuryTerms.length ? injuryTerms.map(injuryLabel).join(', ') : 'Tidak ada' }}</dd></div>
         </dl>
 
-        <p class="summary-note">Setiap latihan bisa diganti setelah program jadi.</p>
+        <p class="hint">Setiap latihan bisa diganti setelah program jadi.</p>
 
-        <AppButton block :loading="planStore.saving" @click="generate">
+        <AppButton block size="lg" :loading="planStore.saving" @click="generate">
           {{ planStore.saving ? 'Membuat program' : 'Buat program' }}
         </AppButton>
-
       </aside>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowLeft, UserRound } from '@lucide/vue'
+import { PhArrowLeft, PhUserCircle } from '@phosphor-icons/vue'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import AppInput from '../../components/ui-v2/AppInput.vue'
+import DaysPicker from '../../components/plans/DaysPicker.vue'
 import Chip from '../../components/ui-v2/Chip.vue'
 import EmptyState from '../../components/ui-v2/EmptyState.vue'
-import SegmentedControl from '../../components/ui-v2/SegmentedControl.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
-import { AVAILABLE_DAYS_OPTIONS, BODY_PART_OPTIONS, bodyPartLabel } from '../../lib/planOptions'
+import { BODY_PART_OPTIONS, bodyPartLabel } from '../../lib/planOptions'
 import {
   EQUIPMENT_OPTIONS,
   equipmentLabel,
@@ -144,7 +137,6 @@ import {
 } from '../../lib/profileOptions'
 import { usePlanStore } from '../../stores/planStore'
 import { useProfileStore } from '../../stores/profileStore'
-import type { UiOption } from '../../components/ui-v2'
 
 const router = useRouter()
 const planStore = usePlanStore()
@@ -158,18 +150,6 @@ const draft = reactive({
 })
 const idempotencyKey = ref(crypto.randomUUID())
 const injuryTerms = ref<string[]>([])
-
-const dayOptions: UiOption[] = AVAILABLE_DAYS_OPTIONS.map((days) => ({
-  value: String(days),
-  label: `${days} hari`,
-}))
-
-const daysModel = computed({
-  get: () => String(draft.available_days),
-  set: (value: string) => {
-    draft.available_days = Number(value)
-  },
-})
 
 function goalLabel(value: string): string {
   return GOAL_OPTIONS.find((option) => option.value === value)?.label ?? value
@@ -247,174 +227,25 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.create-page {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.page-head {
-}
-
-.page-head__copy h1 {
-  margin: 8px 0 0;
-  font-size: var(--text-h1);
-  line-height: var(--leading-tight);
-}
-
-.page-head__copy p {
-  max-width: 62ch;
-  margin: 10px 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: var(--touch-target);
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.back-link:hover {
-  color: var(--color-ink);
-}
-
-.create-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.create-form {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.form-section {
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-line);
-}
-
-.form-section__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.form-section__head h2 {
-  margin: 0;
-  font-size: var(--text-h3);
-}
-
-.form-section__actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.form-hint {
-  margin: 0 0 12px;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  line-height: 1.45;
-}
-
-.chip-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.create-summary {
+.create__summary {
   position: sticky;
-  top: 24px;
-  display: grid;
-  gap: 16px;
-  padding: 20px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  top: 20px;
 }
 
-.create-summary h2 {
-  margin: 0;
-  font-size: var(--text-h3);
+.create__summary .facts {
+  margin-bottom: 16px;
 }
 
-.summary-list {
-  margin: 0;
-  border-top: 1px solid var(--color-line);
+.create__summary .hint {
+  margin-bottom: 16px;
 }
 
-.summary-list div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--color-line);
+.hint + .chip-grid {
+  margin-top: 14px;
 }
 
-.summary-list dt {
-  color: var(--color-muted);
-  font-size: var(--text-label);
-}
-
-.summary-list dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-  text-align: right;
-}
-
-.summary-note {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-  line-height: 1.5;
-}
-
-.inline-error {
-  margin: 0;
-  padding: 12px 14px;
-  border: 1px solid #f7d1cd;
-  border-radius: var(--radius-control);
-  background: var(--color-danger-bg);
-  color: var(--color-ink);
-  font-size: var(--text-small);
-  line-height: 1.5;
-}
-
-.inline-error strong {
-  color: var(--color-danger);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-}
-
-.inline-error p {
-  margin: 4px 0 0;
-}
-
-.create-loading {
-  display: grid;
-  gap: 12px;
-}
-
-@media (max-width: 900px) {
-  .create-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .create-summary {
+@media (max-width: 960px) {
+  .create__summary {
     position: static;
   }
 }

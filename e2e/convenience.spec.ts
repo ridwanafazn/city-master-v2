@@ -5,12 +5,12 @@ async function makeGuestPlan(page: Page): Promise<void> {
   await page.goto('/')
   await page.locator('form button[type="submit"]').click()
   await expect(page).toHaveURL(/dashboard/, { timeout: 15_000 })
-  await expect(page.locator('.exercise-table tbody th').first()).toBeVisible()
+  await expect(page.locator('.week-plan h3').first()).toBeVisible()
 }
 
 test('a program made before signing up can be saved to the account', async ({ page }) => {
   await makeGuestPlan(page)
-  const names = await page.locator('.exercise-table tbody th').allInnerTexts()
+  const names = await page.locator('.week-plan h3').allInnerTexts()
 
   await signUp(page, 'tamu')
   await expect(page).toHaveURL(/\/app$/)

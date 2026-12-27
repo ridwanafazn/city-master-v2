@@ -74,10 +74,9 @@ async function save() {
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
-  padding: 16px 20px;
-  border: 1px solid var(--color-line);
+  padding: 22px 26px;
   border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
 }
 
 .guest-offer h2 {

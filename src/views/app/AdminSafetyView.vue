@@ -1,5 +1,5 @@
 <template>
-  <div class="admin-page">
+  <div class="page admin">
     <header class="page-head">
       <div>
         <h1>Laporan keamanan</h1>
@@ -186,35 +186,12 @@ onMounted(() => void load())
 </script>
 
 <style scoped>
-.admin-page {
-  display: grid;
-  gap: var(--space-5);
+.admin {
   justify-items: start;
 }
 
-.admin-page > * {
-  min-width: 0;
-  max-width: 100%;
-}
-
 .page-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
   width: 100%;
-}
-
-.page-head h1 {
-  margin: 0;
-  font-size: var(--text-h1);
-  line-height: var(--leading-tight);
-}
-
-.page-head p {
-  margin: 10px 0 0;
-  color: var(--color-muted);
 }
 
 .report-list {
@@ -258,8 +235,7 @@ onMounted(() => void load())
   white-space: pre-line;
 }
 
-.report__note,
-.muted {
+.report__note {
   color: var(--color-muted);
 }
 

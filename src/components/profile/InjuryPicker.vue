@@ -11,11 +11,11 @@
       </Chip>
     </div>
 
-    <p class="picker-hint">
+    <p class="hint">
       Latihan yang membebani bagian ini tidak akan dipilih.
     </p>
 
-    <div v-if="selected.length && !healthConsent" class="consent-warning" role="status">
+    <div v-if="selected.length && !healthConsent" class="note note--warn" role="status">
       Izin data kesehatan harus aktif sebelum cedera bisa disimpan.
     </div>
   </div>
@@ -46,29 +46,6 @@ function toggle(value: string) {
 <style scoped>
 .injury-picker {
   display: grid;
-  gap: 10px;
-}
-
-.chip-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.picker-hint {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-label);
-  line-height: 1.45;
-}
-
-.consent-warning {
-  padding: 10px 12px;
-  border: 1px solid #f2d9b2;
-  border-radius: var(--radius-control);
-  background: var(--color-warning-bg);
-  color: var(--color-ink);
-  font-size: var(--text-small);
-  line-height: 1.45;
+  gap: 14px;
 }
 </style>

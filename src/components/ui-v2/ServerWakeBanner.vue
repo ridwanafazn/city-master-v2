@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Clock, LoaderCircle, ServerCog, WifiOff, X } from '@lucide/vue'
+import { PhClock, PhCircleNotch, PhHardDrives, PhWifiSlash, PhX } from '@phosphor-icons/vue'
 import AppButton from './AppButton.vue'
 import IconButton from './IconButton.vue'
 
@@ -31,7 +31,7 @@ const emit = defineEmits<{
 const content = computed(() => {
   if (props.state === 'offline') {
     return {
-      icon: WifiOff,
+      icon: PhWifiSlash,
       title: 'Server belum merespons',
       description: 'Periksa koneksi Anda, lalu coba lagi. Data yang tersimpan tetap bisa dibuka.',
       role: 'alert',
@@ -39,7 +39,7 @@ const content = computed(() => {
   }
   if (props.state === 'waking') {
     return {
-      icon: ServerCog,
+      icon: PhHardDrives,
       title: 'Server sedang menyala',
       description:
         'Biasanya butuh 10 sampai 30 detik. Biarkan halaman ini terbuka.',
@@ -47,7 +47,7 @@ const content = computed(() => {
     }
   }
   return {
-    icon: LoaderCircle,
+    icon: PhCircleNotch,
     title: 'Menghubungkan ke server',
     description: 'Menyiapkan sesi dan data terakhir Anda.',
     role: 'status',
@@ -78,7 +78,7 @@ const elapsedLabel = computed(() =>
       <p class="ui-wake__title">{{ content.title }}</p>
       <p class="ui-wake__description">{{ content.description }}</p>
       <p v-if="elapsedLabel" class="ui-wake__elapsed">
-        <Clock :size="12" aria-hidden="true" />
+        <PhClock :size="12" aria-hidden="true" />
         {{ elapsedLabel }}
       </p>
     </div>
@@ -92,7 +92,7 @@ const elapsedLabel = computed(() =>
         variant="ghost"
         @click="emit('dismiss')"
       >
-        <X :size="18" />
+        <PhX :size="18" />
       </IconButton>
     </div>
   </div>
@@ -104,18 +104,15 @@ const elapsedLabel = computed(() =>
   align-items: flex-start;
   gap: 12px;
   padding: 12px 12px 12px 14px;
-  border: 1px solid #c7d8fb;
   border-radius: var(--radius-control);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
 }
 
 .ui-wake--waking {
-  border-color: #f2d9b2;
   background: var(--color-warning-bg);
 }
 
 .ui-wake--offline {
-  border-color: #f7d1cd;
   background: var(--color-danger-bg);
 }
 

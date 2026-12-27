@@ -11,7 +11,7 @@
         {{ equipmentLabel(item) }}
       </Chip>
     </div>
-    <p class="picker-hint">
+    <p class="hint">
       Kosongkan jika semua alat tersedia.<template v-if="max"> Pilih paling banyak {{ max }}.</template>
     </p>
   </div>
@@ -46,19 +46,6 @@ function toggle(value: string) {
 <style scoped>
 .equipment-picker {
   display: grid;
-  gap: 10px;
-}
-
-.chip-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.picker-hint {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-label);
-  line-height: 1.45;
+  gap: 14px;
 }
 </style>

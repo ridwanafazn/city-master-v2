@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { LoaderCircle } from '@lucide/vue'
+import { PhCircleNotch } from '@phosphor-icons/vue'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type ButtonSize = 'sm' | 'md' | 'lg'
@@ -42,7 +42,7 @@ const classes = computed(() => [
     :disabled="disabled || loading"
     :aria-busy="loading ? 'true' : undefined"
   >
-    <LoaderCircle v-if="loading" class="ui-btn__spinner" :size="18" aria-hidden="true" />
+    <PhCircleNotch v-if="loading" class="ui-btn__spinner" :size="18" aria-hidden="true" />
     <slot />
   </button>
 </template>
@@ -53,9 +53,9 @@ const classes = computed(() => [
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: var(--touch-target);
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-weight: 600;
   line-height: 1.2;
@@ -63,12 +63,15 @@ const classes = computed(() => [
   cursor: pointer;
   transition:
     background-color var(--motion-fast) var(--ease-exit),
-    border-color var(--motion-fast) var(--ease-exit),
-    color var(--motion-fast) var(--ease-exit);
+    transform var(--motion-fast) var(--ease-exit);
+}
+
+.ui-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .ui-btn:focus-visible {
-  outline: 2px solid var(--color-signal-strong);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -78,18 +81,20 @@ const classes = computed(() => [
 }
 
 .ui-btn--sm {
-  padding: 0 12px;
+  min-height: var(--touch-target);
+  padding: 0 18px;
   font-size: var(--text-small);
 }
 
 .ui-btn--md {
-  padding: 0 18px;
+  padding: 0 24px;
   font-size: var(--text-body);
 }
 
 .ui-btn--lg {
-  padding: 0 24px;
-  font-size: var(--text-body);
+  min-height: 60px;
+  padding: 0 30px;
+  font-size: var(--text-body-lg);
 }
 
 .ui-btn--block {
@@ -97,48 +102,39 @@ const classes = computed(() => [
 }
 
 .ui-btn--primary {
-  background: var(--color-signal-strong);
-  border-color: var(--color-signal-strong);
-  color: var(--color-signal-ink);
-  box-shadow: var(--shadow-card);
+  background: var(--color-ink);
+  color: #ffffff;
 }
 
 .ui-btn--primary:hover:not(:disabled) {
-  background: var(--color-signal-hover);
-  border-color: var(--color-signal-hover);
+  background: var(--color-ink-hover);
 }
 
 .ui-btn--secondary {
-  background: var(--color-surface-raised);
-  border-color: var(--color-line);
+  background: var(--color-surface);
   color: var(--color-ink);
-  box-shadow: var(--shadow-card);
 }
 
 .ui-btn--secondary:hover:not(:disabled) {
-  background: var(--color-surface);
-  border-color: #b9c0ae;
+  background: var(--color-line);
 }
 
 .ui-btn--ghost {
   background: transparent;
-  color: var(--color-ink);
+  color: inherit;
 }
 
 .ui-btn--ghost:hover:not(:disabled) {
-  background: var(--color-surface);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .ui-btn--danger {
   background: var(--color-danger);
-  border-color: var(--color-danger);
   color: #ffffff;
-  box-shadow: var(--shadow-card);
 }
 
 .ui-btn--danger:hover:not(:disabled) {
-  background: #8f1c13;
-  border-color: #8f1c13;
+  background: var(--color-danger-hover);
 }
 
 .ui-btn__spinner {

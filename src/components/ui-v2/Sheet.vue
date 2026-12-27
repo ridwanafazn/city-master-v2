@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
-import { X } from '@lucide/vue'
+import { PhX } from '@phosphor-icons/vue'
 import IconButton from './IconButton.vue'
 import { useNativeDialog } from './useNativeDialog'
 
@@ -54,7 +54,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
             </p>
           </div>
           <IconButton label="Tutup" variant="ghost" @click="close">
-            <X :size="18" />
+            <PhX :size="18" />
           </IconButton>
         </header>
 
@@ -91,7 +91,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
 }
 
 .ui-sheet::backdrop {
-  background: rgba(20, 22, 15, 0.5);
+  background: rgba(21, 23, 26, 0.6);
 }
 
 .ui-sheet__panel {
@@ -100,9 +100,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
   max-height: 90dvh;
   padding: var(--space-3) var(--space-5)
     calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
-  border: 1px solid var(--color-line);
-  border-bottom: 0;
-  border-radius: 16px 16px 0 0;
+  border-radius: 28px 28px 0 0;
   background: var(--color-paper);
   box-shadow: var(--shadow-raised);
   overflow-y: auto;
@@ -130,14 +128,14 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
 .ui-sheet__title {
   margin: 0;
   font-weight: 700;
-  font-size: var(--text-h3);
+  font-size: var(--text-h2);
   line-height: var(--leading-snug);
 }
 
 .ui-sheet__description {
   margin: 6px 0 0;
   color: var(--color-muted);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   line-height: var(--leading-relaxed);
 }
 
@@ -156,8 +154,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
 @media (min-width: 641px) {
   .ui-sheet__panel {
     margin-bottom: 24px;
-    border-bottom: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
+      border-radius: var(--radius-card);
   }
 }
 

@@ -1,100 +1,62 @@
 <template>
-  <div class="ui-v2-scope app-shell">
-    <div class="app-layout">
-      <aside class="app-sidebar">
-        <RouterLink to="/app" class="app-brand">
-          <span class="app-brand__mark">JYMZ</span>
-        </RouterLink>
-
-        <nav class="app-nav" aria-label="Navigasi utama">
-          <RouterLink
-            v-for="item in navItems"
-            :key="item.to"
-            :to="item.to"
-            class="app-nav__item"
-            :class="{ 'is-active': isActive(item) }"
-            :aria-current="isActive(item) ? 'page' : undefined"
-            @mouseenter="prefetchRoute(item.to)"
-            @focus="prefetchRoute(item.to)"
-            @touchstart.passive="prefetchRoute(item.to)"
-          >
-            <component :is="item.icon" :size="18" :stroke-width="1.8" aria-hidden="true" />
-            <span>{{ item.label }}</span>
-          </RouterLink>
-        </nav>
-
+  <div class="ui-v2-scope app-shell" :class="{ 'in-session': inSession }">
+    <header class="app-top">
+      <RouterLink to="/app" class="brand">JYMZ</RouterLink>
+      <nav class="app-nav" aria-label="Navigasi utama">
         <RouterLink
-          to="/app/account"
-          class="app-account"
-          @mouseenter="prefetchRoute('/app/account')"
-          @focus="prefetchRoute('/app/account')"
-          @touchstart.passive="prefetchRoute('/app/account')"
+          v-for="item in navItems"
+          :key="item.to"
+          :to="item.to"
+          class="app-nav__item"
+          :class="{ 'is-active': isActive(item) }"
+          :aria-current="isActive(item) ? 'page' : undefined"
+          @mouseenter="prefetchRoute(item.to)"
+          @focus="prefetchRoute(item.to)"
+          @touchstart.passive="prefetchRoute(item.to)"
         >
-          <span class="app-avatar" aria-hidden="true">{{ initials }}</span>
-          <span class="app-account__copy">
-            <strong>{{ auth.displayName }}</strong>
-            <small>{{ auth.email || 'Akun JYMZ' }}</small>
-          </span>
-          <Settings :size="16" aria-hidden="true" />
-        </RouterLink>
-      </aside>
-
-      <div class="app-workspace">
-        <header class="app-worktop">
-          <RouterLink to="/app" class="app-brand app-brand--compact">
-            <span class="app-brand__mark">JYMZ</span>
-          </RouterLink>
-          <RouterLink
-            to="/app/account"
-            class="app-avatar-link"
-            :aria-label="`Akun ${auth.displayName}`"
-          >
-            <span class="app-avatar" aria-hidden="true">{{ initials }}</span>
-          </RouterLink>
-        </header>
-
-        <div v-if="wake.visible.value" class="app-wake">
-          <ServerWakeBanner
-            :state="wake.state.value"
-            :elapsed-seconds="wake.elapsed.value"
-            :can-retry="wake.canRetry.value"
-            @retry="wake.retry"
+          <component
+            :is="item.icon"
+            :size="24"
+            :weight="isActive(item) ? 'fill' : 'bold'"
+            aria-hidden="true"
           />
-        </div>
+          <span>{{ item.label }}</span>
+        </RouterLink>
+      </nav>
+      <RouterLink
+        to="/app/account"
+        class="app-account"
+        :aria-label="`Akun ${auth.displayName}`"
+        @mouseenter="prefetchRoute('/app/account')"
+        @focus="prefetchRoute('/app/account')"
+      >
+        <PhGearSix :size="26" :weight="route.path === '/app/account' ? 'fill' : 'bold'" aria-hidden="true" />
+      </RouterLink>
+    </header>
 
-        <main class="app-main">
-          <RouterView v-slot="{ Component }">
-            <Transition name="page" mode="out-in">
-              <component :is="Component" />
-            </Transition>
-          </RouterView>
-        </main>
-      </div>
+    <div v-if="wake.visible.value" class="app-wake">
+      <ServerWakeBanner
+        :state="wake.state.value"
+        :elapsed-seconds="wake.elapsed.value"
+        :can-retry="wake.canRetry.value"
+        @retry="wake.retry"
+      />
     </div>
 
-    <nav class="app-bottom" aria-label="Navigasi utama mobile">
-      <RouterLink
-        v-for="item in navItems"
-        :key="item.to"
-        :to="item.to"
-        class="app-bottom__item"
-        :class="{ 'is-active': isActive(item) }"
-        :aria-current="isActive(item) ? 'page' : undefined"
-        @mouseenter="prefetchRoute(item.to)"
-        @focus="prefetchRoute(item.to)"
-        @touchstart.passive="prefetchRoute(item.to)"
-      >
-        <component :is="item.icon" :size="20" :stroke-width="1.8" aria-hidden="true" />
-        <span>{{ item.shortLabel }}</span>
-      </RouterLink>
-    </nav>
+    <main class="app-main">
+      <RouterView v-slot="{ Component }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </RouterView>
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, type Component } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
-import { ChartColumn, ClipboardList, Dumbbell, House, Settings, UserRound } from '@lucide/vue'
+import { PhBarbell, PhCalendarDots, PhChartBar, PhGearSix, PhHouse, PhUserCircle } from '@phosphor-icons/vue'
 import ServerWakeBanner from '../ui-v2/ServerWakeBanner.vue'
 import { useServerWake } from '../../lib/useServerWake'
 import { useAuthStore } from '../../stores/authStore'
@@ -102,7 +64,6 @@ import { useAuthStore } from '../../stores/authStore'
 interface NavItem {
   to: string
   label: string
-  shortLabel: string
   icon: Component
   exact?: boolean
 }
@@ -116,11 +77,11 @@ onMounted(() => {
 })
 
 const navItems: NavItem[] = [
-  { to: '/app', label: 'Hari ini', shortLabel: 'Hari ini', icon: House, exact: true },
-  { to: '/app/plans', label: 'Program', shortLabel: 'Program', icon: ClipboardList },
-  { to: '/app/workouts', label: 'Sesi', shortLabel: 'Sesi', icon: Dumbbell },
-  { to: '/app/progress', label: 'Progres', shortLabel: 'Progres', icon: ChartColumn },
-  { to: '/app/profile', label: 'Profil', shortLabel: 'Profil', icon: UserRound },
+  { to: '/app', label: 'Hari ini', icon: PhHouse, exact: true },
+  { to: '/app/plans', label: 'Program', icon: PhCalendarDots },
+  { to: '/app/workouts', label: 'Sesi', icon: PhBarbell },
+  { to: '/app/progress', label: 'Progres', icon: PhChartBar },
+  { to: '/app/profile', label: 'Profil', icon: PhUserCircle },
 ]
 
 /**
@@ -152,239 +113,124 @@ function isActive(item: NavItem): boolean {
   return route.path === item.to || route.path.startsWith(`${item.to}/`)
 }
 
-const initials = computed(() => {
-  const words = auth.displayName.trim().split(/\s+/).filter(Boolean)
-  const first = words[0]?.[0] ?? 'J'
-  const second = words.length > 1 ? words[1]?.[0] : ''
-  return `${first}${second}`.toUpperCase()
-})
+// A session fills a phone screen, so the bars step aside for it there.
+const inSession = computed(() => route.path.startsWith('/app/workouts/'))
 </script>
 
 <style scoped>
 .app-shell {
   min-height: 100dvh;
-  background: var(--color-paper);
-  color: var(--color-ink);
 }
 
-.app-layout {
-  display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
-  min-height: 100dvh;
-}
-
-.app-sidebar {
-  position: sticky;
-  top: 0;
+.app-top {
   display: flex;
-  height: 100dvh;
-  flex-direction: column;
-  gap: 32px;
-  padding: 24px 16px;
-  border-right: 1px solid var(--color-line);
-  background: var(--color-paper);
-}
-
-.app-brand {
-  display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
-  min-height: var(--touch-target);
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.app-brand__mark {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 14px var(--gutter-desktop);
 }
 
 .app-nav {
-  display: grid;
-  gap: 2px;
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
 }
 
 .app-nav__item {
   display: flex;
+  min-height: 48px;
   align-items: center;
-  gap: 10px;
-  min-height: var(--touch-target);
-  padding: 0 12px;
-  border-radius: var(--radius-control);
-  color: var(--color-muted);
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: 600;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  font-weight: 500;
   text-decoration: none;
-  transition:
-    background-color var(--motion-fast) var(--ease-exit),
-    color var(--motion-fast) var(--ease-exit);
+  transition: background-color var(--motion-fast) var(--ease-exit);
 }
 
-.app-nav__item:hover {
+.app-nav__item:hover,
+.app-account:hover {
   background: var(--color-surface);
-  color: var(--color-ink);
 }
 
 .app-nav__item.is-active {
-  background: var(--color-surface);
-  color: var(--color-ink);
-}
-
-.app-nav__item.is-active :deep(svg) {
   color: var(--color-signal-strong);
+  font-weight: 600;
 }
 
 .app-account {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 56px;
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.app-avatar {
-  display: inline-grid;
-  width: 36px;
-  height: 36px;
+  display: grid;
+  width: 48px;
+  height: 48px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid var(--color-line);
   border-radius: 50%;
-  background: var(--color-surface);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-  font-weight: 600;
+  color: var(--color-ink);
 }
 
-.app-account__copy {
-  display: grid;
-  min-width: 0;
-  flex: 1 1 auto;
-  gap: 2px;
-}
-
-.app-account__copy strong {
-  overflow: hidden;
-  font-size: var(--text-small);
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.app-account__copy small {
-  overflow: hidden;
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-label);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.app-workspace {
-  min-width: 0;
-}
-
-.app-worktop {
-  display: none;
-}
-
-.app-wake {
+.app-wake,
+.app-main {
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 16px var(--gutter-desktop) 0;
+  padding: 0 var(--gutter-desktop);
 }
 
 .app-main {
-  width: 100%;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: 32px var(--gutter-desktop) 64px;
-}
-
-.app-bottom {
-  display: none;
+  padding-top: 20px;
+  padding-bottom: 80px;
 }
 
 @media (max-width: 1023px) {
-  .app-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .app-sidebar {
-    display: none;
-  }
-
-  .app-worktop {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
+  .app-top {
     justify-content: space-between;
-    padding: 8px var(--gutter-mobile);
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-paper);
+    padding: 10px var(--gutter-mobile);
   }
 
-  .app-brand--compact {
-    align-items: center;
-  }
-
-  .app-avatar-link {
-    display: inline-flex;
-    min-width: var(--touch-target);
-    min-height: var(--touch-target);
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-  }
-
-  .app-wake {
-    padding: 12px var(--gutter-mobile) 0;
-  }
-
-  .app-main {
-    padding: 20px var(--gutter-mobile) 96px;
-  }
-
-  .app-bottom {
+  .app-nav {
     position: fixed;
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: 30;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-header);
+    justify-content: center;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--color-line);
     background: var(--color-paper);
   }
 
-  .app-bottom__item {
-    display: flex;
-    min-height: 48px;
+  .app-nav__item {
+    max-width: 128px;
+    min-height: 54px;
+    flex: 1 1 0;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
+    padding: 0;
     border-radius: var(--radius-control);
-    color: var(--color-muted);
-    font-family: var(--font-body);
     font-size: var(--text-label);
-    font-weight: 600;
-    text-decoration: none;
+    line-height: 1.2;
+    white-space: nowrap;
   }
 
-  .app-bottom__item.is-active {
-    background: var(--color-surface);
-    color: var(--color-signal-strong);
+  .app-wake {
+    padding: 0 var(--gutter-mobile) 12px;
+  }
+
+  .app-main {
+    padding: 8px var(--gutter-mobile) 112px;
+  }
+}
+
+@media (max-width: 767px) {
+  .in-session .app-top {
+    display: none;
+  }
+
+  .in-session .app-main {
+    padding-top: 0;
+    padding-bottom: 48px;
   }
 }
 </style>

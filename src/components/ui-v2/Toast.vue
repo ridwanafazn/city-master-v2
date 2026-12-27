@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { CircleAlert, CircleCheck, Info, WifiOff, X } from '@lucide/vue'
+import { PhWarningCircle, PhCheckCircle, PhInfo, PhWifiSlash, PhX } from '@phosphor-icons/vue'
 import IconButton from './IconButton.vue'
 
 type ToastVariant = 'success' | 'error' | 'info' | 'offline'
@@ -24,10 +24,10 @@ const emit = defineEmits<{
 }>()
 
 const icon = computed(() => {
-  if (props.variant === 'success') return CircleCheck
-  if (props.variant === 'error') return CircleAlert
-  if (props.variant === 'offline') return WifiOff
-  return Info
+  if (props.variant === 'success') return PhCheckCircle
+  if (props.variant === 'error') return PhWarningCircle
+  if (props.variant === 'offline') return PhWifiSlash
+  return PhInfo
 })
 
 const role = computed(() => (props.variant === 'error' || props.variant === 'offline' ? 'alert' : 'status'))
@@ -50,7 +50,7 @@ const role = computed(() => (props.variant === 'error' || props.variant === 'off
       <slot name="action" />
     </div>
     <IconButton v-if="dismissible" label="Tutup notifikasi" variant="ghost" @click="emit('dismiss')">
-      <X :size="18" />
+      <PhX :size="18" />
     </IconButton>
   </div>
 </template>
@@ -62,7 +62,6 @@ const role = computed(() => (props.variant === 'error' || props.variant === 'off
   gap: 12px;
   width: 100%;
   padding: 12px 12px 12px 14px;
-  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-raised);
@@ -98,32 +97,16 @@ const role = computed(() => (props.variant === 'error' || props.variant === 'off
   align-self: center;
 }
 
-.ui-toast--success {
-  border-color: #cfe6bf;
-}
-
 .ui-toast--success .ui-toast__icon {
   color: var(--color-success-ink);
-}
-
-.ui-toast--error {
-  border-color: #f7d1cd;
 }
 
 .ui-toast--error .ui-toast__icon {
   color: var(--color-danger);
 }
 
-.ui-toast--info {
-  border-color: #c7d8fb;
-}
-
 .ui-toast--info .ui-toast__icon {
   color: var(--color-data);
-}
-
-.ui-toast--offline {
-  border-color: #f2d9b2;
 }
 
 .ui-toast--offline .ui-toast__icon {

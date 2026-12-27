@@ -16,7 +16,6 @@ export default {
         signal: 'var(--color-signal)',
         'signal-strong': 'var(--color-signal-strong)',
         data: 'var(--color-data)',
-        success: 'var(--color-success)',
         'success-ink': 'var(--color-success-ink)',
         'success-bg': 'var(--color-success-bg)',
         danger: 'var(--color-danger)',
@@ -25,7 +24,7 @@ export default {
         'warning-bg': 'var(--color-warning-bg)',
       },
       fontFamily: {
-        body: ['Hanken Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['IBM Plex Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         none: '0',
@@ -45,9 +44,7 @@ export default {
         3: '3px',
       },
       boxShadow: {
-        card: 'var(--shadow-card)',
         raised: 'var(--shadow-raised)',
-        focus: 'var(--shadow-focus)',
       },
       maxWidth: {
         content: 'var(--content-max)',

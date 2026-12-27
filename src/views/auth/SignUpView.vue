@@ -29,19 +29,19 @@
         :error="passwordError"
       />
 
-      <p v-if="formError" class="auth-alert" role="alert">{{ formError }}</p>
-      <p v-if="!isAuthConfigured" class="auth-alert auth-alert--muted" role="status">
+      <p v-if="formError" class="note note--error" role="alert">{{ formError }}</p>
+      <p v-if="!isAuthConfigured" class="note" role="status">
         Pendaftaran belum aktif di lingkungan ini.
       </p>
 
-      <AppButton type="submit" block :loading="submitting">
+      <AppButton type="submit" block size="lg" :loading="submitting">
         {{ submitting ? 'Membuat akun' : 'Buat akun' }}
       </AppButton>
     </form>
 
     <p class="auth-switch">
       Sudah punya akun?
-      <RouterLink :to="{ name: 'sign-in', query: { redirectTo } }">Masuk</RouterLink>
+      <RouterLink class="text-link" :to="{ name: 'sign-in', query: { redirectTo } }">Masuk</RouterLink>
     </p>
   </AuthShell>
 </template>
@@ -113,43 +113,10 @@ async function submit() {
 <style scoped>
 .auth-form {
   display: grid;
-  gap: var(--space-4);
-}
-
-.auth-alert {
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #f7d1cd;
-  border-radius: var(--radius-control);
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-  font-size: var(--text-small);
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.auth-alert--muted {
-  border-color: var(--color-line);
-  background: var(--color-surface);
-  color: var(--color-muted);
-  font-weight: 500;
+  gap: 18px;
 }
 
 .auth-switch {
-  margin: var(--space-4) 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-small);
-}
-
-.auth-switch a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  padding: 0 4px;
-  margin: -12px -4px;
-  color: var(--color-signal-strong);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  margin: 14px 0 0;
 }
 </style>

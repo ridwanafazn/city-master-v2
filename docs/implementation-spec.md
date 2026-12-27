@@ -52,7 +52,7 @@ Stack yang dipakai:
 | Layer | Implementasi |
 |---|---|
 | Frontend | Vue 3.5, Vite 8, TypeScript, Pinia, Vue Router, Axios |
-| UI | CSS tokens + 21 primitives; Lucide; tanpa chart/animasi library |
+| UI | CSS tokens + 21 primitives; Phosphor; tanpa chart/animasi library |
 | Backend | FastAPI, SQLAlchemy, Alembic, Neon Postgres |
 | Auth | Neon Auth / Better Auth session + short-lived JWT |
 | Hosting | Cloudflare Pages + Railway Free |
@@ -390,17 +390,13 @@ perlakukan browser profile sebagai data sensitif.
 
 ### Arah visual
 
-**Signal Editorial / field manual**, bukan dashboard SaaS:
+Dasar putih, dan tiap hari latihan punya satu warna panel yang sama di semua layar:
 
-- paper `#F8F7F4`, ink `#14160F`, muted `#5A5E4E`;
-- signal `#D9480F` sebagai accent; teks/CTA `#C2410C`;
-- biru hanya metrik/data; hijau hanya success/readiness; merah hanya danger;
+- oranye `#FF6A2B`, biru `#2F66F0`, hijau `#A4D65E`, kuning `#FFC93C`, biru muda `#8FD0F5`;
+- ink `#15171A`, muted `#5B5E60`;
 - tanpa dark mode;
-- Lucide satu-satunya ikon;
-- tanpa chart/animasi library besar;
-- tabel/rule untuk data berulang; kartu hanya unit mandiri;
-- tanpa eyebrow, nomor section dekoratif, border kiri berwarna, kartu dalam
-  kartu, empat kartu statistik seragam, mono untuk paragraf, gradient text.
+- Phosphor satu-satunya ikon;
+- tanpa chart/animasi library besar.
 
 Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
 
@@ -408,10 +404,10 @@ Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
 
 | Item | Nilai |
 |---|---|
-| Font | Hanken Grotesk variable, 34,7 KB |
-| Radius | 10 px control, 12 px card, 999 px pill |
+| Font | IBM Plex Sans variable 46 KB, IBM Plex Sans Condensed 700 19 KB |
+| Radius | 14 px control, 24 px card, 999 px pill |
 | Touch target | minimal 44×44 px |
-| Max width | 1240 px |
+| Max width | 1312 px |
 | Measure | 68 ch |
 | Motion | 160/200/240 ms, entrance `cubic-bezier(.2,.8,.2,1)` |
 | Reduced motion | guard global |
@@ -456,8 +452,8 @@ Toast, Skeleton, EmptyState, ErrorState, ServerWakeBanner
 
 ### Responsive dan aksesibilitas
 
-- ≥1024 px: sidebar 232 px; <1024 px: bottom nav 5 item.
-- Workout set-editor berubah ke dua kolom ≤900 px.
+- ≥1024 px: menu di atas; <1024 px: bottom nav 5 item.
+- Di ponsel, layar sesi memakai seluruh layar tanpa menu.
 - Semua form control punya label terlihat; placeholder bukan label.
 - Status selalu punya teks/ikon, bukan warna saja.
 - Focus ring 2 px signal terlihat.
