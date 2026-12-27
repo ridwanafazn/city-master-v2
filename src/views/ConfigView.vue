@@ -113,7 +113,7 @@
           </dl>
           <AppButton type="submit" block size="lg" :loading="store.isProcessing">
             Buat program
-            <PhArrowRight :size="22" aria-hidden="true" />
+            <IconArrowRight :size="22" aria-hidden="true" />
           </AppButton>
         </aside>
       </form>
@@ -124,7 +124,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhArrowRight } from '@phosphor-icons/vue'
+import { IconArrowRight } from '../lib/icons'
 import AppButton from '../components/ui-v2/AppButton.vue'
 import AppInput from '../components/ui-v2/AppInput.vue'
 import AppSelect from '../components/ui-v2/AppSelect.vue'

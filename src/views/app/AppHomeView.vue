@@ -13,7 +13,7 @@
     <GuestPlanOffer v-if="auth.profileComplete" />
 
     <p v-if="stale && savedAt && !refreshing" class="note">
-      Ini data terakhir dari pukul {{ savedAtLabel }}. Muat ulang saat koneksi stabil.
+      Ini data terakhir dari pukul {{ savedAtLabel }}. Refresh saat koneksi stabil.
     </p>
 
     <div v-if="loading" class="days" aria-busy="true" aria-label="Memuat hari ini">
@@ -44,7 +44,7 @@
         >
           <template #actions>
             <AppButton size="lg" @click="continueWorkout">
-              <PhPlay :size="22" weight="fill" aria-hidden="true" />
+              <IconPlay :size="22" aria-hidden="true" />
               Lanjutkan sesi
             </AppButton>
           </template>
@@ -65,7 +65,7 @@
           </ul>
           <template #actions>
             <AppButton size="lg" :loading="starting" @click="startNextSession">
-              <PhPlay v-if="!starting" :size="22" weight="fill" aria-hidden="true" />
+              <IconPlay v-if="!starting" :size="22" aria-hidden="true" />
               Mulai sesi
             </AppButton>
           </template>
@@ -89,10 +89,10 @@
         title="Belum ada program"
         description="Buat program dari profil Anda. Sesi berikutnya akan tampil di sini."
       >
-        <template #icon><PhCalendarDots :size="40" /></template>
+        <template #icon><IconCalendar :size="40" /></template>
         <template #action>
           <AppButton @click="router.push('/app/plans/new')">
-            <PhPlus :size="20" aria-hidden="true" />
+            <IconPlus :size="20" aria-hidden="true" />
             Buat program
           </AppButton>
         </template>
@@ -119,8 +119,8 @@
             <template v-if="workoutsLast28Days">{{ workoutsLast28Days }} sesi dalam 4 minggu terakhir.</template>
           </p>
           <AppButton variant="secondary" class="week__refresh" :loading="refreshing" @click="refresh">
-            <PhArrowsClockwise v-if="!refreshing" :size="20" aria-hidden="true" />
-            Muat ulang
+            <IconRefresh v-if="!refreshing" :size="20" aria-hidden="true" />
+            Refresh
           </AppButton>
         </section>
 
@@ -139,7 +139,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhArrowsClockwise, PhCalendarDots, PhPlay, PhPlus } from '@phosphor-icons/vue'
+import { IconRefresh, IconCalendar, IconPlay, IconPlus } from '../../lib/icons'
 import DayPanel from '../../components/plans/DayPanel.vue'
 import SessionRow from '../../components/progress/SessionRow.vue'
 import GuestPlanOffer from '../../components/plans/GuestPlanOffer.vue'

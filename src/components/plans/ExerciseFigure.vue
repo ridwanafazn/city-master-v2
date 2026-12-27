@@ -8,13 +8,13 @@
       decoding="async"
       @error="failed = src"
     />
-    <PhBarbell v-else-if="fallback" :size="56" aria-hidden="true" />
+    <IconBarbell v-else-if="fallback" :size="56" aria-hidden="true" />
   </span>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { PhBarbell } from '@phosphor-icons/vue'
+import { IconBarbell } from '../../lib/icons'
 
 withDefaults(
   defineProps<{ src?: string | null; alt?: string; eager?: boolean; fallback?: boolean }>(),

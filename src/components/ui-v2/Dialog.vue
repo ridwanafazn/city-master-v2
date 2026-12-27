@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
-import { PhX } from '@phosphor-icons/vue'
+import { IconClose } from '../../lib/icons'
 import AppButton from './AppButton.vue'
 import IconButton from './IconButton.vue'
 import { useNativeDialog } from './useNativeDialog'
@@ -60,7 +60,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
         <header class="ui-dialog__header">
           <h2 :id="titleId" class="ui-dialog__title">{{ title }}</h2>
           <IconButton label="Tutup" variant="ghost" @click="close">
-            <PhX :size="22" />
+            <IconClose :size="22" />
           </IconButton>
         </header>
 

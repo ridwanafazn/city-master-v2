@@ -16,8 +16,7 @@
         >
           <component
             :is="item.icon"
-            :size="26"
-            :weight="isActive(item) ? 'fill' : 'bold'"
+            :size="28"
             aria-hidden="true"
           />
           <span>{{ item.label }}</span>
@@ -30,7 +29,7 @@
         @mouseenter="prefetchRoute('/app/account')"
         @focus="prefetchRoute('/app/account')"
       >
-        <PhGearSix :size="26" :weight="route.path === '/app/account' ? 'fill' : 'bold'" aria-hidden="true" />
+        <IconSettings :size="26" aria-hidden="true" />
       </RouterLink>
     </header>
 
@@ -56,7 +55,7 @@
 <script setup lang="ts">
 import { computed, onMounted, type Component } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
-import { PhBarbell, PhCalendarDots, PhChartBar, PhGearSix, PhHouse, PhUserCircle } from '@phosphor-icons/vue'
+import { IconBarbell, IconCalendar, IconChart, IconSettings, IconHome, IconPerson } from '../../lib/icons'
 import ServerWakeBanner from '../ui-v2/ServerWakeBanner.vue'
 import { useServerWake } from '../../lib/useServerWake'
 import { useAuthStore } from '../../stores/authStore'
@@ -77,11 +76,11 @@ onMounted(() => {
 })
 
 const navItems: NavItem[] = [
-  { to: '/app', label: 'Hari ini', icon: PhHouse, exact: true },
-  { to: '/app/plans', label: 'Program', icon: PhCalendarDots },
-  { to: '/app/workouts', label: 'Sesi', icon: PhBarbell },
-  { to: '/app/progress', label: 'Progres', icon: PhChartBar },
-  { to: '/app/profile', label: 'Profil', icon: PhUserCircle },
+  { to: '/app', label: 'Hari ini', icon: IconHome, exact: true },
+  { to: '/app/plans', label: 'Program', icon: IconCalendar },
+  { to: '/app/workouts', label: 'Sesi', icon: IconBarbell },
+  { to: '/app/progress', label: 'Progres', icon: IconChart },
+  { to: '/app/profile', label: 'Profil', icon: IconPerson },
 ]
 
 /**
@@ -194,23 +193,33 @@ const inSession = computed(() => route.path.startsWith('/app/workouts/'))
     bottom: 0;
     left: 0;
     z-index: var(--z-header);
-    justify-content: center;
+    justify-content: space-around;
+    gap: 0;
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
     background: var(--color-surface);
     box-shadow: var(--shadow-mid);
   }
 
   .app-nav__item {
-    max-width: 128px;
-    min-height: 54px;
-    flex: 1 1 0;
-    flex-direction: column;
+    position: relative;
+    width: 60px;
+    min-height: 52px;
     justify-content: center;
-    gap: 3px;
     padding: 0;
-    border-radius: var(--radius-control);
-    font-size: var(--text-label);
-    line-height: 1.2;
+  }
+
+  .app-nav__item.is-active {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+
+  /* Icons only on small screens. The name stays for screen readers. */
+  .app-nav__item span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
   }
 

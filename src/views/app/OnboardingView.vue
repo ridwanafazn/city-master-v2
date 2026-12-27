@@ -129,7 +129,7 @@
           @click="next"
         >
           Lanjut
-          <PhArrowRight :size="20" aria-hidden="true" />
+          <IconArrowRight :size="20" aria-hidden="true" />
         </AppButton>
         <AppButton
           v-else
@@ -147,7 +147,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhArrowRight } from '@phosphor-icons/vue'
+import { IconArrowRight } from '../../lib/icons'
 import { dayTone } from '../../lib/dayTone'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'

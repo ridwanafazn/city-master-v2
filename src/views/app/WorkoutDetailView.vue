@@ -8,7 +8,7 @@
       <header class="stage" :class="dayTone(workout.day_number)">
         <div class="stage__bar">
           <RouterLink to="/app/workouts" class="stage__back">
-            <PhArrowLeft :size="22" aria-hidden="true" />
+            <IconArrowLeft :size="22" aria-hidden="true" />
             <span>Riwayat sesi</span>
           </RouterLink>
           <h1>{{ sessionTitle(workout.title) }}</h1>
@@ -35,7 +35,7 @@
               class="stage__swap"
               @click="openSubstitute(activeExercise)"
             >
-              <PhArrowsClockwise :size="20" aria-hidden="true" />
+              <IconRefresh :size="20" aria-hidden="true" />
               <span>Ganti latihan</span>
             </AppButton>
           </div>
@@ -50,7 +50,7 @@
             :aria-current="activeExerciseId === exercise.id ? 'step' : undefined"
             @click="activeExerciseId = exercise.id"
           >
-            <PhCheck v-if="exercise.sets.length && activeExerciseId !== exercise.id" :size="22" aria-hidden="true" />
+            <IconCheck v-if="exercise.sets.length && activeExerciseId !== exercise.id" :size="22" aria-hidden="true" />
             <template v-else>{{ index + 1 }}</template>
           </button>
         </nav>
@@ -68,12 +68,12 @@
 
       <div class="split">
         <div v-if="activeExercise" class="log">
-          <div v-if="restRunning" class="rest" role="timer" aria-label="Istirahat">
-            <PhTimer :size="28" aria-hidden="true" />
+          <div v-if="restRunning" class="rest" role="timer" aria-label="Rest">
+            <IconTimer :size="28" aria-hidden="true" />
             <strong>{{ restLabel }}</strong>
-            <span class="rest__copy">Istirahat</span>
+            <span class="rest__copy">Rest</span>
             <AppButton variant="ghost" size="sm" aria-label="Tambah 30 detik" @click="addRest(30)">
-              <PhPlus :size="20" aria-hidden="true" />
+              <IconPlus :size="20" aria-hidden="true" />
               30 detik
             </AppButton>
             <AppButton variant="ghost" size="sm" @click="stopRest">Lewati</AppButton>
@@ -90,7 +90,7 @@
                 <label :for="`weight-${activeExercise.id}`">Beban dalam kg</label>
                 <div>
                   <IconButton label="Kurangi beban" variant="solid" size="lg" @click="adjustDraft('weight_kg', -2.5, 0)">
-                    <PhMinus :size="24" />
+                    <IconMinus :size="24" />
                   </IconButton>
                   <input
                     :id="`weight-${activeExercise.id}`"
@@ -101,16 +101,16 @@
                     inputmode="decimal"
                   />
                   <IconButton label="Tambah beban" variant="solid" size="lg" @click="adjustDraft('weight_kg', 2.5, 0)">
-                    <PhPlus :size="24" />
+                    <IconPlus :size="24" />
                   </IconButton>
                 </div>
               </div>
 
               <div class="stepper">
-                <label :for="`reps-${activeExercise.id}`">Repetisi</label>
+                <label :for="`reps-${activeExercise.id}`">Reps</label>
                 <div>
-                  <IconButton label="Kurangi repetisi" variant="solid" size="lg" @click="adjustDraft('reps', -1)">
-                    <PhMinus :size="24" />
+                  <IconButton label="Kurangi reps" variant="solid" size="lg" @click="adjustDraft('reps', -1)">
+                    <IconMinus :size="24" />
                   </IconButton>
                   <input
                     :id="`reps-${activeExercise.id}`"
@@ -119,15 +119,15 @@
                     min="0"
                     inputmode="numeric"
                   />
-                  <IconButton label="Tambah repetisi" variant="solid" size="lg" @click="adjustDraft('reps', 1)">
-                    <PhPlus :size="24" />
+                  <IconButton label="Tambah reps" variant="solid" size="lg" @click="adjustDraft('reps', 1)">
+                    <IconPlus :size="24" />
                   </IconButton>
                 </div>
               </div>
             </div>
 
-            <div class="effort" role="group" aria-label="Tingkat usaha RPE">
-              <span>Tingkat usaha RPE, 10 paling berat</span>
+            <div class="effort" role="group" aria-label="RPE">
+              <span>RPE, 10 paling berat</span>
               <div class="effort__row">
                 <Chip
                   v-for="value in [6, 7, 8, 9, 10]"
@@ -146,12 +146,12 @@
               class="ui-v2-control"
               rows="2"
               :aria-label="`Catatan set untuk ${exerciseName(activeExercise.exercise_name)}`"
-              placeholder="Contoh repetisi terakhir terasa berat"
+              placeholder="Contoh reps terakhir terasa berat"
             />
 
             <div class="editor__actions">
               <AppButton type="submit" size="lg" :loading="workoutStore.saving">
-                <PhCheck v-if="!workoutStore.saving" :size="22" aria-hidden="true" />
+                <IconCheck v-if="!workoutStore.saving" :size="22" aria-hidden="true" />
                 Catat set
               </AppButton>
               <AppButton variant="ghost" size="lg" @click="notesVisible = !notesVisible">
@@ -172,8 +172,8 @@
                     <input v-model.number="editDraft.weight_kg" type="number" min="0" step="0.5" class="ui-v2-control" :aria-label="`Beban set ${set.set_number}`" />
                   </label>
                   <label>
-                    Kali
-                    <input v-model.number="editDraft.reps" type="number" min="0" class="ui-v2-control" :aria-label="`Repetisi set ${set.set_number}`" />
+                    Reps
+                    <input v-model.number="editDraft.reps" type="number" min="0" class="ui-v2-control" :aria-label="`Reps set ${set.set_number}`" />
                   </label>
                   <label>
                     RPE
@@ -201,10 +201,10 @@
                     </template>
                     <template v-else>
                       <IconButton :label="`Ubah set ${set.set_number}`" @click="startEdit(set)">
-                        <PhPencilSimple :size="22" />
+                        <IconEdit :size="22" />
                       </IconButton>
                       <IconButton :label="`Hapus set ${set.set_number}`" @click="confirmingSetId = set.id">
-                        <PhTrash :size="22" />
+                        <IconTrash :size="22" />
                       </IconButton>
                     </template>
                   </span>
@@ -220,7 +220,7 @@
             <dl class="facts">
               <div><dt>Durasi</dt><dd>{{ elapsedLabel }}</dd></div>
               <div><dt>Set</dt><dd>{{ workout.total_sets }}</dd></div>
-              <div><dt>Total repetisi</dt><dd>{{ workout.total_reps }}</dd></div>
+              <div><dt>Total reps</dt><dd>{{ workout.total_reps }}</dd></div>
               <div><dt>Total beban</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
             </dl>
           </section>
@@ -240,9 +240,9 @@
       </div>
 
       <section v-if="workout.status === 'completed'" aria-labelledby="feedback-title">
-        <div class="section-head"><h2 id="feedback-title">Masukan dan keamanan</h2></div>
+        <div class="section-head"><h2 id="feedback-title">Feedback dan keamanan</h2></div>
         <div class="feedback-grid">
-          <FeedbackForm :plan-id="workout.plan_id" :workout-id="workout.id" title="Masukan sesi" />
+          <FeedbackForm :plan-id="workout.plan_id" :workout-id="workout.id" title="Feedback sesi" />
           <SafetyReportForm
             v-if="safetyExercises.length"
             :plan-id="workout.plan_id"
@@ -264,7 +264,7 @@
       <template v-if="workout">
         <dl class="facts">
           <div><dt>Set</dt><dd>{{ workout.total_sets }}</dd></div>
-          <div><dt>Total repetisi</dt><dd>{{ workout.total_reps }}</dd></div>
+          <div><dt>Total reps</dt><dd>{{ workout.total_reps }}</dd></div>
           <div><dt>Total beban</dt><dd>{{ formatKg(workout.total_volume_kg) }}</dd></div>
           <div><dt>Durasi</dt><dd>{{ elapsedLabel }}</dd></div>
         </dl>
@@ -302,15 +302,15 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
-  PhArrowLeft,
-  PhCheck,
-  PhMinus,
-  PhPencilSimple,
-  PhPlus,
-  PhArrowsClockwise,
-  PhTimer,
-  PhTrash,
-} from '@phosphor-icons/vue'
+  IconArrowLeft,
+  IconCheck,
+  IconMinus,
+  IconEdit,
+  IconPlus,
+  IconRefresh,
+  IconTimer,
+  IconTrash,
+} from '../../lib/icons'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import AppTextarea from '../../components/ui-v2/AppTextarea.vue'
 import ErrorState from '../../components/ui-v2/ErrorState.vue'
@@ -449,8 +449,8 @@ function toggleRpe(exerciseId: string, value: number) {
 const lastSet = computed(() => activeExercise.value?.sets.filter((set) => !set.deleted_at).at(-1))
 
 function setLabel(set: SetLog): string {
-  const reps = `${set.reps ?? 0} kali`
-  return set.weight_kg ? `${reps} ${set.weight_kg.toLocaleString('id-ID')} kg` : reps
+  const reps = `${set.reps ?? 0} reps`
+  return set.weight_kg ? `${set.weight_kg.toLocaleString('id-ID')} kg, ${reps}` : reps
 }
 
 function nextSetNumber(exercise: WorkoutExercise): number {

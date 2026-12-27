@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhCheck } from '@phosphor-icons/vue'
+import { IconCheck } from '../../lib/icons'
 
 withDefaults(
   defineProps<{
@@ -26,7 +26,7 @@ const emit = defineEmits<{
     :aria-pressed="selected"
     @click="emit('toggle')"
   >
-    <PhCheck v-if="selected" :size="20" aria-hidden="true" />
+    <IconCheck v-if="selected" :size="20" aria-hidden="true" />
     <slot />
   </button>
 </template>

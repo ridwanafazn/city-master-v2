@@ -4,16 +4,16 @@
     :description="
       token
         ? 'Password baru langsung menggantikan password lama.'
-        : 'Kami kirim tautan untuk membuat password baru ke email Anda.'
+        : 'Kami kirim link untuk membuat password baru ke email Anda.'
     "
   >
     <p v-if="sent" class="note note--ok" role="status">
-      Jika {{ email.trim() }} terdaftar, tautan reset sudah dikirim. Periksa juga folder spam.
+      Jika {{ email.trim() }} terdaftar, link reset sudah dikirim. Periksa juga folder spam.
     </p>
 
     <form v-else class="auth-form" novalidate @submit.prevent="submit">
       <p v-if="linkInvalid" class="note note--error" role="alert">
-        Tautan reset tidak valid atau sudah kedaluwarsa. Minta tautan baru.
+        Link reset tidak valid atau sudah kedaluwarsa. Minta link baru.
       </p>
 
       <template v-if="token">
@@ -48,12 +48,12 @@
 
       <p v-if="formError" class="note note--error" role="alert">{{ formError }}</p>
       <AppButton type="submit" block size="lg" :loading="submitting">
-        {{ token ? 'Simpan password' : 'Kirim tautan' }}
+        {{ token ? 'Simpan password' : 'Kirim link' }}
       </AppButton>
     </form>
 
     <p v-if="token" class="auth-switch">
-      <RouterLink class="text-link" :to="{ name: 'reset-password' }">Minta tautan baru</RouterLink>
+      <RouterLink class="text-link" :to="{ name: 'reset-password' }">Minta link baru</RouterLink>
     </p>
     <p class="auth-switch">
       <RouterLink class="text-link" :to="{ name: 'sign-in' }">Kembali ke halaman masuk</RouterLink>

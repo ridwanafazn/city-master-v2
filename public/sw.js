@@ -1,5 +1,5 @@
 // Opens the app without a connection. API and auth responses are never cached.
-const CACHE = 'jymz-v2'
+const CACHE = 'jymz-v3'
 const SHELL = '/'
 const MAX_ENTRIES = 150
 

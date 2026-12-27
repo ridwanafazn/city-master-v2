@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PhCheck } from '@phosphor-icons/vue'
+import { IconCheck } from '../../lib/icons'
 import { useFieldIds } from './useFieldIds'
 
 const props = withDefaults(
@@ -50,7 +50,7 @@ const describedBy = computed(() =>
         @change="emit('update:modelValue', ($event.target as HTMLInputElement).checked)"
       />
       <span class="ui-checkbox__box" aria-hidden="true">
-        <PhCheck v-if="modelValue" :size="18" />
+        <IconCheck v-if="modelValue" :size="18" />
       </span>
       <span class="ui-checkbox__copy">
         <span class="ui-checkbox__label">{{ label }}</span>

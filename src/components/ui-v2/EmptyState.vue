@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhTray } from '@phosphor-icons/vue'
+import { IconTray } from '../../lib/icons'
 
 withDefaults(
   defineProps<{
@@ -16,7 +16,7 @@ withDefaults(
   <section class="ui-empty">
     <div class="ui-empty__icon" aria-hidden="true">
       <slot name="icon">
-        <PhTray :size="40" />
+        <IconTray :size="40" />
       </slot>
     </div>
     <h3 class="ui-empty__title">{{ title }}</h3>

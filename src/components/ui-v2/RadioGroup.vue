@@ -110,7 +110,6 @@ const describedBy = computed(
   flex: 0 0 auto;
   margin-top: 2px;
   border: 2px solid var(--color-muted);
-  border-radius: 50%;
   background: var(--color-surface);
   transition:
     border-color var(--motion-fast) var(--ease-exit),

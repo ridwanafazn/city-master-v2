@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PhClock, PhCircleNotch, PhHardDrives, PhWifiSlash, PhX } from '@phosphor-icons/vue'
+import { IconClock, IconSpinner, IconServer, IconOffline, IconClose } from '../../lib/icons'
 import AppButton from './AppButton.vue'
 import IconButton from './IconButton.vue'
 
@@ -31,7 +31,7 @@ const emit = defineEmits<{
 const content = computed(() => {
   if (props.state === 'offline') {
     return {
-      icon: PhWifiSlash,
+      icon: IconOffline,
       title: 'Server belum merespons',
       description: 'Periksa koneksi Anda, lalu coba lagi. Data yang tersimpan tetap bisa dibuka.',
       role: 'alert',
@@ -39,7 +39,7 @@ const content = computed(() => {
   }
   if (props.state === 'waking') {
     return {
-      icon: PhHardDrives,
+      icon: IconServer,
       title: 'Server sedang menyala',
       description:
         'Biasanya butuh 10 sampai 30 detik. Biarkan halaman ini terbuka.',
@@ -47,7 +47,7 @@ const content = computed(() => {
     }
   }
   return {
-    icon: PhCircleNotch,
+    icon: IconSpinner,
     title: 'Menghubungkan ke server',
     description: 'Menyiapkan sesi dan data terakhir Anda.',
     role: 'status',
@@ -78,7 +78,7 @@ const elapsedLabel = computed(() =>
       <p class="ui-wake__title">{{ content.title }}</p>
       <p class="ui-wake__description">{{ content.description }}</p>
       <p v-if="elapsedLabel" class="ui-wake__elapsed">
-        <PhClock :size="16" aria-hidden="true" />
+        <IconClock :size="16" aria-hidden="true" />
         {{ elapsedLabel }}
       </p>
     </div>
@@ -92,7 +92,7 @@ const elapsedLabel = computed(() =>
         variant="ghost"
         @click="emit('dismiss')"
       >
-        <PhX :size="22" />
+        <IconClose :size="22" />
       </IconButton>
     </div>
   </div>

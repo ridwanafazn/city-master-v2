@@ -9,8 +9,8 @@ Spesifikasi fitur dan kontrak yang benar-benar diterapkan ada di
 adalah catatan historis; jika berbeda, implementation spec dan kode `main`
 yang berlaku.
 
-- Tanggal handover: **2026-11-24**
-- Status: **M0–M5 + UI/UX v2 fase 0–6 selesai dan deployed**
+- Terakhir diperbarui: **2026-12-27**
+- Status: **M0–M5 dan M5.1–M5.4 selesai dan deployed**
 - M6 (Collaboration) dan M7 (Release hardening): **ditutup dan dibatalkan**
 - Dokumen status detail: [`project-status.md`](project-status.md)
 - Bukti UI/UX v2: [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md)
@@ -29,28 +29,26 @@ JYMZ adalah aplikasi rekomendasi program latihan:
 - Public flow: form parameter → process console → weekly plan, tanpa login.
 - App flow: auth → onboarding/profile → plan → workout → progress.
 
-Tampilan memakai Flat 2.0 dengan dasar terang dan satu warna doff untuk tiap hari latihan, dengan IBM Plex dan ikon Phosphor.
+Tampilan memakai Flat 2.0 dengan dasar terang dan satu warna doff untuk tiap hari latihan, dengan sudut tajam, IBM Plex, dan ikon Material Symbols Sharp.
 Aturan desain yang mengikat ada di [`../DESIGN.md`](../DESIGN.md).
 
 ---
 
 ## 2. Repo dan branch
 
-| Komponen | Repo | Branch produksi | Commit terakhir |
-|---|---|---|---|
-| Frontend | `ridwanafazn/city-master-v2` | `main` | `818ff98` |
-| Backend | `ridwanafazn/fitness-rs-api` | `main` | `971a6d9` |
+| Komponen | Repo | Branch produksi |
+|---|---|---|
+| Frontend | `ridwanafazn/city-master-v2` | `main` |
+| Backend | `ridwanafazn/fitness-rs-api` | `main` |
 
 Checkout lokal yang dipakai saat handover:
 
 ```text
-C:\Users\Ridwan\Git-v2\city-master-v2   # frontend
-C:\Users\Ridwan\Git-v2\jymz-hardening   # backend
+C:\Users\Ridwan\Git-v2\jymz\city-master-v2   # frontend
+C:\Users\Ridwan\Git-v2\jymz\jymz-hardening   # backend
 ```
 
-Frontend feature branch `feat/ui-v2` sudah di-push dan di-merge ke `main`.
-Working tree frontend bersih kecuali folder lokal `.agents/` yang tidak
-di-commit. Working tree backend bersih.
+Folder lokal `.agents/` dan aset portofolio di frontend tidak di-commit.
 
 ---
 
@@ -66,15 +64,13 @@ di-commit. Working tree backend bersih.
 | Production branch | `main` |
 | Build command | `npm run build` |
 | Output | `dist` |
-| Deployment app terakhir | `1307cc5a-4354-4683-abb7-f8e0cfaac37b` |
-| Commit deployment app | `4ce0e58` |
-| Deployment final (docs) | `82be0184-8d0d-44de-966f-5218e9349430` |
-| Commit final | `818ff98` |
+| Rollback | `009a4464` (commit `fc9f751`), tampilan M5.4 sebelum sudut tajam |
 
-Deployment `82be0184` adalah build final dari `main` setelah commit dokumen.
-Kode aplikasinya identik dengan `1307cc5a` / `4ce0e58`. Commit dokumen setelah
-`818ff98` bisa berada lebih baru dari build produksi dan tidak mengubah bundle
-aplikasi.
+Rilis yang aktif beserta commit-nya:
+
+```powershell
+npx wrangler pages deployment list --project-name jymz
+```
 
 Environment variables di Cloudflare Pages (nama saja):
 
@@ -98,9 +94,9 @@ Nilai rahasia tidak disimpan di repo.
 | Railway service | `jymz-api` (`4494821b-6144-439f-af14-0be48f358250`) |
 | Environment | `production` |
 | Region | Southeast Asia |
-| Deployment terakhir | `110567c8-5211-4ce8-9287-95f3f00fb404` |
-| Source commit | `971a6d9` |
-| Image digest | `sha256:f91b297340fe5abbdd1f4f7b62bda3877b19dd95ae2c81de9edba21c5cf5c2b6` |
+| Deployment terakhir | `b6c12bf0` |
+| Source commit | `7632f4a` |
+| Rollback | `2c1461f9` |
 | Healthcheck | `/ready`, timeout 300 s |
 | Migrations head | `0010_outbox_lease` |
 
@@ -137,9 +133,9 @@ Prasyarat: login Cloudflare yang punya akses ke project `jymz`.
    npx wrangler pages deploy dist --project-name jymz --branch main
    ```
 
-3. Catatan operasional: Git auto-deploy Cloudflare **tidak terpicu** pada
-   push terakhir. Deployment final dipicu manual dari `main` lewat Cloudflare
-   API/dashboard. Jangan mengandalkan push GitHub saja.
+3. Rilis dilakukan manual dengan Wrangler. Commit merge ke `main` diakhiri
+   `[CF-Pages-Skip]` supaya Cloudflare tidak membangun sendiri. Naikkan nama cache
+   di `public/sw.js` jika ikon atau font berubah.
 
 4. Verifikasi:
 
@@ -155,7 +151,7 @@ Prasyarat: login Cloudflare yang punya akses ke project `jymz`.
 Prasyarat: Railway CLI login dan repo backend berada di `main` yang bersih.
 
 ```powershell
-cd C:\Users\Ridwan\Git-v2\jymz-hardening
+cd C:\Users\Ridwan\Git-v2\jymz\jymz-hardening
 git status
 git pull --ff-only origin main
 railway up -d -y
@@ -197,7 +193,7 @@ menambah migration baru.
 |---|---|
 | `https://jymz.pages.dev/` | 200 |
 | Judul halaman public | `Parameter latihan \| JYMZ` |
-| Font preload | Hanken Grotesk loaded |
+| Font preload | IBM Plex Sans dan IBM Plex Sans Condensed |
 | Public config request auth/Neon | 0 |
 | Sign-in | tampil normal |
 | `/app` dan `/shared/test` SPA fallback | 200 |
@@ -236,7 +232,7 @@ Contoh payload recommendation minimal:
 ### Frontend
 
 ```powershell
-cd C:\Users\Ridwan\Git-v2\city-master-v2
+cd C:\Users\Ridwan\Git-v2\jymz\city-master-v2
 Copy-Item .env.example .env.local
 npm install
 npm run dev -- --host 127.0.0.1 --port 5173
@@ -249,7 +245,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 ### Backend
 
 ```powershell
-cd C:\Users\Ridwan\Git-v2\jymz-hardening
+cd C:\Users\Ridwan\Git-v2\jymz\jymz-hardening
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8080
 ```
 
@@ -274,6 +270,10 @@ dengan SQLite sementara. Hanya Neon Auth yang ditiru.
 ---
 
 ## 7. Kualitas dan performa
+
+Angka di bagian ini diukur pada 2026-11-24, sebelum tampilan M5.4, dan belum
+diukur ulang. Tampilan M5.4 diuji dengan 11 tes E2E dan pemeriksaan kontras serta
+lebar layar pada 360, 390, 820, dan 1440 px.
 
 - Lighthouse mobile public config: **100 performance / 100 accessibility /
   100 best-practices / 100 SEO**.
@@ -312,9 +312,8 @@ Batasan:
 
 ## 9. Checklist handover
 
-- [x] Frontend `main` memuat kode produksi (`4ce0e58`); deployment final
-      `82be0184` dibangun dari `818ff98`
-- [x] Backend `main` = `971a6d9`, working tree bersih
+- [x] Frontend `main` memuat kode produksi
+- [x] Backend `main` = `7632f4a`
 - [x] Frontend deployed ke Cloudflare Pages
 - [x] Backend deployed ke Railway
 - [x] `/health` dan `/ready` produksi 200

@@ -3,7 +3,7 @@
     <header class="page-head">
       <div>
         <RouterLink to="/app/plans" class="back-link">
-          <PhArrowLeft :size="20" aria-hidden="true" />
+          <IconArrowLeft :size="20" aria-hidden="true" />
           Program
         </RouterLink>
         <h1>{{ plan?.title || 'Program' }}</h1>
@@ -13,11 +13,11 @@
       </div>
       <div class="page-actions">
         <AppButton variant="secondary" :loading="planStore.exporting" @click="exportPdf">
-          <PhDownloadSimple :size="20" aria-hidden="true" />
-          Unduh PDF
+          <IconDownload :size="20" aria-hidden="true" />
+          Download PDF
         </AppButton>
         <AppButton variant="secondary" :loading="planStore.exporting" @click="exportIcs">
-          <PhCalendarDots :size="20" aria-hidden="true" />
+          <IconCalendar :size="20" aria-hidden="true" />
           Kalender
         </AppButton>
       </div>
@@ -44,11 +44,11 @@
       <WeekPlan v-model="activeDayNumber" :days="plan.days">
         <template #actions>
           <AppButton :loading="startingWorkout" @click="startWorkout">
-            <PhPlay v-if="!startingWorkout" :size="20" weight="fill" aria-hidden="true" />
+            <IconPlay v-if="!startingWorkout" :size="20" aria-hidden="true" />
             Mulai sesi
           </AppButton>
           <AppButton variant="secondary" :disabled="planStore.saving" @click="regenerateDay">
-            <PhArrowsClockwise :size="20" aria-hidden="true" />
+            <IconRefresh :size="20" aria-hidden="true" />
             Acak ulang
           </AppButton>
         </template>
@@ -59,8 +59,8 @@
             :disabled="planStore.saving"
             @click="toggleLock(exercise)"
           >
-            <PhLock v-if="exercise.locked" :size="22" weight="fill" />
-            <PhLockOpen v-else :size="22" />
+            <IconLock v-if="exercise.locked" :size="22" />
+            <IconLockOpen v-else :size="22" />
           </IconButton>
           <IconButton
             :label="`Ganti ${exerciseName(exercise.exercise_name)}`"
@@ -68,7 +68,7 @@
             :disabled="planStore.saving || exercise.locked"
             @click="swapExercise(exercise)"
           >
-            <PhArrowsClockwise :size="22" />
+            <IconRefresh :size="22" />
           </IconButton>
         </template>
       </WeekPlan>
@@ -76,17 +76,17 @@
       <div class="split plan-more">
         <section aria-labelledby="share-title">
           <div class="section-head"><h2 id="share-title">Bagikan program</h2></div>
-          <p class="hint">Siapa pun yang punya tautan bisa melihat program ini tanpa nama Anda.</p>
+          <p class="hint">Siapa pun yang punya link bisa melihat program ini tanpa nama Anda.</p>
           <div class="share-form">
             <AppSelect v-model="shareDaysModel" label="Masa berlaku" :options="shareOptions" />
-            <AppButton :disabled="planStore.saving" @click="createShare">Buat tautan</AppButton>
+            <AppButton :disabled="planStore.saving" @click="createShare">Buat link</AppButton>
           </div>
           <div v-if="planStore.share" class="share-result">
-            <AppInput label="Tautan" :model-value="frontendShareUrl" readonly />
+            <AppInput label="Link" :model-value="frontendShareUrl" readonly />
             <p class="hint">Berakhir {{ formatDate(planStore.share.expires_at) }}</p>
             <div class="page-actions">
               <AppButton variant="secondary" size="sm" @click="copyShare">
-                <PhCopy :size="20" aria-hidden="true" />
+                <IconCopy :size="20" aria-hidden="true" />
                 Salin
               </AppButton>
               <AppButton variant="danger" size="sm" @click="revokeShare">Cabut</AppButton>
@@ -114,9 +114,9 @@
       </div>
 
       <section aria-labelledby="feedback-title">
-        <div class="section-head"><h2 id="feedback-title">Masukan dan keamanan</h2></div>
+        <div class="section-head"><h2 id="feedback-title">Feedback dan keamanan</h2></div>
         <div class="feedback-grid">
-          <FeedbackForm :plan-id="plan.id" title="Masukan program" />
+          <FeedbackForm :plan-id="plan.id" title="Feedback program" />
           <SafetyReportForm
             v-if="planSafetyExercises.length"
             :plan-id="plan.id"
@@ -128,10 +128,10 @@
       <section class="danger" aria-labelledby="danger-title">
         <div>
           <h2 id="danger-title">Hapus program</h2>
-          <p class="hint">Program tidak bisa dikembalikan. Tautan yang pernah dibagikan ikut mati, catatan sesi tetap ada.</p>
+          <p class="hint">Program tidak bisa dikembalikan. Link yang pernah dibagikan ikut mati, catatan sesi tetap ada.</p>
         </div>
         <AppButton variant="danger" @click="deleteDialogOpen = true">
-          <PhTrash :size="20" aria-hidden="true" />
+          <IconTrash :size="20" aria-hidden="true" />
           Hapus program
         </AppButton>
       </section>
@@ -140,7 +140,7 @@
     <Dialog
       v-model:open="deleteDialogOpen"
       title="Hapus program ini?"
-      description="Program tidak bisa dikembalikan. Tautan yang pernah dibagikan ikut mati, catatan sesi tetap ada."
+      description="Program tidak bisa dikembalikan. Link yang pernah dibagikan ikut mati, catatan sesi tetap ada."
       tone="danger"
       confirm-label="Hapus program"
       :loading="planStore.saving"
@@ -153,16 +153,16 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
-  PhArrowLeft,
-  PhPlay,
-  PhCalendarDots,
-  PhCopy,
-  PhDownloadSimple,
-  PhLock,
-  PhLockOpen,
-  PhArrowsClockwise,
-  PhTrash,
-} from '@phosphor-icons/vue'
+  IconArrowLeft,
+  IconPlay,
+  IconCalendar,
+  IconCopy,
+  IconDownload,
+  IconLock,
+  IconLockOpen,
+  IconRefresh,
+  IconTrash,
+} from '../../lib/icons'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import AppInput from '../../components/ui-v2/AppInput.vue'
 import AppSelect from '../../components/ui-v2/AppSelect.vue'
@@ -316,15 +316,15 @@ async function copyShare() {
   if (!frontendShareUrl.value) return
   try {
     await navigator.clipboard.writeText(frontendShareUrl.value)
-    planStore.notice = 'Tautan disalin.'
+    planStore.notice = 'Link disalin.'
   } catch {
-    planStore.notice = 'Tautan siap. Salin dari kolom di bawah.'
+    planStore.notice = 'Link siap. Salin dari kolom di bawah.'
   }
 }
 
 async function revokeShare() {
   const ok = await planStore.revokeShare(planId.value)
-  if (ok) planStore.notice = 'Tautan dicabut.'
+  if (ok) planStore.notice = 'Link dicabut.'
 }
 
 async function exportPdf() {

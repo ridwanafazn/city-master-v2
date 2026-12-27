@@ -268,7 +268,7 @@ const useAuthStoreInternal = defineStore('auth', {
             email,
             redirectTo: `${window.location.origin}/auth/reset-password`,
           }),
-        'Gagal mengirim tautan reset. Coba lagi.',
+        'Gagal mengirim link reset. Coba lagi.',
       )
     },
 
@@ -279,7 +279,7 @@ const useAuthStoreInternal = defineStore('auth', {
       )
       // The Neon client reports a used or expired link as a "session token" error.
       if (this.error?.toLowerCase().includes('token')) {
-        this.error = 'Tautan reset tidak valid atau sudah kedaluwarsa. Minta tautan baru.'
+        this.error = 'Link reset tidak valid atau sudah kedaluwarsa. Minta link baru.'
       }
       return ok
     },

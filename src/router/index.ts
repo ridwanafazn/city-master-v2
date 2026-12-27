@@ -139,7 +139,7 @@ const router = createRouter({
           path: 'feedback',
           name: 'app-feedback',
           component: () => import('../views/app/FeedbackHistoryView.vue'),
-          meta: { title: 'Riwayat masukan | JYMZ' },
+          meta: { title: 'Riwayat feedback | JYMZ' },
         },
         {
           path: 'admin/safety',

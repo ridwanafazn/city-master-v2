@@ -5,7 +5,7 @@
       <div class="page-actions">
         <AppButton @click="router.push('/app/plans')">
           Pilih program
-          <PhArrowRight :size="20" aria-hidden="true" />
+          <IconArrowRight :size="20" aria-hidden="true" />
         </AppButton>
       </div>
     </header>
@@ -36,7 +36,7 @@
       title="Belum ada sesi"
       description="Buka program, lalu mulai sesi pertama."
     >
-      <template #icon><PhBarbell :size="40" /></template>
+      <template #icon><IconBarbell :size="40" /></template>
       <template #action>
         <AppButton @click="router.push('/app/plans')">Buka program</AppButton>
       </template>
@@ -81,7 +81,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhArrowRight, PhBarbell } from '@phosphor-icons/vue'
+import { IconArrowRight, IconBarbell } from '../../lib/icons'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import DayPanel from '../../components/plans/DayPanel.vue'
 import SessionRow from '../../components/progress/SessionRow.vue'

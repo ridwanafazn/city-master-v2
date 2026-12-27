@@ -96,12 +96,12 @@
 
       <aside>
         <section class="block" aria-labelledby="profile-export-title">
-          <h2 id="profile-export-title">Unduh data</h2>
+          <h2 id="profile-export-title">Download data</h2>
           <p class="hint">
             Salinan profil, program, dan catatan latihan Anda dalam format JSON.
           </p>
           <AppButton variant="secondary" :loading="profileStore.saving" @click="exportData">
-            Unduh data
+            Download data
           </AppButton>
         </section>
       </aside>
@@ -223,7 +223,7 @@ async function exportData() {
   localError.value = null
   notice.value = null
   const ok = await profileStore.exportData()
-  if (ok) notice.value = 'Data diunduh.'
+  if (ok) notice.value = 'Data sudah didownload.'
 }
 
 onMounted(async () => {

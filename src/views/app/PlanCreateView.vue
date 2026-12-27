@@ -3,7 +3,7 @@
     <header class="page-head">
       <div>
         <RouterLink to="/app/plans" class="back-link">
-          <PhArrowLeft :size="20" aria-hidden="true" />
+          <IconArrowLeft :size="20" aria-hidden="true" />
           Program
         </RouterLink>
         <h1>Buat program</h1>
@@ -28,7 +28,7 @@
       title="Profil belum lengkap"
       description="Isi tinggi, berat, tujuan, dan level latihan dulu."
     >
-      <template #icon><PhUserCircle :size="40" /></template>
+      <template #icon><IconPerson :size="40" /></template>
       <template #action>
         <AppButton @click="router.push('/app/onboarding')">
           Lengkapi profil
@@ -120,7 +120,7 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhArrowLeft, PhUserCircle } from '@phosphor-icons/vue'
+import { IconArrowLeft, IconPerson } from '../../lib/icons'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import AppInput from '../../components/ui-v2/AppInput.vue'
 import DaysPicker from '../../components/plans/DaysPicker.vue'

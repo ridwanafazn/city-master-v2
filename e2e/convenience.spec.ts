@@ -30,15 +30,15 @@ test('a guest program is not offered when the profile has a new injury', async (
 })
 
 test('sent feedback shows up in the history', async ({ page }) => {
-  await signUp(page, 'masukan')
-  await createPlan(page, 'Plan masukan')
-  await page.getByLabel('Komentar').fill('Istirahatnya kurang lama')
-  await page.getByRole('button', { name: 'Kirim masukan' }).click()
-  await expect(page.getByText('Masukan terkirim.')).toBeVisible()
+  await signUp(page, 'feedback')
+  await createPlan(page, 'Plan feedback')
+  await page.getByLabel('Komentar').fill('Rest-nya kurang lama')
+  await page.getByRole('button', { name: 'Kirim feedback' }).click()
+  await expect(page.getByText('Feedback terkirim.')).toBeVisible()
 
   await page.goto('/app/account')
-  await page.getByRole('link', { name: 'Riwayat masukan' }).click()
-  await expect(page.getByText('Istirahatnya kurang lama')).toBeVisible()
+  await page.getByRole('link', { name: 'Riwayat feedback' }).click()
+  await expect(page.getByText('Rest-nya kurang lama')).toBeVisible()
 })
 
 test.describe('installed app', () => {
@@ -52,7 +52,7 @@ test.describe('installed app', () => {
     await expect(page.locator('main h1')).toBeVisible()
 
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('jymz-v2')
+      const cache = await caches.open('jymz-v3')
       return (await cache.keys()).map((request) => new URL(request.url).pathname + new URL(request.url).search)
     })
     expect(cached).toContain('/')

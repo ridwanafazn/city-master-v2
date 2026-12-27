@@ -51,7 +51,7 @@ const lineCount = computed(() => Math.max(1, props.lines))
 }
 
 .ui-skeleton--sm {
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .ui-skeleton--control {

@@ -188,10 +188,10 @@ export const usePlanStore = defineStore('plan', {
       this.clearError()
       try {
         this.share = await plansService.createShare(planId, expiresInDays)
-        this.notice = 'Tautan dibuat. Salin sekarang karena hanya tampil sekali.'
+        this.notice = 'Link dibuat. Salin sekarang karena hanya tampil sekali.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal membuat tautan.')
+        this.error = messageFor(error, 'Gagal membuat link.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -205,10 +205,10 @@ export const usePlanStore = defineStore('plan', {
       try {
         await plansService.revokeShare(planId)
         this.share = null
-        this.notice = 'Tautan dicabut.'
+        this.notice = 'Link dicabut.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mencabut tautan.')
+        this.error = messageFor(error, 'Gagal mencabut link.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -223,7 +223,7 @@ export const usePlanStore = defineStore('plan', {
         await plansService.downloadPdf(planId, `${this.plan?.title || 'jymz-plan'}.pdf`)
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengunduh PDF.')
+        this.error = messageFor(error, 'Gagal download PDF.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
@@ -238,7 +238,7 @@ export const usePlanStore = defineStore('plan', {
         await plansService.downloadIcs(planId, `${this.plan?.title || 'jymz-plan'}.ics`)
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengunduh kalender.')
+        this.error = messageFor(error, 'Gagal download kalender.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {
