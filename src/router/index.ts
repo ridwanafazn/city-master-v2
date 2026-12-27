@@ -136,6 +136,12 @@ const router = createRouter({
           meta: { title: 'Progres | JYMZ', requiresProfile: true },
         },
         {
+          path: 'feedback',
+          name: 'app-feedback',
+          component: () => import('../views/app/FeedbackHistoryView.vue'),
+          meta: { title: 'Riwayat masukan | JYMZ' },
+        },
+        {
           path: 'admin/safety',
           name: 'app-admin-safety',
           component: () => import('../views/app/AdminSafetyView.vue'),

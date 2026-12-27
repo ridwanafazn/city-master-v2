@@ -21,7 +21,12 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: WEB_URL, trace: 'retain-on-failure' },
+  use: {
+    baseURL: WEB_URL,
+    trace: 'retain-on-failure',
+    // A service worker would answer requests before page.route can fake Neon Auth.
+    serviceWorkers: 'block',
+  },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chromium' } }],
   webServer: [
     {

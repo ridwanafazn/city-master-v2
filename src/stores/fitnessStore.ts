@@ -7,6 +7,7 @@ import type {
   ByFocusResponse 
 } from '../types'
 import apiClient from '../api/client'
+import { saveGuestPlan } from '../lib/guestPlan'
 
 /**
  * Fitness Store: Jantung manajemen state untuk Fitness-RS Engine.
@@ -76,6 +77,7 @@ export const useFitnessStore = defineStore('fitness', {
         this.addLog('Evolutionary process converged.')
         
         this.recommendationResult = response.data
+        saveGuestPlan(this.userProfile, response.data)
         this.processTime = response.headers['x-process-time'] || '0.0000'
         
         this.addLog('Optimization complete. Data ready for Dashboard.')

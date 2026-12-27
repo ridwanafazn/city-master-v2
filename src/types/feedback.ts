@@ -28,6 +28,11 @@ export interface FeedbackOut {
   created_at: string
 }
 
+export interface FeedbackPage {
+  items: FeedbackOut[]
+  next_cursor?: string | null
+}
+
 export interface SafetyReportCreate {
   plan_id?: string | null
   plan_exercise_id?: string | null

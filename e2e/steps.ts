@@ -18,7 +18,7 @@ export async function signUp(page: Page, name: string, injury?: string): Promise
     if (step === 'Consent' && injury) await page.getByText('(wajib untuk cedera)').click()
   }
   await page.getByRole('button', { name: 'Simpan profil' }).click()
-  await expect(page).toHaveURL(/\/app\/account/)
+  await expect(page).toHaveURL(/\/app(\/account.*)?$/)
 }
 
 export async function createPlan(page: Page, title: string): Promise<void> {

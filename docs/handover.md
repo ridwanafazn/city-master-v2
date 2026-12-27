@@ -11,7 +11,7 @@ yang berlaku.
 
 - Tanggal handover: **2026-11-24**
 - Status: **M0–M5 + UI/UX v2 fase 0–6 selesai dan deployed**
-- M6 (Collaboration) dan M7 (Release hardening): **deferred indefinitely**
+- M6 (Collaboration) dan M7 (Release hardening): **ditutup dan dibatalkan**
 - Dokumen status detail: [`project-status.md`](project-status.md)
 - Bukti UI/UX v2: [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md)
 
@@ -291,7 +291,6 @@ Batasan:
 - Lighthouse preset desktop gagal di environment headless (`NO_FCP`), bukan
   error aplikasi.
 - Cold start Railway Free belum diukur ulang pada fase 6.
-- PWA/service worker belum ada.
 
 ---
 
@@ -323,7 +322,6 @@ Batasan:
 - [x] Dokumen status, phase 6, dan plan diperbarui
 - [x] Lighthouse mobile 100/100/100/100
 - [ ] Lighthouse terautentikasi (blocked)
-- [ ] M6/M7 (deferred)
 
 Catatan: commit dokumen setelah handover ini bisa membuat `main` lebih baru
 dari deployment produksi. Selama tidak ada perubahan `src/`, bundle aplikasi

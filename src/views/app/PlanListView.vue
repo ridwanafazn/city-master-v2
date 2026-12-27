@@ -19,6 +19,8 @@
       </div>
     </header>
 
+    <GuestPlanOffer />
+
     <ErrorState
       v-if="planStore.error && !planStore.plans.length"
       title="Plan tidak bisa dimuat"
@@ -92,6 +94,7 @@
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowRight, ClipboardList, Plus } from '@lucide/vue'
+import GuestPlanOffer from '../../components/plans/GuestPlanOffer.vue'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import Badge from '../../components/ui-v2/Badge.vue'
 import EmptyState from '../../components/ui-v2/EmptyState.vue'

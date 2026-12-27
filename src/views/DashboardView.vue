@@ -140,10 +140,7 @@
 
       <div class="dashboard-actions">
         <AppButton variant="secondary" @click="recalibrate">Ubah parameter</AppButton>
-        <AppButton @click="restart">
-          Jalankan ulang
-          <RotateCcw :size="16" aria-hidden="true" />
-        </AppButton>
+        <AppButton @click="saveToAccount">Simpan ke akun</AppButton>
       </div>
 
       <p class="disclaimer">
@@ -163,7 +160,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { RotateCcw } from '@lucide/vue'
 import AppButton from '../components/ui-v2/AppButton.vue'
 import Badge from '../components/ui-v2/Badge.vue'
 import { bodyPartLabel, splitLabel } from '../lib/planOptions'
@@ -207,8 +203,9 @@ function recalibrate() {
   void router.push('/')
 }
 
-function restart() {
-  void router.push('/')
+// The sign-up page sends people who are already signed in on to the app.
+function saveToAccount() {
+  void router.push({ name: 'sign-up', query: { redirectTo: '/app' } })
 }
 
 onMounted(() => {
