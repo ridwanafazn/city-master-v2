@@ -91,19 +91,19 @@
                   <img
                     v-if="exercise.exercise_image"
                     :src="exercise.exercise_image"
-                    :alt="exercise.exercise_name"
+                    :alt="exerciseName(exercise.exercise_name)"
                     class="exercise-thumb"
                     loading="lazy"
                     width="56"
                     height="56"
                   />
                   <div class="exercise-row__main">
-                    <h3>{{ capitalize(exercise.exercise_name) }}</h3>
+                    <h3>{{ exerciseName(exercise.exercise_name) }}</h3>
                     <p>{{ [bodyPartLabel(exercise.body_part), ...exercise.equipment.map(equipmentLabel)].join(', ') }}</p>
                   </div>
                   <div class="exercise-row__actions">
                     <IconButton
-                      :label="exercise.locked ? `Buka kunci ${exercise.exercise_name}` : `Kunci ${exercise.exercise_name}`"
+                      :label="exercise.locked ? `Buka kunci ${exerciseName(exercise.exercise_name)}` : `Kunci ${exerciseName(exercise.exercise_name)}`"
                       variant="secondary"
                       :disabled="planStore.saving"
                       @click="toggleLock(exercise)"
@@ -112,7 +112,7 @@
                       <LockOpen v-else :size="18" />
                     </IconButton>
                     <IconButton
-                      :label="`Ganti ${exercise.exercise_name}`"
+                      :label="`Ganti ${exerciseName(exercise.exercise_name)}`"
                       variant="secondary"
                       :disabled="planStore.saving || exercise.locked"
                       @click="swapExercise(exercise)"
@@ -202,7 +202,7 @@
 
           <section class="rail-block rail-danger" aria-labelledby="danger-title">
             <h2 id="danger-title">Hapus program</h2>
-            <p class="rail-copy">Program tidak bisa dikembalikan setelah dihapus.</p>
+            <p class="rail-copy">Program tidak bisa dikembalikan. Tautan yang pernah dibagikan ikut mati, catatan sesi tetap ada.</p>
             <AppButton variant="danger" size="sm" @click="deleteDialogOpen = true">
               <Trash2 :size="15" aria-hidden="true" />
               Hapus program
@@ -215,7 +215,7 @@
     <Dialog
       v-model:open="deleteDialogOpen"
       title="Hapus program ini?"
-      description="Program dihapus permanen dan tidak bisa dikembalikan."
+      description="Program tidak bisa dikembalikan. Tautan yang pernah dibagikan ikut mati, catatan sesi tetap ada."
       tone="danger"
       confirm-label="Hapus program"
       :loading="planStore.saving"
@@ -251,7 +251,7 @@ import SafetyReportForm from '../../components/feedback/SafetyReportForm.vue'
 import {
   bmiLabel,
   bodyPartLabel,
-  capitalize,
+  exerciseName,
   focusLabel,
   SHARE_EXPIRY_OPTIONS,
   splitLabel,
@@ -307,7 +307,7 @@ const planSafetyExercises = computed<SafetyExercise[]>(() => {
   return plan.value.days.flatMap((day) =>
     day.exercises.map((exercise) => ({
       id: `${day.day}-${exercise.id}`,
-      label: `Hari ${day.day}, ${exercise.exercise_name}`,
+      label: `Hari ${day.day}, ${exerciseName(exercise.exercise_name)}`,
       exerciseId: exercise.exercise_id,
       planExerciseId: exercise.id,
     })),

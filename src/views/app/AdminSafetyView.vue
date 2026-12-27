@@ -22,7 +22,7 @@
     <ul v-else class="report-list">
       <li v-for="report in reports" :key="report.id" class="report">
         <div class="report__head">
-          <h2>{{ capitalize(report.exercise_name || `Latihan ${report.exercise_id}`) }}</h2>
+          <h2>{{ exerciseName(report.exercise_name || `Latihan ${report.exercise_id}`) }}</h2>
           <Badge :variant="severityVariant(report.severity)">
             {{ SEVERITY_LABELS[report.severity] ?? report.severity }}
           </Badge>
@@ -87,7 +87,7 @@ import Badge from '../../components/ui-v2/Badge.vue'
 import EmptyState from '../../components/ui-v2/EmptyState.vue'
 import ErrorState from '../../components/ui-v2/ErrorState.vue'
 import SegmentedControl from '../../components/ui-v2/SegmentedControl.vue'
-import { capitalize } from '../../lib/planOptions'
+import { exerciseName } from '../../lib/planOptions'
 import type { SafetyReportOut, SafetyStatus } from '../../types/feedback'
 
 const STATUS_OPTIONS = [

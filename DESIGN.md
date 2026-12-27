@@ -118,7 +118,7 @@ pill tanpa hierarki.
   istirahat, rekor.
 - Istilah tetap: Program, Latihan, Sesi, Alat, Izin data, Masukan, Total beban.
 - Teks antarmuka tidak memakai tanda kurung, titik dua, `&`, atau tanda pisah.
-  Nama latihan dari dataset ditampilkan apa adanya.
+  Nama latihan dari dataset dirapikan lewat `exerciseName`.
 - Istilah mesin seperti seed, engine, dan mutation tidak ditampilkan.
 - Tombol menyebut aksi: “Catat set”, “Simpan program”, “Hapus program”.
 - Hindari kata generik tanpa bukti: “seamless”, “delightful”, “calm”,

@@ -66,6 +66,11 @@ export function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1)
 }
 
+/** Dataset names carry brackets and dashes, as in "bridge - mountain climber (cross body)". */
+export function exerciseName(value: string): string {
+  return capitalize(value.replace(/\s*\(([^)]*)\)/g, ', $1').replace(/ - /g, ', '))
+}
+
 export function bodyPartLabel(value: string): string {
   return BODY_PART_LABELS[value] ?? capitalize(value)
 }

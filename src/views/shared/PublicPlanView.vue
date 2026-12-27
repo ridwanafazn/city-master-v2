@@ -34,13 +34,7 @@
           </p>
         </header>
 
-        <section v-if="plan.warnings.length" class="warnings" aria-labelledby="warnings-title">
-          <h2 id="warnings-title">Catatan program</h2>
-          <ul>
-            <li v-for="warning in plan.warnings" :key="warning">{{ warningLabel(warning) }}</li>
-          </ul>
-        </section>
-
+        <!-- plan.warnings can reveal the owner's injury, so it is not shown here. -->
         <section class="plan-body" aria-label="Latihan per hari">
           <div class="day-tabs" role="tablist" aria-label="Pilih hari latihan">
             <button
@@ -88,7 +82,7 @@
                 </thead>
                 <tbody>
                   <tr v-for="exercise in activeDay.exercises" :key="exercise.id">
-                    <th scope="row">{{ capitalize(exercise.exercise_name) }}</th>
+                    <th scope="row">{{ exerciseName(exercise.exercise_name) }}</th>
                     <td>
                       {{ bodyPartLabel(exercise.body_part) }}
                     </td>
@@ -101,7 +95,7 @@
                       <img
                         v-if="exercise.exercise_image"
                         :src="exercise.exercise_image"
-                        :alt="`Ilustrasi ${exercise.exercise_name}`"
+                        :alt="`Ilustrasi ${exerciseName(exercise.exercise_name)}`"
                         width="56"
                         height="56"
                         loading="lazy"
@@ -138,7 +132,7 @@ import AppButton from '../../components/ui-v2/AppButton.vue'
 import ErrorState from '../../components/ui-v2/ErrorState.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import { plansService } from '../../api/plansService'
-import { bodyPartLabel, capitalize, focusLabel, splitLabel, warningLabel } from '../../lib/planOptions'
+import { bodyPartLabel, exerciseName, focusLabel, splitLabel } from '../../lib/planOptions'
 import { equipmentLabel } from '../../lib/profileOptions'
 import type { PublicPlan } from '../../types/plans'
 
@@ -264,28 +258,6 @@ onMounted(async () => {
   max-width: 62ch;
   margin: 8px 0 0;
   color: var(--color-muted);
-}
-
-.warnings {
-  padding: 14px 16px;
-  border: 1px solid #f2d9b2;
-  border-radius: var(--radius-card);
-  background: var(--color-warning-bg);
-}
-
-.warnings h2 {
-  margin: 0 0 6px;
-  font-size: var(--text-small);
-}
-
-.warnings ul {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding-left: 18px;
-  color: var(--color-ink);
-  font-size: var(--text-small);
-  line-height: 1.5;
 }
 
 .plan-body {

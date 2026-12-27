@@ -103,7 +103,7 @@
               :key="exercise.id"
               class="exercise-row"
             >
-              <span>{{ capitalize(exercise.exercise_name) }}</span>
+              <span>{{ exerciseName(exercise.exercise_name) }}</span>
               <span>{{ bodyPartLabel(exercise.body_part) }}</span>
             </div>
           </div>
@@ -222,7 +222,7 @@ import { plansService } from '../../api/plansService'
 import { progressService } from '../../api/progressService'
 import { workoutsService } from '../../api/workoutsService'
 import { readHomeCache, writeHomeCache } from '../../lib/homeCache'
-import { bodyPartLabel, capitalize, focusLabel, sessionTitle } from '../../lib/planOptions'
+import { bodyPartLabel, exerciseName, focusLabel, sessionTitle } from '../../lib/planOptions'
 import { browserTimezone } from '../../lib/profileOptions'
 import { useAuthStore } from '../../stores/authStore'
 import { useWorkoutStore } from '../../stores/workoutStore'

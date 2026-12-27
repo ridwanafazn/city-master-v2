@@ -80,6 +80,14 @@ test('a plan for a knee injury has no running or jumping', async ({ page }) => {
   await signUp(page, 'lutut', 'Lutut')
   await createPlan(page, 'Plan lutut')
   await expect(page.getByText(/^Hari \d diganti dari .+ karena cedera\.$/)).toBeVisible()
+
+  // The shared page must not reveal the injury.
+  await page.getByRole('button', { name: 'Buat tautan' }).click()
+  const shared = await page.context().newPage()
+  await shared.goto(await page.getByLabel('Tautan', { exact: true }).inputValue())
+  await expect(shared.getByRole('heading', { name: 'Plan lutut' })).toBeVisible()
+  await expect(shared.getByText(/cedera/)).toHaveCount(0)
+  await shared.close()
   // "stationary bike run" is cycling, which is fine for a knee injury.
   await expect(page.getByText(/(?<!bike )\brun\b|\b(jump|jumping|burpee|skips|butt kicks)\b/i)).toHaveCount(0)
 })

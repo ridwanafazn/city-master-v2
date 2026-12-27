@@ -64,7 +64,7 @@
               </thead>
               <tbody>
                 <tr v-for="exercise in activeDayData.exercises" :key="exercise.exercise_id">
-                  <th scope="row">{{ capitalize(exercise.exercise_name) }}</th>
+                  <th scope="row">{{ exerciseName(exercise.exercise_name) }}</th>
                   <td>
                     {{ bodyPartLabel(exercise.body_part) }}
                   </td>
@@ -77,7 +77,7 @@
                     <img
                       v-if="exercise.exercise_image"
                       :src="exercise.exercise_image"
-                      :alt="`Ilustrasi ${exercise.exercise_name}`"
+                      :alt="`Ilustrasi ${exerciseName(exercise.exercise_name)}`"
                       width="56"
                       height="56"
                       loading="lazy"
@@ -120,7 +120,7 @@ import AppButton from '../components/ui-v2/AppButton.vue'
 import {
   bmiLabel,
   bodyPartLabel,
-  capitalize,
+  exerciseName,
   focusLabel,
   splitLabel,
   warningLabel,

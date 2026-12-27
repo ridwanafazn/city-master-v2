@@ -93,7 +93,7 @@
               >
                 <span class="exercise-index type-data">{{ index + 1 }}</span>
                 <span class="exercise-head__copy">
-                  <strong>{{ capitalize(exercise.exercise_name) }}</strong>
+                  <strong>{{ exerciseName(exercise.exercise_name) }}</strong>
                   <small>
                     {{ bodyPartLabel(exercise.body_part) }}, {{ exercise.sets.length }} set
                   </small>
@@ -125,7 +125,7 @@
                 <div class="set-table-scroll">
                   <table class="set-table">
                     <caption class="sr-only">
-                      Set untuk {{ exercise.exercise_name }}
+                      Set untuk {{ exerciseName(exercise.exercise_name) }}
                     </caption>
                     <thead>
                       <tr>
@@ -305,7 +305,7 @@
                     v-model.trim="draftFor(exercise.id).notes"
                     class="ui-v2-control set-notes-input"
                     rows="2"
-                    :aria-label="`Catatan set untuk ${exercise.exercise_name}`"
+                    :aria-label="`Catatan set untuk ${exerciseName(exercise.exercise_name)}`"
                     placeholder="Contoh repetisi terakhir terasa berat"
                   />
                 </form>
@@ -406,7 +406,7 @@
       <ul v-else class="candidate-list">
         <li v-for="candidate in candidates" :key="String(candidate.exercise_id)">
           <button type="button" class="candidate-row" @click="chooseSubstitute(String(candidate.exercise_id))">
-            <span>{{ capitalize(candidate.exercise_name) }}</span>
+            <span>{{ exerciseName(candidate.exercise_name) }}</span>
             <small>{{ [bodyPartLabel(candidate.body_part), ...candidate.equipment.map(equipmentLabel)].join(', ') }}</small>
           </button>
         </li>
@@ -439,7 +439,7 @@ import Sheet from '../../components/ui-v2/Sheet.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import FeedbackForm from '../../components/feedback/FeedbackForm.vue'
 import SafetyReportForm from '../../components/feedback/SafetyReportForm.vue'
-import { bodyPartLabel, capitalize, focusLabel, sessionTitle } from '../../lib/planOptions'
+import { bodyPartLabel, exerciseName, focusLabel, sessionTitle } from '../../lib/planOptions'
 import { equipmentLabel } from '../../lib/profileOptions'
 import { fitnessService } from '../../api/fitnessService'
 import { useProfileStore } from '../../stores/profileStore'
@@ -515,7 +515,7 @@ const restPercent = computed(() =>
 const safetyExercises = computed<SafetyExercise[]>(() =>
   (workout.value?.exercises ?? []).map((exercise) => ({
     id: exercise.id,
-    label: exercise.exercise_name,
+    label: exerciseName(exercise.exercise_name),
     exerciseId: exercise.exercise_id,
   })),
 )

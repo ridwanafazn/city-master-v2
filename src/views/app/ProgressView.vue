@@ -115,7 +115,7 @@
                 class="pr-row"
               >
                 <div>
-                  <strong>{{ capitalize(record.exercise_name) }}</strong>
+                  <strong>{{ exerciseName(record.exercise_name) }}</strong>
                   <span>{{ recordLabel(record.record_type) }}</span>
                 </div>
                 <strong class="type-data">{{ formatRecordValue(record) }}</strong>
@@ -136,7 +136,7 @@ import ErrorState from '../../components/ui-v2/ErrorState.vue'
 import SegmentedControl from '../../components/ui-v2/SegmentedControl.vue'
 import Skeleton from '../../components/ui-v2/Skeleton.vue'
 import VolumeChart from '../../components/progress/VolumeChart.vue'
-import { bodyPartLabel, capitalize, sessionTitle } from '../../lib/planOptions'
+import { bodyPartLabel, exerciseName, sessionTitle } from '../../lib/planOptions'
 import { browserTimezone } from '../../lib/profileOptions'
 import { useProfileStore } from '../../stores/profileStore'
 import { useProgressStore } from '../../stores/progressStore'
