@@ -91,7 +91,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
 }
 
 .ui-sheet::backdrop {
-  background: rgba(21, 23, 26, 0.6);
+  background: rgba(8, 9, 10, 0.72);
 }
 
 .ui-sheet__panel {
@@ -100,9 +100,9 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
   max-height: 90dvh;
   padding: var(--space-3) var(--space-5)
     calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
-  border-radius: 28px 28px 0 0;
-  background: var(--color-paper);
-  box-shadow: var(--shadow-raised);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-high);
   overflow-y: auto;
 }
 
@@ -114,7 +114,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
   width: 40px;
   height: 4px;
   margin: 4px auto var(--space-3);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-line);
 }
 

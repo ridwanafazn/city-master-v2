@@ -55,7 +55,7 @@ const classes = computed(() => [
   gap: 8px;
   min-height: 52px;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-family: var(--font-body);
   font-weight: 600;
   line-height: 1.2;
@@ -67,7 +67,8 @@ const classes = computed(() => [
 }
 
 .ui-btn:active:not(:disabled) {
-  transform: scale(0.97);
+  box-shadow: none;
+  transform: translateY(1px);
 }
 
 .ui-btn:focus-visible {
@@ -103,7 +104,8 @@ const classes = computed(() => [
 
 .ui-btn--primary {
   background: var(--color-ink);
-  color: #ffffff;
+  color: var(--color-on-ink);
+  box-shadow: var(--shadow-low);
 }
 
 .ui-btn--primary:hover:not(:disabled) {
@@ -111,12 +113,13 @@ const classes = computed(() => [
 }
 
 .ui-btn--secondary {
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-ink);
+  box-shadow: var(--shadow-low);
 }
 
 .ui-btn--secondary:hover:not(:disabled) {
-  background: var(--color-line);
+  background: var(--color-raised-hover);
 }
 
 .ui-btn--ghost {
@@ -129,8 +132,9 @@ const classes = computed(() => [
 }
 
 .ui-btn--danger {
-  background: var(--color-danger);
+  background: var(--color-danger-solid);
   color: #ffffff;
+  box-shadow: var(--shadow-low);
 }
 
 .ui-btn--danger:hover:not(:disabled) {

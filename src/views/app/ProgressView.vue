@@ -21,7 +21,7 @@
     </div>
 
     <template v-else-if="progressStore.progress">
-      <section class="volume" aria-labelledby="volume-title">
+      <section class="volume tone-2" aria-labelledby="volume-title">
         <div class="volume__head">
           <h2 id="volume-title">Beban per hari</h2>
           <p>{{ rangeLabel }}</p>
@@ -200,8 +200,9 @@ onMounted(async () => {
 .volume {
   padding: 30px 34px;
   border-radius: var(--radius-card);
-  background: var(--color-data);
-  color: #ffffff;
+  background: var(--tone);
+  color: var(--on-tone);
+  box-shadow: var(--shadow-mid);
 }
 
 .volume__head {
@@ -262,7 +263,7 @@ onMounted(async () => {
 .balance__bar {
   display: block;
   height: 20px;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: var(--color-data);
 }
 

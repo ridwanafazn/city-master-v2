@@ -390,11 +390,11 @@ perlakukan browser profile sebagai data sensitif.
 
 ### Arah visual
 
-Dasar putih, dan tiap hari latihan punya satu warna panel yang sama di semua layar:
+Flat 2.0 dengan dasar grafit. Tiap hari latihan punya satu warna doff yang sama di semua layar:
 
-- oranye `#FF6A2B`, biru `#2F66F0`, hijau `#A4D65E`, kuning `#FFC93C`, biru muda `#8FD0F5`;
-- ink `#15171A`, muted `#5B5E60`;
-- tanpa dark mode;
+- karat `#87442B`, baja `#37566B`, zaitun `#56623B`, kuningan `#7A5F2F`, besi `#565A60`;
+- dasar `#202324`, teks `#ECE9E2`, teks kedua `#B3B4AE`;
+- hanya tema gelap;
 - Phosphor satu-satunya ikon;
 - tanpa chart/animasi library besar.
 
@@ -405,7 +405,7 @@ Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
 | Item | Nilai |
 |---|---|
 | Font | IBM Plex Sans variable 46 KB, IBM Plex Sans Condensed 700 19 KB |
-| Radius | 14 px control, 24 px card, 999 px pill |
+| Radius | 4 px control, 6 px card |
 | Touch target | minimal 44×44 px |
 | Max width | 1312 px |
 | Measure | 68 ch |

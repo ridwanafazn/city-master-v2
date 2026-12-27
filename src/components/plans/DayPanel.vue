@@ -36,8 +36,9 @@ defineProps<{
   overflow: hidden;
   padding: 20px 22px;
   border-radius: var(--radius-card);
-  background: var(--tone);
+  background: var(--tone-low);
   color: var(--on-tone);
+  box-shadow: var(--shadow-low);
 }
 
 .day-panel__copy {
@@ -116,12 +117,17 @@ defineProps<{
   min-height: 372px;
 }
 
+.day-panel--large {
+  background: var(--tone);
+  box-shadow: var(--shadow-mid);
+}
+
 .day-panel--large .day-panel__copy {
   max-width: 100%;
 }
 
 .day-panel--large h2 {
-  font-size: clamp(3.5rem, 2.2rem + 5.6vw, 7rem);
+  font-size: var(--text-display);
   line-height: 0.92;
 }
 

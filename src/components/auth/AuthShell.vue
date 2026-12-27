@@ -44,9 +44,10 @@ withDefaults(
   position: relative;
   overflow: hidden;
   padding: 24px 40px;
-  border-radius: 32px;
+  border-radius: var(--radius-card);
   background: var(--tone);
   color: var(--on-tone);
+  box-shadow: var(--shadow-mid);
 }
 
 .auth__copy {
@@ -58,7 +59,7 @@ withDefaults(
 .auth__copy h1 {
   max-width: 9ch;
   margin: 0;
-  font-size: clamp(3.25rem, 1.6rem + 6vw, 7.5rem);
+  font-size: var(--text-display);
   line-height: 0.9;
 }
 
@@ -100,7 +101,7 @@ withDefaults(
   .auth__stage {
     min-height: 268px;
     padding: 10px 20px 24px;
-    border-radius: 0 0 32px 32px;
+    border-radius: 0;
   }
 
   .auth__copy {

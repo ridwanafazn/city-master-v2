@@ -111,7 +111,7 @@ const describedBy = computed(
   margin-top: 2px;
   border: 2px solid var(--color-muted);
   border-radius: 50%;
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
   transition:
     border-color var(--motion-fast) var(--ease-exit),
     box-shadow var(--motion-fast) var(--ease-exit);

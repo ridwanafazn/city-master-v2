@@ -48,7 +48,7 @@ const classes = computed(() => [
   height: var(--touch-target);
   flex: 0 0 auto;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-control);
   cursor: pointer;
   transition:
     background-color var(--motion-fast) var(--ease-exit),
@@ -75,17 +75,19 @@ const classes = computed(() => [
 }
 
 .ui-icon-btn--secondary {
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-ink);
+  box-shadow: var(--shadow-low);
 }
 
 .ui-icon-btn--secondary:hover:not(:disabled) {
-  background: var(--color-line);
+  background: var(--color-raised-hover);
 }
 
 .ui-icon-btn--solid {
   background: var(--color-ink);
-  color: #ffffff;
+  color: var(--color-on-ink);
+  box-shadow: var(--shadow-low);
 }
 
 .ui-icon-btn--solid:hover:not(:disabled) {
@@ -98,7 +100,7 @@ const classes = computed(() => [
 }
 
 .ui-icon-btn--danger:hover:not(:disabled) {
-  background: var(--color-danger);
+  background: var(--color-danger-solid);
   color: #ffffff;
 }
 

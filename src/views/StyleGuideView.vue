@@ -230,7 +230,6 @@ const spacings = [
 const radii = [
   { token: '--radius-control', px: '10px', label: 'Control' },
   { token: '--radius-card', px: '12px', label: 'Card' },
-  { token: '--radius-pill', px: '999px', label: 'Pill' },
 ]
 const motions = [
   { token: '--motion-fast', value: '160 ms', use: 'Hover, focus, warna' },
@@ -995,7 +994,7 @@ function onSheetSave() {
   padding: 10px 14px;
   border: 1px solid var(--color-ink);
   border-radius: var(--radius-control);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-weight: 600;
 }
@@ -1181,7 +1180,7 @@ function onSheetSave() {
   overflow: hidden;
   border: 1px solid var(--color-ink);
   border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
 }
 
 .fm-workout__head {
@@ -1659,7 +1658,7 @@ function onSheetSave() {
   padding: 20px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
 }
 
 .fm-overlay-row {
@@ -1708,7 +1707,7 @@ function onSheetSave() {
 .fm-space-bar {
   display: block;
   height: 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-signal-strong);
 }
 
@@ -1752,13 +1751,13 @@ function onSheetSave() {
   height: 54px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
   font-variant-numeric: tabular-nums;
   font-size: var(--text-label);
 }
 
 .fm-shadow--raised {
-  box-shadow: var(--shadow-raised);
+  box-shadow: var(--shadow-high);
 }
 
 .fm-motion-note {
@@ -1911,7 +1910,7 @@ function onSheetSave() {
     min-height: var(--touch-target);
     padding: 0 12px;
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     white-space: nowrap;
   }
 

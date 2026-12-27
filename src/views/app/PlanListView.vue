@@ -128,10 +128,11 @@ onMounted(() => {
   color: var(--color-ink);
   text-decoration: none;
   transition: background-color var(--motion-fast) var(--ease-exit);
+  box-shadow: var(--shadow-mid);
 }
 
 .plan:hover {
-  background: var(--color-line);
+  background: var(--color-raised);
 }
 
 .plan__copy {
@@ -159,7 +160,7 @@ onMounted(() => {
   width: 64px;
   height: 80px;
   place-items: center;
-  border-radius: 18px;
+  border-radius: var(--radius-control);
   background: var(--tone);
   color: var(--on-tone);
   font-family: var(--font-display);
@@ -187,7 +188,7 @@ onMounted(() => {
     min-width: 0;
     flex: 1 1 0;
     height: 60px;
-    border-radius: 16px;
+    border-radius: var(--radius-control);
   }
 }
 </style>

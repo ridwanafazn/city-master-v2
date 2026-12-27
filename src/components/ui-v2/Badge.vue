@@ -28,7 +28,7 @@ withDefaults(
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 600;
@@ -54,18 +54,18 @@ withDefaults(
 }
 
 .ui-badge--neutral {
-  background: var(--color-surface);
+  background: var(--color-raised);
   color: var(--color-ink);
 }
 
 .ui-badge--signal {
   background: var(--color-signal);
-  color: var(--color-ink);
+  color: var(--color-well);
 }
 
 .ui-badge--data {
   background: var(--color-data);
-  color: #ffffff;
+  color: var(--color-on-ink);
 }
 
 .ui-badge--success {

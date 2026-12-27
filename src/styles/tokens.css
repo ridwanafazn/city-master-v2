@@ -17,29 +17,36 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --color-paper: #ffffff;
-  --color-ink: #15171a;
-  --color-muted: #5b5e60;
-  --color-line: #e3e3df;
-  --color-surface: #f3f3f0;
-  --color-surface-raised: #ffffff;
-  --color-signal: #ff6a2b;
-  --color-signal-strong: #c43e0a;
-  --color-ink-hover: #34383d;
-  --color-data: #2f66f0;
-  --color-success-ink: #35600f;
-  --color-success-bg: #e6f4d1;
-  --color-danger: #b42318;
-  --color-danger-hover: #8f1c13;
-  --color-danger-bg: #fdeae7;
-  --color-warning: #8a4b00;
-  --color-warning-bg: #ffefc7;
+  /* Surfaces get lighter as they rise: well, paper, surface, raised. */
+  --color-well: #161819;
+  --color-paper: #202324;
+  --color-surface: #2d3132;
+  --color-raised: #3d4345;
+  --color-raised-hover: #4a5153;
+  --color-line: #474d4f;
+
+  --color-ink: #ece9e2;
+  --color-ink-hover: #d3cfc5;
+  --color-on-ink: #1c1e1f;
+  --color-muted: #b3b4ae;
+
+  --color-signal: #b8623c;
+  --color-signal-strong: #df9068;
+  --color-data: #7f9fb4;
+  --color-success-ink: #bfd09c;
+  --color-success-bg: #2d3624;
+  --color-danger: #eb9a8c;
+  --color-danger-solid: #9c3a2c;
+  --color-danger-hover: #843024;
+  --color-danger-bg: #42251f;
+  --color-warning: #e2bf80;
+  --color-warning-bg: #3d331f;
 
   /* Semantic aliases used by components. */
   --bg: var(--color-paper);
-  --surface: var(--color-surface-raised);
+  --surface: var(--color-surface);
   --text: var(--color-ink);
   --text-muted: var(--color-muted);
   --border: var(--color-line);
@@ -52,10 +59,10 @@
     'Segoe UI', sans-serif;
   --font-display: 'IBM Plex Sans Condensed', 'Arial Narrow', var(--font-body);
 
-  --text-display: clamp(3.25rem, 2rem + 5.4vw, 6.5rem);
-  --text-h1: clamp(2.625rem, 2.1rem + 2.2vw, 4rem);
-  --text-h2: clamp(1.875rem, 1.7rem + 0.7vw, 2.25rem);
-  --text-h3: 1.5rem;
+  --text-display: clamp(2.75rem, 1.9rem + 3.4vw, 4.75rem);
+  --text-h1: clamp(2.25rem, 1.9rem + 1.5vw, 3.125rem);
+  --text-h2: clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem);
+  --text-h3: 1.375rem;
   --text-body: 1rem;
   --text-body-lg: 1.125rem;
   --text-small: 0.9375rem;
@@ -86,11 +93,13 @@
      Shape, elevation, motion
      ------------------------------------------------------------------------ */
 
-  --radius-card: 24px;
-  --radius-control: 14px;
-  --radius-pill: 999px;
+  --radius-card: 6px;
+  --radius-control: 4px;
 
-  --shadow-raised: 0 12px 40px rgba(21, 23, 26, 0.18);
+  /* Three heights: controls, panels, then dialogs. */
+  --shadow-low: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.22);
+  --shadow-mid: 0 3px 5px rgba(0, 0, 0, 0.4), 0 14px 28px rgba(0, 0, 0, 0.42);
+  --shadow-high: 0 4px 8px rgba(0, 0, 0, 0.4), 0 24px 56px rgba(0, 0, 0, 0.55);
 
   --motion-fast: 160ms;
   --motion-base: 200ms;
@@ -114,12 +123,18 @@
   --z-toast: 60;
 }
 
-/* One colour per training day. Days past the fifth start over. */
-.tone-1 { --tone: #ff6a2b; --on-tone: #15171a; }
-.tone-2 { --tone: #2f66f0; --on-tone: #ffffff; }
-.tone-3 { --tone: #a4d65e; --on-tone: #15171a; }
-.tone-4 { --tone: #ffc93c; --on-tone: #15171a; }
-.tone-5 { --tone: #8fd0f5; --on-tone: #15171a; }
+/* One matte colour per training day. Days past the fifth start over. */
+.tone-1 { --tone: #87442b; }
+.tone-2 { --tone: #37566b; }
+.tone-3 { --tone: #56623b; }
+.tone-4 { --tone: #7a5f2f; }
+.tone-5 { --tone: #565a60; }
+
+:where(.tone-1, .tone-2, .tone-3, .tone-4, .tone-5) {
+  --on-tone: #f4f1ea;
+  /* A day that is not open sits lower and darker. */
+  --tone-low: color-mix(in srgb, var(--tone) 74%, var(--color-well));
+}
 
 .type-data,
 .tabular-nums {
@@ -140,7 +155,7 @@
 
 .ui-v2-scope ::selection {
   background: var(--color-signal);
-  color: var(--color-ink);
+  color: var(--color-well);
 }
 
 .ui-v2-scope :where(input, textarea) {
@@ -162,7 +177,7 @@
 
 .ui-v2-scope ::-webkit-scrollbar-thumb {
   border: 2px solid var(--color-paper);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-line);
 }
 

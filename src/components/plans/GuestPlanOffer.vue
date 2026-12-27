@@ -77,6 +77,7 @@ async function save() {
   padding: 22px 26px;
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: var(--shadow-mid);
 }
 
 .guest-offer h2 {

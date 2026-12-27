@@ -215,6 +215,7 @@ function startEngine() {
   border-radius: var(--radius-card);
   background: var(--tone);
   color: var(--on-tone);
+  box-shadow: var(--shadow-mid);
 }
 
 .opening > div {

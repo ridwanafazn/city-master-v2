@@ -58,8 +58,8 @@ const groupName = useId()
   display: inline-flex;
   gap: 2px;
   padding: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  background: var(--color-well);
 }
 
 .ui-segmented__item {
@@ -69,7 +69,7 @@ const groupName = useId()
   align-items: center;
   justify-content: center;
   padding: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   color: var(--color-muted);
   cursor: pointer;
   font-family: var(--font-body);
@@ -106,7 +106,7 @@ const groupName = useId()
   align-items: center;
   padding: 0 14px;
   margin: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   transition:
     background-color var(--motion-fast) var(--ease-exit),
     color var(--motion-fast) var(--ease-exit);

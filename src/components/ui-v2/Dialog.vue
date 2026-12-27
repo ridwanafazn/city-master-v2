@@ -103,7 +103,7 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
 }
 
 .ui-dialog::backdrop {
-  background: rgba(21, 23, 26, 0.6);
+  background: rgba(8, 9, 10, 0.72);
 }
 
 .ui-dialog__panel {
@@ -112,8 +112,8 @@ const { dialogRef, handleCancel, handleBackdropClick } = useNativeDialog(
   max-height: calc(100dvh - 32px);
   padding: var(--space-5);
   border-radius: var(--radius-card);
-  background: var(--color-paper);
-  box-shadow: var(--shadow-raised);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-high);
   overflow-y: auto;
 }
 

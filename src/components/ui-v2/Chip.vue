@@ -39,8 +39,8 @@ const emit = defineEmits<{
   min-height: var(--touch-target);
   padding: 8px 18px;
   border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
   color: var(--color-ink);
   cursor: pointer;
   font-family: var(--font-body);
@@ -50,15 +50,16 @@ const emit = defineEmits<{
   transition:
     background-color var(--motion-fast) var(--ease-exit),
     color var(--motion-fast) var(--ease-exit);
+  box-shadow: var(--shadow-low);
 }
 
 .ui-chip:hover:not(:disabled) {
-  background: var(--color-line);
+  background: var(--color-raised-hover);
 }
 
 .ui-chip--selected {
   background: var(--color-ink);
-  color: #ffffff;
+  color: var(--color-on-ink);
 }
 
 .ui-chip--selected:hover:not(:disabled) {

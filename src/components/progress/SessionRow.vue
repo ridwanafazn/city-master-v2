@@ -49,7 +49,7 @@ const weight = computed(
   height: 60px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 18px;
+  border-radius: var(--radius-control);
   background: var(--tone);
   color: var(--on-tone);
   font-family: var(--font-display);
@@ -57,10 +57,6 @@ const weight = computed(
   font-weight: 700;
   line-height: 1;
   transition: transform var(--motion-base) var(--ease-entrance);
-}
-
-.session-row:hover .session-row__day {
-  transform: rotate(-6deg);
 }
 
 .session-row__copy {

@@ -98,9 +98,9 @@ const describedBy = computed(() =>
   flex: 0 0 auto;
   margin-top: 1px;
   border: 2px solid var(--color-muted);
-  border-radius: 8px;
-  background: var(--color-surface-raised);
-  color: #ffffff;
+  border-radius: var(--radius-control);
+  background: var(--color-well);
+  color: var(--color-on-ink);
   transition:
     background-color var(--motion-fast) var(--ease-exit),
     border-color var(--motion-fast) var(--ease-exit);

@@ -107,8 +107,8 @@ async function move(index: number) {
   margin-bottom: 8px;
   padding: 10px 18px;
   border: 0;
-  border-radius: 20px;
-  background: var(--tone);
+  border-radius: var(--radius-control);
+  background: var(--tone-low);
   color: var(--on-tone);
   cursor: pointer;
   font-size: var(--text-body);
@@ -128,7 +128,8 @@ async function move(index: number) {
 .week-plan__tab.is-active {
   margin-bottom: 0;
   padding-bottom: 18px;
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--tone);
 }
 
 .week-plan__panel {
@@ -136,6 +137,7 @@ async function move(index: number) {
   border-radius: var(--radius-card);
   background: var(--tone);
   color: var(--on-tone);
+  box-shadow: var(--shadow-mid);
 }
 
 .week-plan__tabs:has(.is-active:first-child) + .week-plan__panel {
@@ -225,13 +227,13 @@ async function move(index: number) {
   .week-plan__tab {
     justify-items: center;
     padding: 8px 4px;
-    border-radius: 16px;
+    border-radius: var(--radius-control);
     white-space: nowrap;
   }
 
   .week-plan__tab.is-active {
     padding-bottom: 16px;
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
   }
 
   .week-plan__tab strong {

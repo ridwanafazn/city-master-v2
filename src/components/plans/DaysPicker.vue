@@ -43,8 +43,8 @@ const name = useId()
   display: grid;
   height: 88px;
   place-items: center;
-  border-radius: 20px;
-  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  background: var(--color-well);
   color: var(--color-muted);
   cursor: pointer;
   font-family: var(--font-display);
@@ -55,12 +55,13 @@ const name = useId()
 }
 
 .days-picker__day:hover {
-  background: var(--color-line);
+  background: var(--color-raised);
 }
 
 .days-picker__day.is-on {
   background: var(--tone);
   color: var(--on-tone);
+  box-shadow: var(--shadow-low);
 }
 
 .days-picker__day input {

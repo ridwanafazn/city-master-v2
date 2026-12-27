@@ -36,6 +36,7 @@ withDefaults(
   padding: 32px 28px;
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: var(--shadow-mid);
 }
 
 .ui-empty__icon {

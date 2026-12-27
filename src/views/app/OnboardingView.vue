@@ -320,8 +320,8 @@ onMounted(async () => {
   gap: 10px;
   padding: 0 18px;
   border: 0;
-  border-radius: 18px;
-  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  background: var(--color-well);
   color: var(--color-muted);
   cursor: pointer;
   font-weight: 600;

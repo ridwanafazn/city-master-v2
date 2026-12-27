@@ -44,7 +44,7 @@ const lineCount = computed(() => Math.max(1, props.lines))
 
 .ui-skeleton__line {
   display: block;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   max-width: 100%;
   background: var(--color-surface);
   animation: ui-skeleton-pulse 1.6s var(--ease-entrance) infinite;
@@ -63,11 +63,11 @@ const lineCount = computed(() => Math.max(1, props.lines))
 }
 
 .ui-skeleton--pill {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 
 .ui-skeleton--full {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 
 @keyframes ui-skeleton-pulse {

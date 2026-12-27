@@ -132,7 +132,7 @@ async function onKeydown(event: KeyboardEvent, index: number) {
   align-items: center;
   justify-content: center;
   padding: 0 5px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-muted);
   font-variant-numeric: tabular-nums;
@@ -142,7 +142,7 @@ async function onKeydown(event: KeyboardEvent, index: number) {
 
 .ui-tabs__tab--active .ui-tabs__count {
   background: var(--color-ink);
-  color: #ffffff;
+  color: var(--color-on-ink);
 }
 
 .ui-tabs__panel:focus-visible {

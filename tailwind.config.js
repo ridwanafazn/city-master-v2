@@ -12,7 +12,7 @@ export default {
         muted: 'var(--color-muted)',
         line: 'var(--color-line)',
         surface: 'var(--color-surface)',
-        'surface-raised': 'var(--color-surface-raised)',
+        raised: 'var(--color-raised)',
         signal: 'var(--color-signal)',
         'signal-strong': 'var(--color-signal-strong)',
         data: 'var(--color-data)',
@@ -38,13 +38,14 @@ export default {
         full: '0',
         card: 'var(--radius-card)',
         control: 'var(--radius-control)',
-        pill: 'var(--radius-pill)',
       },
       borderWidth: {
         3: '3px',
       },
       boxShadow: {
-        raised: 'var(--shadow-raised)',
+        low: 'var(--shadow-low)',
+        mid: 'var(--shadow-mid)',
+        high: 'var(--shadow-high)',
       },
       maxWidth: {
         content: 'var(--content-max)',

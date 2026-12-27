@@ -143,7 +143,7 @@ const inSession = computed(() => route.path.startsWith('/app/workouts/'))
   align-items: center;
   gap: 8px;
   padding: 0 14px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   color: var(--color-ink);
   font-weight: 500;
   text-decoration: none;
@@ -166,7 +166,7 @@ const inSession = computed(() => route.path.startsWith('/app/workouts/'))
   height: 48px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-control);
   color: var(--color-ink);
 }
 
@@ -196,8 +196,8 @@ const inSession = computed(() => route.path.startsWith('/app/workouts/'))
     z-index: var(--z-header);
     justify-content: center;
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--color-line);
-    background: var(--color-paper);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-mid);
   }
 
   .app-nav__item {

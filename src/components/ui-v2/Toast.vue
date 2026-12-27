@@ -63,8 +63,8 @@ const role = computed(() => (props.variant === 'error' || props.variant === 'off
   width: 100%;
   padding: 12px 12px 12px 14px;
   border-radius: var(--radius-card);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-raised);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-high);
 }
 
 .ui-toast__icon {

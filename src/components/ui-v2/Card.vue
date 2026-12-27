@@ -55,8 +55,8 @@ const classes = computed(() => [
 }
 
 .ui-card--elevated {
-  background: var(--color-paper);
-  box-shadow: var(--shadow-raised);
+  background: var(--color-raised);
+  box-shadow: var(--shadow-high);
 }
 
 .ui-card--pad-none .ui-card__body {

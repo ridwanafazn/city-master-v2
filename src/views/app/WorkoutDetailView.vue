@@ -642,6 +642,7 @@ onUnmounted(() => {
   border-radius: var(--radius-card);
   background: var(--tone);
   color: var(--on-tone);
+  box-shadow: var(--shadow-mid);
 }
 
 .stage__bar {
@@ -696,7 +697,7 @@ onUnmounted(() => {
 
 .stage__copy h2 {
   margin: 0;
-  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.75rem);
   line-height: 0.95;
   overflow-wrap: anywhere;
 }
@@ -722,8 +723,8 @@ onUnmounted(() => {
   height: 48px;
   flex: 1 1 0;
   place-items: center;
-  border: 2px solid currentColor;
-  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -734,7 +735,7 @@ onUnmounted(() => {
 .stage__moves button[aria-current] {
   border-color: var(--color-ink);
   background: var(--color-ink);
-  color: #ffffff;
+  color: var(--color-on-ink);
 }
 
 .pending {
@@ -758,9 +759,10 @@ onUnmounted(() => {
   gap: 10px;
   overflow: hidden;
   padding: 14px 14px 18px 20px;
-  border-radius: 20px;
-  background: var(--color-ink);
-  color: #ffffff;
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-mid);
 }
 
 .rest strong {
@@ -834,7 +836,7 @@ onUnmounted(() => {
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: 4.5rem;
+  font-size: 3.5rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   letter-spacing: var(--tracking-tight);
@@ -988,8 +990,8 @@ onUnmounted(() => {
   height: 84px;
   flex: 0 0 auto;
   padding: 6px;
-  border-radius: 18px;
-  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  background: var(--color-well);
 }
 
 .candidates button:hover .candidates__figure {
@@ -1014,7 +1016,7 @@ onUnmounted(() => {
   .stage {
     margin: 0 calc(var(--gutter-mobile) * -1);
     padding: calc(10px + env(safe-area-inset-top, 0px)) 20px 20px;
-    border-radius: 0 0 32px 32px;
+    border-radius: 0;
   }
 
   .stage__back span {
@@ -1091,7 +1093,7 @@ onUnmounted(() => {
 
   .stepper input {
     height: 64px;
-    font-size: 3.75rem;
+    font-size: 3.25rem;
   }
 
   .rest__copy {
