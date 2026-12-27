@@ -31,7 +31,7 @@
           <div><dt>Total beban</dt><dd>{{ formatKg(progressStore.progress.totals.total_volume_kg) }}</dd></div>
           <div><dt>Sesi</dt><dd>{{ progressStore.progress.totals.workouts_completed }}</dd></div>
           <div><dt>Set</dt><dd>{{ progressStore.progress.totals.total_sets }}</dd></div>
-          <div><dt>Repetisi</dt><dd>{{ progressStore.progress.totals.total_reps }}</dd></div>
+          <div><dt>Reps</dt><dd>{{ progressStore.progress.totals.total_reps }}</dd></div>
           <div><dt>Durasi</dt><dd>{{ formatDuration(progressStore.progress.totals.duration_seconds) }}</dd></div>
         </dl>
       </section>
@@ -50,7 +50,7 @@
           </section>
 
           <section aria-labelledby="pr-title">
-            <div class="section-head"><h2 id="pr-title">Rekor pribadi</h2></div>
+            <div class="section-head"><h2 id="pr-title">Personal record</h2></div>
             <ul v-if="progressStore.personalRecords.length" class="records">
               <li
                 v-for="record in progressStore.personalRecords.slice(0, 6)"
@@ -61,7 +61,7 @@
                 <span class="muted">{{ recordLabel(record.record_type) }}</span>
               </li>
             </ul>
-            <p v-else class="hint">Rekor muncul setelah Anda mencatat set.</p>
+            <p v-else class="hint">Personal record muncul setelah Anda mencatat set.</p>
           </section>
         </div>
 
@@ -76,7 +76,7 @@
               <div><dt>Set</dt><dd>{{ progressStore.currentWeek.total_sets }}</dd></div>
               <div><dt>Total beban</dt><dd>{{ formatKg(progressStore.currentWeek.total_volume_kg) }}</dd></div>
               <div><dt>Durasi</dt><dd>{{ formatDuration(progressStore.currentWeek.duration_seconds) }}</dd></div>
-              <div><dt>Latihan beruntun</dt><dd>{{ progressStore.streakDays }} hari</dd></div>
+              <div><dt>Streak</dt><dd>{{ progressStore.streakDays }} hari</dd></div>
             </dl>
             <p v-else class="hint">Belum ada sesi minggu ini.</p>
           </section>
@@ -169,13 +169,13 @@ function formatDuration(seconds?: number | null): string {
 
 function recordLabel(type: string): string {
   if (type === 'max_weight') return 'Beban terberat'
-  if (type === 'max_reps') return 'Repetisi terbanyak'
+  if (type === 'max_reps') return 'Reps terbanyak'
   if (type === 'max_volume') return 'Total beban tertinggi'
   return type
 }
 
 function formatRecordValue(record: PersonalRecord): string {
-  if (record.record_type === 'max_reps') return `${record.value} repetisi`
+  if (record.record_type === 'max_reps') return `${record.value} reps`
   if (record.record_type === 'max_weight' || record.record_type === 'max_volume') {
     return formatKg(record.value)
   }

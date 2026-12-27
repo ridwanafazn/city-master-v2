@@ -32,11 +32,11 @@
     <p v-if="feedbackStore.error" class="note note--error" role="alert">
       {{ feedbackStore.error }}
     </p>
-    <p v-else-if="sent" class="note note--ok" role="status">Masukan terkirim.</p>
+    <p v-else-if="sent" class="note note--ok" role="status">Feedback terkirim.</p>
 
     <div class="feedback-actions">
       <AppButton :disabled="!hasValue" :loading="feedbackStore.submitting" @click="submit">
-        Kirim masukan
+        Kirim feedback
       </AppButton>
     </div>
   </section>
@@ -59,7 +59,7 @@ const props = withDefaults(
     workoutId?: string | null
     title?: string
   }>(),
-  { planId: null, workoutId: null, title: 'Masukan program' },
+  { planId: null, workoutId: null, title: 'Feedback program' },
 )
 
 const feedbackStore = useFeedbackStore()

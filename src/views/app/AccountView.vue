@@ -6,7 +6,7 @@
         <p>Data akun dan izin penggunaan data.</p>
       </div>
       <div class="page-actions">
-        <AppButton variant="secondary" :loading="loading" @click="refresh">Muat ulang</AppButton>
+        <AppButton variant="secondary" :loading="loading" @click="refresh">Refresh</AppButton>
         <AppButton :disabled="!auth.profileComplete" @click="router.push('/app/profile')">
           Ubah profil
         </AppButton>
@@ -84,15 +84,15 @@
         </section>
 
         <section aria-labelledby="feedback-title">
-          <h2 id="feedback-title">Masukan</h2>
-          <p class="hint">Lihat lagi masukan yang pernah Anda kirim.</p>
-          <RouterLink to="/app/feedback" class="text-link">Riwayat masukan</RouterLink>
+          <h2 id="feedback-title">Feedback</h2>
+          <p class="hint">Lihat lagi feedback yang pernah Anda kirim.</p>
+          <RouterLink to="/app/feedback" class="text-link">Riwayat feedback</RouterLink>
         </section>
 
         <section aria-labelledby="data-title">
-          <h2 id="data-title">Unduh data</h2>
+          <h2 id="data-title">Download data</h2>
           <p class="hint">
-            Salinan data akun bisa diunduh dari halaman profil.
+            Salinan data akun bisa didownload dari halaman profil.
           </p>
           <RouterLink to="/app/profile" class="text-link">Buka profil</RouterLink>
         </section>

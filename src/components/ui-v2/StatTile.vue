@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PhMinus, PhTrendDown, PhTrendUp } from '@phosphor-icons/vue'
+import { IconMinus, IconTrendDown, IconTrendUp } from '../../lib/icons'
 import Skeleton from './Skeleton.vue'
 import type { StatTrend } from './types'
 
@@ -27,9 +27,9 @@ const displayValue = computed(() => {
 })
 
 const trendIcon = computed(() => {
-  if (props.trend?.direction === 'up') return PhTrendUp
-  if (props.trend?.direction === 'down') return PhTrendDown
-  return PhMinus
+  if (props.trend?.direction === 'up') return IconTrendUp
+  if (props.trend?.direction === 'down') return IconTrendDown
+  return IconMinus
 })
 
 const trendTone = computed(() => props.trend?.tone ?? 'neutral')

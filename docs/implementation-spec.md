@@ -1,11 +1,10 @@
 # JYMZ implementation specification
 
 Status: **implemented and deployed**  
-Terakhir diverifikasi: **2026-11-24**  
-Frontend produksi: app `4ce0e58` (deployment `1307cc5a`); deployment final
-`82be0184` (`818ff98`).  
-Backend produksi: `971a6d9` (deployment `110567c8`).  
-Scope: **M0–M5 + UI/UX v2 fase 0–6**  
+Terakhir diverifikasi: **2026-12-27**  
+Frontend produksi: `main`, lihat [`handover.md`](handover.md) untuk rilis aktif.  
+Backend produksi: `7632f4a` (deployment `b6c12bf0`).  
+Scope: **M0–M5 dan M5.1–M5.4**  
 Di luar scope: **M6 Collaboration** (ditutup) dan **M7 Release hardening** (dibatalkan)
 
 Dokumen ini adalah rujukan tunggal untuk **spesifikasi yang benar-benar
@@ -52,7 +51,7 @@ Stack yang dipakai:
 | Layer | Implementasi |
 |---|---|
 | Frontend | Vue 3.5, Vite 8, TypeScript, Pinia, Vue Router, Axios |
-| UI | CSS tokens + 21 primitives; Phosphor; tanpa chart/animasi library |
+| UI | CSS tokens + 21 primitives; ikon Material Symbols Sharp di `src/lib/icons.ts`; tanpa chart/animasi library |
 | Backend | FastAPI, SQLAlchemy, Alembic, Neon Postgres |
 | Auth | Neon Auth / Better Auth session + short-lived JWT |
 | Hosting | Cloudflare Pages + Railway Free |
@@ -138,7 +137,7 @@ GET    /api/v1/me
 DELETE /api/v1/me
 ```
 
-Reset password: `/auth/reset-password` meminta tautan lewat email, lalu menerima
+Reset password: `/auth/reset-password` meminta link lewat email, lalu menerima
 `?token=` atau `?error=INVALID_TOKEN` dari Neon Auth.
 
 Tidak ada social login, MFA, atau passkey. Bukti:
@@ -395,7 +394,8 @@ Flat 2.0 dengan dasar terang. Tiap hari latihan punya satu warna doff yang sama 
 - oranye `#E2673A`, biru `#2B57BD`, hijau `#86AD45`, kuning `#E3AC30`, biru muda `#74ABC9`;
 - dasar `#F6F6F3`, teks `#0F1113`, teks kedua `#45484B`;
 - hanya tema terang;
-- Phosphor satu-satunya ikon;
+- Material Symbols Sharp satu-satunya ikon, semua sudut tajam;
+- istilah gym tetap berbahasa Inggris, misalnya push, pull, legs, reps, dan rest;
 - tanpa chart/animasi library besar.
 
 Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
@@ -405,7 +405,7 @@ Aturan lengkap: [`../DESIGN.md`](../DESIGN.md).
 | Item | Nilai |
 |---|---|
 | Font | IBM Plex Sans variable 46 KB, IBM Plex Sans Condensed 700 19 KB |
-| Radius | 4 px control, 6 px card |
+| Radius | 0, semua sudut tajam |
 | Touch target | minimal 44×44 px |
 | Max width | 1312 px |
 | Measure | 68 ch |
@@ -446,17 +446,17 @@ Toast, Skeleton, EmptyState, ErrorState, ServerWakeBanner
 | `/app/workouts` | auth + profile | riwayat |
 | `/app/workouts/:workoutId` | auth + profile | logger/detail |
 | `/app/progress` | auth + profile | progress |
-| `/app/feedback` | authenticated | riwayat masukan |
+| `/app/feedback` | authenticated | riwayat feedback |
 | `/app/debug` | authenticated, hidden | diagnostics |
 | fallback | public | redirect `/` |
 
 ### Responsive dan aksesibilitas
 
-- ≥1024 px: menu di atas; <1024 px: bottom nav 5 item.
+- ≥1024 px: menu di atas; <1024 px: bottom nav 5 ikon tanpa teks, nama tetap ada untuk pembaca layar.
 - Di ponsel, layar sesi memakai seluruh layar tanpa menu.
 - Semua form control punya label terlihat; placeholder bukan label.
 - Status selalu punya teks/ikon, bukan warna saja.
-- Focus ring 2 px signal terlihat.
+- Garis fokus 3 px berwarna ink.
 - Dialog/Sheet memakai native `<dialog>`.
 - Tabel punya caption/heading; tab memakai role dan keyboard.
 - Reduced motion menghasilkan transisi ~0 s.
@@ -564,7 +564,7 @@ dan [`ui-ux-v2-phase-6.md`](ui-ux-v2-phase-6.md).
 12. **Rest timer:** ada di UI v2 (90 s, +30, Lewati), tetapi tidak persisten
     setelah reload dan tanpa audio cue.
 13. **Admin:** `/app/admin/safety` hanya menangani safety report. Feedback dan
-    audit masih lewat API; riwayat masukan pengguna ada di `/app/feedback`.
+    audit masih lewat API; riwayat feedback pengguna ada di `/app/feedback`.
 14. **PWA:** `public/sw.js` menyimpan shell, `assets`, dan `fonts`. Respons API,
     halaman auth, dan gambar latihan tidak disimpan.
 15. **M6/M7:** ditutup dan dibatalkan; jangan mengaktifkan flag atau membangun UI-nya tanpa

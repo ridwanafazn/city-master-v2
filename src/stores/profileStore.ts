@@ -208,7 +208,7 @@ export const useProfileStore = defineStore('profile', {
         URL.revokeObjectURL(url)
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengunduh data.')
+        this.error = messageFor(error, 'Gagal download data.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       }

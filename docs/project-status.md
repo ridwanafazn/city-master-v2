@@ -1,7 +1,7 @@
 # JYMZ project status
 
 Last updated: **2026-12-27**  
-Branch: `feat/m5-4-ui-refresh`  
+Branch: `main`  
 Scope decision: **M5.1 → M5.2 → M5.3 → M5.4; M6 is closed and M7 is dropped**.
 
 ## 1. Status summary
@@ -9,10 +9,10 @@ Scope decision: **M5.1 → M5.2 → M5.3 → M5.4; M6 is closed and M7 is droppe
 | Area | Status |
 |---|---|
 | Product milestones M0–M5 | ✅ Complete |
-| M5.1 — Stabilization | ✅ Merged & deployed; three follow-ups open |
+| M5.1 — Stabilization | ✅ Merged & deployed; two follow-ups open |
 | M5.2 — Account completeness & training safety | ✅ Merged & deployed; permanent deletion still off |
 | M5.3 — Convenience | ✅ Merged & deployed |
-| M5.4 — UI/UX refresh | ✅ Code ready |
+| M5.4 — UI/UX refresh | ✅ Merged & deployed |
 | M6 — Collaboration | ✅ Closed; trainer input is already in the product |
 | M7 — Release hardening | ❌ Dropped |
 | Frontend production | ✅ Cloudflare Pages |
@@ -27,9 +27,8 @@ Scope decision: **M5.1 → M5.2 → M5.3 → M5.4; M6 is closed and M7 is droppe
 
 The dataset and the feature design come from a personal trainer at a gym in
 Cibiru, Bandung, so M6 needs no further work. The collaboration endpoints in the
-backend stay disabled. M7 was dropped on 2026-12-27. The active workstream is
-M5.4; see
-[section 7](#7-next-workstream).
+backend stay disabled. M7 was dropped on 2026-12-27. All
+milestones are deployed; open items are in [section 7](#7-next-workstream).
 
 ## 2. Completed milestones
 
@@ -69,6 +68,10 @@ Deployment targets:
 
 ### 2026-12-27
 
+- Deployed M5.4 in two releases. The first is Cloudflare `009a4464` (commit
+  `fc9f751`, PR `#4`). The second has square corners, sharp icons, an icon-only
+  bottom menu and English gym terms. Roll back to `009a4464` or `8e6b8c5b`.
+- Fixed low visibility: white buttons and fields had almost no edge against the page.
 - Added milestones M5.1–M5.3 after an audit of both repositories.
 - Found that saving a plan also failed for users with BMI ≥ 25, not only for
   `knee` injuries. Fixed in backend PR `ridwanafazn/fitness-rs-api#9`, together
@@ -219,7 +222,7 @@ Goal: what already exists works reliably and stays that way.
 - [x] M5.1 branches merged with green CI on GitHub.
 - [x] Backend and frontend deployed.
 - [ ] Save a cardio plan and log a set in production with a real account.
-- [ ] Retire the old Render service, which is still live.
+- [x] Old Render service switched off, as reported by the owner on 2026-12-27.
 - [ ] Review the four open Dependabot PRs after the CI fix is on `main`.
 
 ### M5.2 — Account completeness & training safety (deployed)
@@ -252,16 +255,19 @@ Released 2026-12-27. Railway `b6c12bf0`, rollback `2c1461f9`. Cloudflare
 ### M5.4 — UI/UX refresh
 
 - [x] New look: light Flat 2.0, one strong matte colour per training day, IBM Plex,
-      Phosphor icons, top navigation on desktop. No text below 14 px.
+      top navigation on desktop. No text below 14 px.
 - [x] New launcher icons. The app installs on Android from Chrome; not yet tried on
       a physical phone.
-- [x] Plain Indonesian copy without engine jargon.
+- [x] Every corner is square. Icons are Material Symbols Sharp.
+- [x] The bottom menu shows icons only. Names stay for screen readers.
+- [x] Plain Indonesian copy without engine jargon. Gym terms stay in English.
 - [x] No fake optimisation log, stat strips, offset shadows or gradients.
-- [x] Main screens checked at 390, 820, 1024 and 1440 px, also with the picture
+- [x] Main screens checked at 360, 390, 820, 1024 and 1440 px, also with the picture
       server blocked. The reset and admin pages are covered by E2E only.
 - [ ] The shared-plan API still returns injury warnings; the page hides them.
-- [ ] Merged and deployed.
-- [ ] Backend PDF and calendar exports still use the old English labels.
+- [x] Merged and deployed.
+- [ ] Backend PDF and calendar exports have fully English labels.
+- [ ] The app can open blank offline if the connection drops during the very first load.
 
 Spesifikasi implementasi terkini: [`implementation-spec.md`](implementation-spec.md).  
 Handover dan deploy runbook: [`handover.md`](handover.md).

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhArrowsClockwise, PhWarning } from '@phosphor-icons/vue'
+import { IconRefresh, IconWarning } from '../../lib/icons'
 import AppButton from './AppButton.vue'
 
 withDefaults(
@@ -26,7 +26,7 @@ const emit = defineEmits<{
 <template>
   <section class="ui-error" :class="{ 'ui-error--compact': compact }" role="alert">
     <div class="ui-error__icon" aria-hidden="true">
-      <PhWarning :size="28" />
+      <IconWarning :size="28" />
     </div>
     <div class="ui-error__copy">
       <h3 class="ui-error__title">{{ title }}</h3>
@@ -37,7 +37,7 @@ const emit = defineEmits<{
     </div>
     <div class="ui-error__action">
       <AppButton variant="secondary" @click="emit('retry')">
-        <PhArrowsClockwise :size="20" aria-hidden="true" />
+        <IconRefresh :size="20" aria-hidden="true" />
         {{ retryLabel }}
       </AppButton>
     </div>

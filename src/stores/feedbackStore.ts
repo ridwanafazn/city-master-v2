@@ -45,10 +45,10 @@ export const useFeedbackStore = defineStore('feedback', {
       this.clear()
       try {
         this.feedback = await feedbackService.submitFeedback(payload)
-        this.notice = 'Masukan terkirim.'
+        this.notice = 'Feedback terkirim.'
         return true
       } catch (error) {
-        this.error = messageFor(error, 'Gagal mengirim masukan.')
+        this.error = messageFor(error, 'Gagal mengirim feedback.')
         this.errorCode = error instanceof ApiError ? error.code : null
         return false
       } finally {

@@ -5,7 +5,7 @@
         <h1>Laporan keamanan</h1>
         <p>Latihan yang dilaporkan pengguna sebagai tidak aman. Khusus admin.</p>
       </div>
-      <AppButton variant="secondary" :loading="loading" @click="load()">Muat ulang</AppButton>
+      <AppButton variant="secondary" :loading="loading" @click="load()">Refresh</AppButton>
     </header>
 
     <SegmentedControl v-model="status" label="Status" :options="STATUS_OPTIONS" />

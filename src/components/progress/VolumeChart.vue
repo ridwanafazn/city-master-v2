@@ -87,7 +87,6 @@ const summary = computed(() => {
           :width="barWidth"
           :height="barHeight(day.total_volume_kg)"
           fill="currentColor"
-          rx="2"
         >
           <title>{{ shortDate(day.date) }}, {{ day.total_volume_kg }} kg</title>
         </rect>

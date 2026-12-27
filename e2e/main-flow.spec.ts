@@ -8,7 +8,7 @@ test('a new user signs up, creates a plan, trains and sees progress', async ({ p
 
   await page.getByRole('button', { name: 'Mulai sesi' }).first().click()
   await expect(page).toHaveURL(/\/app\/workouts\/.+/)
-  await page.getByLabel('Repetisi', { exact: true }).fill('10')
+  await page.getByLabel('Reps', { exact: true }).fill('10')
   await page.getByLabel('Beban dalam kg').fill('20')
   await page.getByRole('button', { name: 'Catat set' }).click()
   await expect(page.getByText('1 set tercatat')).toBeVisible()

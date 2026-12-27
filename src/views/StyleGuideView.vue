@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import {
-  PhPulse,
-  PhArrowLeft,
-  PhArrowRight,
-  PhCalendarDots,
-  PhPlus,
-  PhMagnifyingGlass,
-  PhGear,
-  PhSlidersHorizontal,
-  PhTrash,
-} from '@phosphor-icons/vue'
+  IconPulse,
+  IconArrowLeft,
+  IconArrowRight,
+  IconCalendar,
+  IconPlus,
+  IconSearch,
+  IconSettings,
+  IconSliders,
+  IconTrash,
+} from '../lib/icons'
 import {
   AppButton,
   AppCheckbox,
@@ -322,7 +322,7 @@ function onSheetSave() {
         <span class="fm-top__edition">Field manual / edisi 01</span>
       </div>
       <RouterLink to="/" class="fm-back">
-        <PhArrowLeft :size="16" aria-hidden="true" />
+        <IconArrowLeft :size="16" aria-hidden="true" />
         Kembali ke app
       </RouterLink>
     </header>
@@ -427,7 +427,7 @@ function onSheetSave() {
                 </div>
                 <div class="fm-actions">
                   <AppButton size="sm" :disabled="!canLogSet" @click="logSet">
-                    <PhPlus :size="16" aria-hidden="true" />
+                    <IconPlus :size="16" aria-hidden="true" />
                     {{ canLogSet ? 'Catat set' : 'Sesi penuh' }}
                   </AppButton>
                   <AppButton size="sm" variant="ghost" @click="resetLog">Reset</AppButton>
@@ -544,7 +544,7 @@ function onSheetSave() {
               <span class="fm-control-row__label">Aksi utama</span>
               <div class="fm-control-row__items">
                 <AppButton>
-                  <PhPlus :size="16" aria-hidden="true" />
+                  <IconPlus :size="16" aria-hidden="true" />
                   Catat set
                 </AppButton>
                 <AppButton loading>Menyimpan set…</AppButton>
@@ -563,11 +563,11 @@ function onSheetSave() {
               <span class="fm-control-row__label">Destruktif</span>
               <div class="fm-control-row__items">
                 <AppButton variant="danger">
-                  <PhTrash :size="16" aria-hidden="true" />
+                  <IconTrash :size="16" aria-hidden="true" />
                   Hapus plan
                 </AppButton>
                 <IconButton label="Hapus set" variant="danger">
-                  <PhTrash :size="20" />
+                  <IconTrash :size="20" />
                 </IconButton>
               </div>
             </div>
@@ -575,13 +575,13 @@ function onSheetSave() {
               <span class="fm-control-row__label">Icon-only</span>
               <div class="fm-control-row__items">
                 <IconButton label="Cari latihan">
-                  <PhMagnifyingGlass :size="20" />
+                  <IconSearch :size="20" />
                 </IconButton>
                 <IconButton label="Filter equipment" variant="secondary">
-                  <PhSlidersHorizontal :size="20" />
+                  <IconSliders :size="20" />
                 </IconButton>
                 <IconButton label="Pengaturan sesi">
-                  <PhGear :size="20" />
+                  <IconSettings :size="20" />
                 </IconButton>
               </div>
             </div>
@@ -602,7 +602,7 @@ function onSheetSave() {
               <div class="fm-control-row__items">
                 <AppButton>
                   Mulai sesi
-                  <PhArrowRight :size="18" aria-hidden="true" />
+                  <IconArrowRight :size="18" aria-hidden="true" />
                 </AppButton>
                 <span class="fm-inline-note">Offset shadow hanya di sini.</span>
               </div>
@@ -701,7 +701,7 @@ function onSheetSave() {
                 unit="kg"
                 :trend="{ direction: 'up', label: '+8,4% vs minggu lalu', tone: 'positive' }"
               >
-                <template #icon><PhPulse :size="20" /></template>
+                <template #icon><IconPulse :size="20" /></template>
               </StatTile>
 
               <div class="fm-table-scroll">
@@ -811,10 +811,10 @@ function onSheetSave() {
                 title="Belum ada plan tersimpan"
                 description="Buat plan pertama dari profil, equipment, dan cedera Anda."
               >
-                <template #icon><PhCalendarDots :size="24" /></template>
+                <template #icon><IconCalendar :size="24" /></template>
                 <template #action>
                   <AppButton @click="lastAction = 'Buat plan (demo).'">
-                    <PhPlus :size="16" aria-hidden="true" />
+                    <IconPlus :size="16" aria-hidden="true" />
                     Buat plan
                   </AppButton>
                 </template>
@@ -949,7 +949,7 @@ function onSheetSave() {
             </p>
           </div>
           <RouterLink to="/" class="fm-back">
-            <PhArrowLeft :size="16" aria-hidden="true" />
+            <IconArrowLeft :size="16" aria-hidden="true" />
             Kembali ke app
           </RouterLink>
         </footer>

@@ -77,7 +77,7 @@ const active = computed(() => props.days.find((item) => item.day === day.value) 
 function details(exercise: WeekExercise): string {
   const equipment = exercise.equipment.length
     ? exercise.equipment.map(equipmentLabel)
-    : ['Tanpa alat']
+    : ['Bodyweight']
   return [bodyPartLabel(exercise.body_part), ...equipment].join(', ')
 }
 

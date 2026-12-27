@@ -18,39 +18,39 @@ export const AVAILABLE_DAYS_OPTIONS = [1, 2, 3, 4, 5] as const
 export const SHARE_EXPIRY_OPTIONS = [1, 7, 30, 90] as const
 
 const BODY_PART_LABELS: Record<string, string> = {
-  neck: 'Leher',
-  shoulders: 'Bahu',
-  chest: 'Dada',
-  back: 'Punggung',
-  abs: 'Perut',
-  biceps: 'Bisep',
-  triceps: 'Trisep',
-  forearms: 'Lengan bawah',
-  glutes: 'Bokong',
-  quadriceps: 'Paha depan',
-  hamstrings: 'Paha belakang',
-  calves: 'Betis',
-  cardio: 'Kardio',
+  neck: 'Neck',
+  shoulders: 'Shoulders',
+  chest: 'Chest',
+  back: 'Back',
+  abs: 'Abs',
+  biceps: 'Biceps',
+  triceps: 'Triceps',
+  forearms: 'Forearms',
+  glutes: 'Glutes',
+  quadriceps: 'Quadriceps',
+  hamstrings: 'Hamstrings',
+  calves: 'Calves',
+  cardio: 'Cardio',
 }
 
 const FOCUS_LABELS: Record<string, string> = {
   ...BODY_PART_LABELS,
-  fullbody: 'Seluruh tubuh',
-  upper: 'Tubuh atas',
-  lower: 'Tubuh bawah',
-  push: 'Otot dorong',
-  pull: 'Otot tarik',
-  legs: 'Kaki',
+  fullbody: 'Full body',
+  upper: 'Upper body',
+  lower: 'Lower body',
+  push: 'Push',
+  pull: 'Pull',
+  legs: 'Legs',
   'male focus': 'Fokus pria',
   'female focus': 'Fokus wanita',
 }
 
 const SPLIT_LABELS: Record<string, string> = {
-  fullbody: 'seluruh tubuh',
-  upperlower: 'tubuh atas dan bawah',
-  ppl: 'dorong, tarik, dan kaki',
-  'ppl+focus': 'dorong, tarik, kaki, dan prioritas',
-  'upperlower+focus': 'tubuh atas, tubuh bawah, dan prioritas',
+  fullbody: 'full body',
+  upperlower: 'upper dan lower body',
+  ppl: 'push, pull, dan legs',
+  'ppl+focus': 'push, pull, legs, dan prioritas',
+  'upperlower+focus': 'upper body, lower body, dan prioritas',
 }
 
 const BMI_LABELS: Record<string, string> = {

@@ -2,20 +2,20 @@
   <RouterLink :to="`/app/workouts/${workout.id}`" class="session-row">
     <span class="session-row__day" :class="dayTone(workout.day_number)" aria-hidden="true">
       <template v-if="workout.day_number">{{ workout.day_number }}</template>
-      <PhBarbell v-else :size="24" />
+      <IconBarbell v-else :size="24" />
     </span>
     <span class="session-row__copy">
       <strong>{{ sessionTitle(workout.title) }}</strong>
       <span>{{ date }}, {{ workout.total_sets }} set, {{ weight }}</span>
     </span>
     <span v-if="workout.status === 'in_progress'" class="session-row__live">Lanjutkan</span>
-    <PhCaretRight :size="22" aria-hidden="true" />
+    <IconChevronRight :size="22" aria-hidden="true" />
   </RouterLink>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PhBarbell, PhCaretRight } from '@phosphor-icons/vue'
+import { IconBarbell, IconChevronRight } from '../../lib/icons'
 import { dayTone } from '../../lib/dayTone'
 import { sessionTitle } from '../../lib/planOptions'
 import type { WorkoutSummary } from '../../types/workouts'

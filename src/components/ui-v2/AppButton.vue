@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PhCircleNotch } from '@phosphor-icons/vue'
+import { IconSpinner } from '../../lib/icons'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type ButtonSize = 'sm' | 'md' | 'lg'
@@ -42,7 +42,7 @@ const classes = computed(() => [
     :disabled="disabled || loading"
     :aria-busy="loading ? 'true' : undefined"
   >
-    <PhCircleNotch v-if="loading" class="ui-btn__spinner" :size="20" aria-hidden="true" />
+    <IconSpinner v-if="loading" class="ui-btn__spinner" :size="20" aria-hidden="true" />
     <slot />
   </button>
 </template>

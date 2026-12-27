@@ -10,12 +10,12 @@ test('a visitor can reset a forgotten password', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Lupa password' })).toBeVisible()
   await page.getByLabel('Email').fill('budi@example.com')
   const request = page.waitForRequest('**/request-password-reset')
-  await page.getByRole('button', { name: 'Kirim tautan' }).click()
+  await page.getByRole('button', { name: 'Kirim link' }).click()
   expect((await request).postDataJSON()).toEqual({
     email: 'budi@example.com',
     redirectTo: 'http://127.0.0.1:5199/auth/reset-password',
   })
-  await expect(page.getByRole('status')).toContainText('tautan reset sudah dikirim')
+  await expect(page.getByRole('status')).toContainText('link reset sudah dikirim')
 
   await page.goto('/auth/reset-password?token=good-token')
   await page.getByLabel('Password baru', { exact: false }).first().fill('rahasia-456')
@@ -32,15 +32,15 @@ test('an expired reset link asks for a new one', async ({ page }) => {
   await fakeNeonAuth(page)
   await page.goto('/auth/reset-password?error=INVALID_TOKEN')
   await expect(page.getByRole('alert')).toContainText('kedaluwarsa')
-  await expect(page.getByRole('button', { name: 'Kirim tautan' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Kirim link' })).toBeVisible()
 
   await page.goto('/auth/reset-password?token=old-token')
   await page.getByLabel('Password baru', { exact: false }).first().fill('rahasia-456')
   await page.getByLabel('Ulangi password baru').fill('rahasia-456')
   await page.getByRole('button', { name: 'Simpan password' }).click()
   await expect(page.getByRole('alert')).toContainText('kedaluwarsa')
-  await page.getByRole('link', { name: 'Minta tautan baru' }).click()
-  await expect(page.getByRole('button', { name: 'Kirim tautan' })).toBeVisible()
+  await page.getByRole('link', { name: 'Minta link baru' }).click()
+  await expect(page.getByRole('button', { name: 'Kirim link' })).toBeVisible()
 })
 
 test('an admin can handle a safety report, other users cannot', async ({ page }) => {
@@ -64,7 +64,7 @@ test('an admin can handle a safety report, other users cannot', async ({ page })
     env: { ...process.env, DATABASE_URL: process.env.E2E_DATABASE_URL, ENVIRONMENT: 'test' },
   })
 
-  await page.getByRole('button', { name: 'Muat ulang' }).click()
+  await page.getByRole('button', { name: 'Refresh' }).click()
   await page.getByRole('link', { name: 'Laporan keamanan' }).click()
   await expect(page.getByText('Siku terasa nyeri tajam.')).toBeVisible()
   await page.getByRole('button', { name: 'Selesaikan' }).click()
@@ -82,9 +82,9 @@ test('a plan for a knee injury has no running or jumping', async ({ page }) => {
   await expect(page.getByText(/^Hari \d diganti dari .+ karena cedera\.$/)).toBeVisible()
 
   // The shared page must not reveal the injury.
-  await page.getByRole('button', { name: 'Buat tautan' }).click()
+  await page.getByRole('button', { name: 'Buat link' }).click()
   const shared = await page.context().newPage()
-  await shared.goto(await page.getByLabel('Tautan', { exact: true }).inputValue())
+  await shared.goto(await page.getByLabel('Link', { exact: true }).inputValue())
   await expect(shared.getByRole('heading', { name: 'Plan lutut' })).toBeVisible()
   await expect(shared.getByText(/cedera/)).toHaveCount(0)
   await shared.close()

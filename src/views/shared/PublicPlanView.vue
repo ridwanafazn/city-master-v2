@@ -10,7 +10,7 @@
 
       <ErrorState
         v-else-if="error"
-        title="Tautan tidak tersedia"
+        title="Link tidak tersedia"
         :message="error"
         retry-label="Ke halaman depan"
         @retry="router.push('/')"
@@ -21,7 +21,7 @@
           <div>
             <h1>{{ plan.title }}</h1>
             <p>
-              {{ plan.days.length }} hari latihan untuk {{ splitLabel(plan.split_type) }}. Tautan ini
+              {{ plan.days.length }} hari latihan untuk {{ splitLabel(plan.split_type) }}. Link ini
               berlaku sampai {{ formatDate(plan.expires_at) }}.
             </p>
           </div>
@@ -71,7 +71,7 @@ onMounted(async () => {
     error.value =
       err instanceof Error
         ? err.message
-        : 'Tautan tidak ditemukan atau sudah kedaluwarsa.'
+        : 'Link tidak ditemukan atau sudah kedaluwarsa.'
   } finally {
     loading.value = false
   }

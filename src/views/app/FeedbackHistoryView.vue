@@ -2,8 +2,8 @@
   <div class="page">
     <header class="page-head">
       <div>
-        <h1>Riwayat masukan</h1>
-        <p>Masukan yang Anda kirim tentang program dan sesi latihan.</p>
+        <h1>Riwayat feedback</h1>
+        <p>Feedback yang Anda kirim tentang program dan sesi latihan.</p>
       </div>
     </header>
 
@@ -16,8 +16,8 @@
     <p v-else-if="loading && !items.length" class="muted" role="status">Memuat riwayat</p>
     <EmptyState
       v-else-if="!items.length"
-      title="Belum ada masukan"
-      description="Buka sebuah program atau sesi, lalu kirim masukan dari sana."
+      title="Belum ada feedback"
+      description="Buka sebuah program atau sesi, lalu kirim feedback dari sana."
     />
 
     <ul v-else class="feedback-list">

@@ -34,7 +34,7 @@
 
     <main v-else class="public-main">
       <EmptyState title="Belum ada program" description="Isi data latihan dulu untuk membuat program.">
-        <template #icon><PhCalendarDots :size="40" /></template>
+        <template #icon><IconCalendar :size="40" /></template>
         <template #action>
           <AppButton @click="recalibrate">Isi data latihan</AppButton>
         </template>
@@ -46,7 +46,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhCalendarDots } from '@phosphor-icons/vue'
+import { IconCalendar } from '../lib/icons'
 import AppButton from '../components/ui-v2/AppButton.vue'
 import EmptyState from '../components/ui-v2/EmptyState.vue'
 import WeekPlan from '../components/plans/WeekPlan.vue'

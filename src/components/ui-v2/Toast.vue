@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PhWarningCircle, PhCheckCircle, PhInfo, PhWifiSlash, PhX } from '@phosphor-icons/vue'
+import { IconError, IconCheckCircle, IconInfo, IconOffline, IconClose } from '../../lib/icons'
 import IconButton from './IconButton.vue'
 
 type ToastVariant = 'success' | 'error' | 'info' | 'offline'
@@ -24,10 +24,10 @@ const emit = defineEmits<{
 }>()
 
 const icon = computed(() => {
-  if (props.variant === 'success') return PhCheckCircle
-  if (props.variant === 'error') return PhWarningCircle
-  if (props.variant === 'offline') return PhWifiSlash
-  return PhInfo
+  if (props.variant === 'success') return IconCheckCircle
+  if (props.variant === 'error') return IconError
+  if (props.variant === 'offline') return IconOffline
+  return IconInfo
 })
 
 const role = computed(() => (props.variant === 'error' || props.variant === 'offline' ? 'alert' : 'status'))
@@ -50,7 +50,7 @@ const role = computed(() => (props.variant === 'error' || props.variant === 'off
       <slot name="action" />
     </div>
     <IconButton v-if="dismissible" label="Tutup notifikasi" variant="ghost" @click="emit('dismiss')">
-      <PhX :size="22" />
+      <IconClose :size="22" />
     </IconButton>
   </div>
 </template>

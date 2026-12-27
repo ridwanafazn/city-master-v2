@@ -4,11 +4,11 @@
       <h1>Program</h1>
       <div class="page-actions">
         <AppButton @click="router.push('/app/plans/new')">
-          <PhPlus :size="20" aria-hidden="true" />
+          <IconPlus :size="20" aria-hidden="true" />
           Buat program
         </AppButton>
         <AppButton variant="secondary" :loading="planStore.loadingList" @click="refresh">
-          Muat ulang
+          Refresh
         </AppButton>
       </div>
     </header>
@@ -32,10 +32,10 @@
       title="Belum ada program tersimpan"
       description="Program disusun dari profil, alat, dan cedera Anda."
     >
-      <template #icon><PhCalendarDots :size="40" /></template>
+      <template #icon><IconCalendar :size="40" /></template>
       <template #action>
         <AppButton @click="router.push('/app/plans/new')">
-          <PhPlus :size="20" aria-hidden="true" />
+          <IconPlus :size="20" aria-hidden="true" />
           Buat program
         </AppButton>
       </template>
@@ -76,7 +76,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { PhCalendarDots, PhPlus } from '@phosphor-icons/vue'
+import { IconCalendar, IconPlus } from '../../lib/icons'
 import GuestPlanOffer from '../../components/plans/GuestPlanOffer.vue'
 import AppButton from '../../components/ui-v2/AppButton.vue'
 import EmptyState from '../../components/ui-v2/EmptyState.vue'

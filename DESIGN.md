@@ -46,7 +46,8 @@ Tombol turun 1px dan kehilangan bayangan saat ditekan.
 
 ## Bentuk
 
-- Sudut panel 6px dan sudut kontrol 4px. Tidak ada tombol pil.
+- Semua sudut tajam, tanpa lengkungan. `--radius-card` dan `--radius-control`
+  bernilai 0.
 - Tombol utama berwarna ink, satu untuk tiap bagian.
 - Satu panel tidak berisi panel lain.
 - Daftar angka memakai kelas `facts`, bukan deretan kartu statistik.
@@ -54,8 +55,9 @@ Tombol turun 1px dan kehilangan bayangan saat ditekan.
 
 ## Ikon
 
-Phosphor dengan ketebalan `bold`, yang diatur sekali di `src/main.ts`. Bentuk
-`fill` hanya untuk menu yang aktif, tombol mulai, dan kunci yang terpasang.
+Material Symbols Sharp tebal 600, satu keluarga untuk semua layar. Hanya ikon yang
+dipakai yang disalin ke `src/lib/icons.ts`. Ikon baru diambil dari paket npm
+`@material-symbols/svg-600`, folder `sharp`.
 
 ## Gambar latihan
 
@@ -64,7 +66,9 @@ wadahnya tetap dan panel harus tetap rapi saat gambar gagal dimuat.
 
 ## Navigasi
 
-- Mulai 1024px menu ada di atas. Di bawah itu menu ada di bawah layar.
+- Mulai 1024px menu ada di atas dengan ikon dan nama.
+- Di bawah 1024px menu ada di bawah layar dan hanya berisi ikon. Menu aktif berupa
+  kotak ink dengan ikon putih. Namanya tetap dibaca pembaca layar.
 - Di ponsel, layar sesi memakai seluruh layar tanpa menu.
 
 ## Aksesibilitas
@@ -72,11 +76,16 @@ wadahnya tetap dan panel harus tetap rapi saat gambar gagal dimuat.
 - Kontras teks minimal 4,5 banding 1. Warna hari tidak dipakai untuk teks. Pakai
   `--color-signal-strong` untuk menu yang aktif.
 - Tepi tombol, chip, dan kolom isian memakai `--color-edge`, minimal 3 banding 1.
-- Ikon minimal 20px, dan ikon menu 26px.
+- Ikon minimal 20px, dan ikon menu 28px.
 - Sasaran sentuh minimal 44px, garis fokus 3px berwarna ink.
 - Gerak dimatikan saat perangkat meminta gerak minimal.
 
 ## Bahasa
 
-Bahasa Indonesia sehari-hari. Label tidak memakai tanda kurung, titik dua, atau
+Kalimat memakai bahasa Indonesia sehari-hari. Istilah gym dan aplikasi yang lazim
+dalam bahasa Inggris tidak diterjemahkan: push, pull, legs, reps, rest, chest,
+barbell, download, link, feedback. Nama otot dan alat diambil dari
+`src/lib/planOptions.ts` dan `src/lib/profileOptions.ts`.
+
+Label tidak memakai tanda kurung, titik dua, atau
 simbol dan.
